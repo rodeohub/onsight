@@ -32,6 +32,8 @@ React: `import { Pagination } from "@slacklineinternational/onsight/react"`.
 | `siblings` | pages shown on each side of the current one | 1 |
 | `labels` | texts for translation | English |
 
+`pageList(page, pageCount, siblings)` is also exported, for custom page controls: it returns the page numbers to show, with `null` for each gap.
+
 Renders nothing when there is only one page. The page size selector ("Show 10, 50, 100") is not part of it: use a Select with the label beside it (`<SelectField label="Rows per page" inline>`, see [field.md](field.md)).
 
 ## 6. States

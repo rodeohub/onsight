@@ -2,7 +2,7 @@
 
 This repo is the final word on brand values (Roberto, 2026-11-14). The vault note "ISA Brand Guidelines" keeps a copy; Roberto tells it when to update.
 
-Agents working with Roberto: raise the open questions with him at the start of a session until they are answered. Other contributors don't need to be asked.
+Agents working with Roberto: raise the open questions with him at the start of a session until they are answered.
 
 ## Decisions
 | Date | Decision | By |
@@ -17,10 +17,9 @@ Agents working with Roberto: raise the open questions with him at the start of a
 | 2026-11-14 | Dark mode: not now, but the architecture must allow it. | Roberto |
 | 2026-11-14 | Logos are SVG files Roberto provides; logo usage rules come later. Main logo: ISA. | Roberto |
 | 2026-11-14 | Ignore slacklineinternational.org (may be outdated) for decisions. | Roberto |
-| 2026-11-14 | Repo lives on GitHub, public, created as rodeohub/isa-design-system and to be transferred to the `slacklineinternational` GitHub account. Collaborators: Can Sahin (Can-Sahin), Muhammad Martinez (mmrtnz). | Roberto |
+| 2026-11-14 | Repo lives on GitHub, public, created as rodeohub/isa-design-system and to be transferred to the `slacklineinternational` GitHub account. | Roberto |
 | 2026-11-14 | Three token layers (primitive, semantic, component); projects use semantic roles only. Themes are separate semantic files. | Claude, from the decisions above |
 | 2026-11-14 | Category colors are a ready-to-use set of pairs. Which category gets which color is up to each project (e.g. SportHub), not the system. | Roberto |
-| 2026-11-14 | Can (GitHub: Can-Sahin; earlier written "Sean" from dictation) moves the repo to the `slacklineinternational` GitHub account. Collaborator invites sent to Can-Sahin and mmrtnz. | Roberto |
 | 2026-11-14 | Green 600 changed from `#008F8B` to `#00827E` so white text passes AA (4.67:1). Green 500 (official) unchanged. Primary buttons use green 600; links and secondary-button text stay green 700 because they also sit on light gray (600 is 4.32:1 there). Destructive buttons use red 600 (4.84:1). The vault note still shows the old 600 until Roberto says to update it. | Roberto (600 change), Claude (role mapping) |
 | 2026-11-14 | Independent review (Fable 5.2) done. Fixed right away: Tailwind breakpoints, focus ring on dark surfaces (`border.focus-inverse`), audit shipped to projects (`npx isa-audit`), WCAG wording (44px is a house rule, AA is 24px), link underline rule. Other findings are listed below as next steps. | Claude |
 | 2026-11-14 | SportHub changes are out of scope for now; migrating SportHub would be a separate project. | Roberto |
@@ -34,8 +33,8 @@ Agents working with Roberto: raise the open questions with him at the start of a
 | 2026-11-14 | Barlow is the font for websites and web apps only. Print and slides: decided later the same day, see below. | Roberto |
 | 2026-11-14 | Tabs and Dialog extracted (v0.5.0). Dialog uses the browser's native `<dialog>` (focus trap, Escape, focus return for free). A small script `dist/isa.js` makes tabs and dialogs work on plain HTML pages. SportHub's Modal is called Dialog here. | Claude |
 | 2026-11-14 | Alert and form fields approved. | Roberto |
-| 2026-11-14 | A Figma library will mirror the repo (code stays the source). Team: Thomas Buckingham's or Roberto's, either is fine. | Roberto |
-| 2026-11-14 | Figma library created in Roberto's team (he is admin there; guest in Thomas Buckingham's). Variables, styles and the six component families mirror v0.5.0. See `docs/figma.md`. | Claude |
+| 2026-11-14 | A Figma library will mirror the repo (code stays the source). | Roberto |
+| 2026-11-14 | Figma library created in Roberto's Figma team. Variables, styles and the six component families mirror v0.5.0. See `docs/figma.md`. | Claude |
 | 2026-11-14 | Tabs and Dialog approved. The Figma library is updated at the end of the project; the repo has priority. | Roberto |
 | 2026-11-14 | Card, Table, Spinner and Tooltip extracted (v0.6.0). Table is presentation only: SportHub's built-in sorting, paging and filters (TanStack) stay in SportHub. Cards do not move on hover. Tooltips open above or below only. | Claude |
 | 2026-11-14 | Card, Table, Spinner and Tooltip approved. Solid badges: parked. | Roberto |
@@ -53,7 +52,7 @@ Agents working with Roberto: raise the open questions with him at the start of a
 | 2026-11-14 | Alerts and badges in dark mode stay as they are (light text on the full dark hue). | Roberto |
 | 2026-11-14 | Logos added to the repo from Roberto's folder ISA-Logos (38 SVG files, v0.13.0). PNG exports stay outside the repo. White variant on green and dark surfaces. | Roberto, Claude |
 | 2026-11-14 | The preview page also shows the higher-level decisions (principles, brand colors, logos, typography, spacing) and has a table of contents. The Education color logo is corrected to the official colors in the repo; and, later the same day, in its Figma source (file "ISA RIGGER CERT ADS") and in Roberto's ISA-Logos folder (SVG and PNG). | Roberto, Claude |
-| 2026-11-14 | Logo rules defined (v0.13.2). From the ISA CD Manual (Google Doc "00_ISA CD Manual", owner Thomas Buckingham): color first, no changes, calm backgrounds, 16mm minimum in print. Defined here: screen minimum heights (default 64px, wide 32px, minimal 24px, commissions 48px, certification marks 24px) and clear space of half the height of the ISA mark. The CD Manual's font (TheSans C4s) is replaced by Barlow for ISA material; TheSans stays only inside the logo artwork. | Roberto, Claude |
+| 2026-11-14 | Logo rules defined (v0.13.2). From the ISA CD Manual (Google Doc "00_ISA CD Manual"): color first, no changes, calm backgrounds, 16mm minimum in print. Defined here: screen minimum heights (default 64px, wide 32px, minimal 24px, commissions 48px, certification marks 24px) and clear space of half the height of the ISA mark. The CD Manual's font (TheSans C4s) is replaced by Barlow for ISA material; TheSans stays only inside the logo artwork. | Roberto, Claude |
 | 2026-11-15 | The design system is called **Onsight** (Roberto: "something cool like Onsight"). At first a display name only; made official the same day, see the next row. The preview page is published with GitHub Pages at https://rodeohub.github.io/isa-design-system/ (the address changes when the repository moves to the ISA organization). | Roberto, Claude |
 | 2026-11-15 | **Onsight is the official name**, used everywhere: package `onsight`, repository `onsight`, docs, preview page, Figma file, Claude project, vault. Class and variable names keep the prefix `isa-` (Roberto chose to keep it). Docs and comments call it Onsight; "the ISA design system" only as a description. v0.15.0. | Roberto |
 | 2026-11-15 | Rename carried out: GitHub repository renamed to `rodeohub/onsight` (the old address forwards), description updated; GitHub Pages on (https://rodeohub.github.io/onsight/); Figma file renamed to "Onsight"; vault notes updated; releases v0.14.0 and v0.15.0 tagged. | Claude |
@@ -76,7 +75,7 @@ Agents working with Roberto: raise the open questions with him at the start of a
 3. **Solid badges (parked by Roberto, 2026-11-14):** SportHub has two solid badges (athlete: white on red, judge: white on green). Add a solid badge style, or keep soft and outline only? Do not raise again until Roberto does or the SportHub migration starts.
 
 4. **Custom address for Storybook and the preview page (open, optional):** both are on GitHub Pages. A subdomain such as onsight.whyrodeo.com or an ISA domain can point to them later with one DNS record and a custom domain in the repo's Pages settings (verify the domain in GitHub first). Revisit when the repository moves to the `slacklineinternational` account.
-5. **Visual regression (open):** add Chromatic (removed from the Storybook setup for now) or Playwright screenshots, after more components have stories.
+5. **Visual regression (on hold, Roberto, 2026-11-30: not needed yet; do not raise until Roberto does):** add Chromatic (removed from the Storybook setup for now) or Playwright screenshots, after more components have stories.
 6. **Name clash (open):** the top-level `react/` folder shadows the npm package `react` in the Storybook test setup. Worked around with an alias in `vitest.config.js`. Accept it, or rename the folder (would break `@slacklineinternational/onsight/react` imports, so a major version).
 
 ## Next steps
