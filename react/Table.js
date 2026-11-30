@@ -11,7 +11,7 @@ const sortIcon = h(
   h('path', { d: 'M12 19V5M6 11l6-6 6 6' }),
 );
 
-export function Table({ columns, rows, caption, captionHidden = false, sort, onSortChange, rowKey, compact = false, stickyFirst = false, className, ...rest }) {
+export function Table({ columns, rows, caption, captionHidden = false, sort, onSortChange, rowKey, rowClassName, compact = false, stickyFirst = false, className, ...rest }) {
   const captionId = useId();
   if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production' && !caption && !rest['aria-label'] && !rest['aria-labelledby']) {
     console.error('[isa] Table: give the table a caption (or aria-label).');
@@ -47,7 +47,7 @@ export function Table({ columns, rows, caption, captionHidden = false, sort, onS
         rows.map((row, index) =>
           h(
             'tr',
-            { key: rowKey ? rowKey(row, index) : index },
+            { key: rowKey ? rowKey(row, index) : index, className: (rowClassName && rowClassName(row, index)) || undefined },
             columns.map((col) => {
               const content = col.render ? col.render(row, index) : row[col.key];
               return col.rowHeader ? h('th', { key: col.key, scope: 'row', className: cellClass(col) }, content) : h('td', { key: col.key, className: cellClass(col) }, content);

@@ -37,6 +37,7 @@ React: `import { Table } from "@slacklineinternational/onsight/react"`.
 | `captionHidden` | keep the caption for screen readers only |
 | `sort`, `onSortChange` | `{ key, direction }`; clicking a sortable header calls `onSortChange` with the next state |
 | `rowKey` | `(row, index) => key` |
+| `rowClassName` | `(row, index) => string`: a class for the row's `<tr>` |
 | `compact`, `stickyFirst` | booleans |
 
 ## 6. States
@@ -61,6 +62,16 @@ Row hover. Sorted column (dark label, full arrow, arrow turned for descending). 
   ]}
   rows={sortedRows} />
 ```
+Rows that belong together (several contests of one event): give the row a class and remove its line in your own CSS.
+```jsx
+<Table ... rows={contests}
+  rowClassName={(row, i) => (contests[i + 1]?.eventId === row.eventId ? "same-event" : undefined)} />
+```
+```css
+.same-event > * { border-bottom: 0; }
+```
+Keep this rule outside any cascade layer, or in a layer after `components`: in `@layer base` it would lose to the table styles. Keep the event name in every row, so the grouping never depends on the lines alone.
+
 For HTML markup see `components/table.examples.html`.
 
 ## 9. Related

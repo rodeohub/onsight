@@ -171,6 +171,8 @@ export interface TableProps<Row = any> {
   sort?: TableSort;
   onSortChange?: (sort: TableSort) => void;
   rowKey?: (row: Row, index: number) => React.Key;
+  /** Class for a row's <tr>, for example to style grouped rows. */
+  rowClassName?: (row: Row, index: number) => string | undefined;
   compact?: boolean;
   /** Keep the first column visible while scrolling sideways. */
   stickyFirst?: boolean;
