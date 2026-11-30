@@ -159,7 +159,10 @@ export function initAutocompletes(root = document) {
         if (q && at >= 0) {
           const mark = document.createElement('mark');
           mark.textContent = label.slice(at, at + q.length);
-          o.append(label.slice(0, at), mark, label.slice(at + q.length));
+          // One wrapper: the option is a flex row, so loose text and <mark> would become separate columns.
+          const text = document.createElement('span');
+          text.append(label.slice(0, at), mark, label.slice(at + q.length));
+          o.append(text);
         } else o.textContent = label;
       }
       const any = visible().length > 0;
