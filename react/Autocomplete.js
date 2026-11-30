@@ -1,7 +1,7 @@
 'use client';
 // Onsight: Autocomplete (React). Needs @slacklineinternational/onsight/components.css loaded.
 // Docs: docs/components/autocomplete.md
-import { createElement as h, forwardRef, useEffect, useId, useState } from 'react';
+import { createElement as h, forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { StatusIcon } from './icons.js';
 
 const cx = (...parts) => parts.filter(Boolean).join(' ');
@@ -25,12 +25,19 @@ export const Autocomplete = forwardRef(function Autocomplete(
   const [text, setText] = useState(() => labelOf(value));
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  // The last value this component sent to onChange, so its own changes do not overwrite what is being typed.
+  const emitted = useRef(null);
+  const emit = (next, option) => { emitted.current = next; onChange?.(next, option); };
   // Follow the value when it changes from outside (a form reset, for example).
-  useEffect(() => { setText(labelOf(value)); }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const own = value === emitted.current;
+    emitted.current = null;
+    if (!own) setText(labelOf(value));
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const query = text.trim();
   const shown = filter && query && text !== labelOf(value) ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase())) : options;
-  const pick = (option) => { setText(option.label); setOpen(false); setActive(-1); onChange?.(option.value, option); };
+  const pick = (option) => { setText(option.label); setOpen(false); setActive(-1); emit(option.value, option); };
   const describedBy = cx(describedByProp, help && `${fieldId}-help`, error && `${fieldId}-error`) || undefined;
 
   return h(
@@ -61,7 +68,7 @@ export const Autocomplete = forwardRef(function Autocomplete(
           setOpen(true);
           setActive(-1);
           onInputChange?.(e.target.value);
-          if (value !== '') onChange?.('', null);
+          if (value !== '') emit('', null);
         },
         onClick: () => setOpen(true),
         onBlur: (e) => { setOpen(false); setActive(-1); onBlur?.(e); },
