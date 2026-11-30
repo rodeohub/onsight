@@ -51,7 +51,7 @@ React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } f
 All other props go to the native control (`value`, `onChange`, `name`, `required`, `autoComplete`...), so they work with any form library. `optional` accepts a string for translated text.
 
 ## 6. States
-Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: thicker red border plus the error text), disabled, read-only. Checked controls use the ISA green.
+Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: thicker red border plus the error text), disabled, read-only. The error text color and the invalid border color use `!important`, so app styles cannot hide an error by accident; only an `!important` rule in an earlier layer (such as `base`) overrides them. Checked controls use the ISA green.
 
 ## 7. Accessibility
 - Every control has a visible label. A placeholder is a hint, never the label.

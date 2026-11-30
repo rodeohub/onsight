@@ -563,7 +563,7 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
   display: flex;
   align-items: flex-start;
   gap: var(--isa-space-1);
-  color: var(--isa-color-text-danger);
+  color: var(--isa-color-text-danger) !important;
   font-weight: var(--isa-font-weight-semibold);
 }
 .isa-error svg { width: 1.25em; height: 1.25em; flex-shrink: 0; margin-top: 0.125em; }
@@ -605,10 +605,12 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   cursor: not-allowed;
 }
 /* Invalid: thicker red border. Always paired with an .isa-error message, never color alone. */
+/* !important here and on the .isa-error color: unlayered app CSS (p, input) would otherwise hide
+   the error state when this file is imported into a layer. See DECISIONS.md, 2026-11-30. */
 .isa-input[aria-invalid="true"],
 .isa-select > select[aria-invalid="true"] {
-  border-color: var(--isa-color-field-border-invalid);
-  box-shadow: inset 0 0 0 1px var(--isa-color-field-border-invalid);
+  border-color: var(--isa-color-field-border-invalid) !important;
+  box-shadow: inset 0 0 0 1px var(--isa-color-field-border-invalid) !important;
 }
 
 /* Select: wrap the native <select> so the arrow can be drawn in the text color. */
