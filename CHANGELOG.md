@@ -3,6 +3,7 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: Autocomplete can keep text that matches no option: `allowCustomValue` in React, `data-isa-allow-custom` on the wrapper in HTML.
 - Fix: React Autocomplete no longer empties the field when you edit the text after picking an option.
 - New: `Table` takes `rowClassName`, to put a class on a row.
 - New: `Checkbox` takes `error`: the message shows below it, linked to the box, with `aria-invalid`. For radios, keep using the `error` of `Fieldset`.

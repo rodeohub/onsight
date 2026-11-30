@@ -883,6 +883,7 @@ function initAutocompletes(root = document) {
     if (!input || !list) continue;
     const empty = box.querySelector('.isa-autocomplete__empty');
     const hidden = box.querySelector('input[type="hidden"]');
+    const custom = box.hasAttribute('data-isa-allow-custom'); // text that matches no option counts too
     const options = [...list.querySelectorAll('[role="option"]')];
     options.forEach((o, i) => { o.dataset.label = o.textContent.trim(); o.id ||= `${list.id || 'isa-ac'}-${i}`; });
     const visible = () => options.filter((o) => !o.hidden);
@@ -912,7 +913,7 @@ function initAutocompletes(root = document) {
       }
       const any = visible().length > 0;
       list.hidden = !any;
-      if (empty) empty.hidden = any;
+      if (empty) empty.hidden = any || custom;
       input.setAttribute('aria-expanded', String(any));
       setActive(null);
     };
@@ -923,7 +924,13 @@ function initAutocompletes(root = document) {
       close();
       box.dispatchEvent(new CustomEvent('isa:select', { bubbles: true, detail: { value: o.dataset.value ?? o.dataset.label, label: o.dataset.label } }));
     };
-    input.addEventListener('input', () => { if (hidden) hidden.value = ''; open(); });
+    input.addEventListener('input', () => {
+      const text = input.value.trim();
+      const match = custom ? options.find((o) => o.dataset.label.toLowerCase() === text.toLowerCase()) : null;
+      for (const x of options) x.setAttribute('aria-selected', String(x === match));
+      if (hidden) hidden.value = match ? match.dataset.value ?? match.dataset.label : custom ? text : '';
+      open();
+    });
     input.addEventListener('click', open);
     input.addEventListener('keydown', (e) => {
       const isOpen = !list.hidden;

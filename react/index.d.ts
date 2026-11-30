@@ -333,6 +333,8 @@ export interface AutocompleteProps extends Omit<React.InputHTMLAttributes<HTMLIn
   /** Filter options by the typed text. Default true. */
   filter?: boolean;
   noResultsText?: React.ReactNode;
+  /** Keep text that matches no option. onChange(text, null) while typing; text equal to an option's label picks that option. */
+  allowCustomValue?: boolean;
   /** Adds a hidden input with the value, for plain form posts. */
   name?: string;
 }
