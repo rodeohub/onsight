@@ -34,7 +34,7 @@ React: `import { Pagination } from "@slacklineinternational/onsight/react"`.
 
 `pageList(page, pageCount, siblings)` is also exported, for custom page controls: it returns the page numbers to show, with `null` for each gap.
 
-Renders nothing when there is only one page. The page size selector ("Show 10, 50, 100") is not part of it: use a Select.
+Renders nothing when there is only one page. The page size selector ("Show 10, 50, 100") is not part of it: use a Select with the label beside it (`<SelectField label="Rows per page" inline>`, see [field.md](field.md)).
 
 ## 6. States
 Default, hover, current page (outlined, bold), disabled (Previous on the first page, Next on the last), focus.

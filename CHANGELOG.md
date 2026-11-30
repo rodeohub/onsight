@@ -3,6 +3,7 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: inline fields, with the label beside the control, for short controls such as "Rows per page": class `isa-field--inline`, or the `inline` prop on `TextField`, `TextArea` and `SelectField`.
 - Fix: error text color and the invalid border on inputs and selects now use `!important`, so unlayered app styles no longer hide errors. If your project recolors `.isa-error` or the invalid border on purpose, that override stops working unless it is an `!important` rule in an earlier layer such as `base`.
 - Fix: `pageList` is now exported from `@slacklineinternational/onsight/react`, as the types already said.
 - Fix: Autocomplete suggestions with a highlighted match no longer split into columns. The option label is now wrapped in a `<span>` (React and `isa.js`).

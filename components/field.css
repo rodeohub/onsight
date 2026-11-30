@@ -95,6 +95,14 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 }
 .isa-select:has(> select:disabled)::after { border-color: var(--isa-color-field-fg-disabled); }
 
+/* Inline: label beside a short control, such as "Rows per page". The error wraps onto its own line.
+   Wraps under the label when there is no room. */
+.isa-field--inline { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.isa-field--inline > .isa-input,
+.isa-field--inline > .isa-select > select { width: auto; }
+.isa-field--inline > .isa-help,
+.isa-field--inline > .isa-error { flex-basis: 100%; }
+
 /* Checkbox and radio: native controls in the brand color, whole row tappable. */
 .isa-check {
   display: flex;
