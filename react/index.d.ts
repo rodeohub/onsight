@@ -55,11 +55,15 @@ export interface FieldOwnProps {
   /** Marks the field as optional: true shows "(optional)", a string shows that text (for translations). */
   optional?: boolean | string;
 }
-export type TextFieldProps = FieldOwnProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof FieldOwnProps>;
+export interface ControlOwnProps extends FieldOwnProps {
+  /** Label beside the control instead of above it. For short controls such as "Rows per page", without help text. */
+  inline?: boolean;
+}
+export type TextFieldProps = ControlOwnProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof ControlOwnProps>;
 export declare const TextField: React.ForwardRefExoticComponent<TextFieldProps & React.RefAttributes<HTMLInputElement>>;
-export type TextAreaProps = FieldOwnProps & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, keyof FieldOwnProps>;
+export type TextAreaProps = ControlOwnProps & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, keyof ControlOwnProps>;
 export declare const TextArea: React.ForwardRefExoticComponent<TextAreaProps & React.RefAttributes<HTMLTextAreaElement>>;
-export type SelectFieldProps = FieldOwnProps & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, keyof FieldOwnProps>;
+export type SelectFieldProps = ControlOwnProps & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, keyof ControlOwnProps>;
 export declare const SelectField: React.ForwardRefExoticComponent<SelectFieldProps & React.RefAttributes<HTMLSelectElement>>;
 
 export interface CheckProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
