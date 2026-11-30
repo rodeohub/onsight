@@ -3,9 +3,8 @@
 import assert from 'node:assert/strict';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup as render } from 'react-dom/server';
-import { pageList } from '../react/Pagination.js';
 import { initials } from '../react/Avatar.js';
-import { Button, Badge, Alert, TextField, TextArea, SelectField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, Filters, Page, Main, PageTitle, Hero, ThemeToggle } from '../react/index.js';
+import { Button, Badge, Alert, TextField, TextArea, SelectField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, Filters, Page, Main, PageTitle, Hero, ThemeToggle, pageList } from '../react/index.js';
 
 const eq = (el, html) => assert.equal(render(el), html);
 
@@ -105,7 +104,7 @@ assert.throws(() => render(h(Probe)), /ToastProvider/);
 
 {
   const out = render(h(Autocomplete, { label: 'Country', id: 'c', name: 'country', value: 'SUI', options: [{ value: 'SUI', label: 'Switzerland' }, { value: 'BRA', label: 'Brazil' }] }));
-  for (const part of ['<label class="isa-label" for="c">Country</label>', 'role="combobox"', 'aria-expanded="false"', 'aria-controls="c-list"', 'value="Switzerland"', '<input type="hidden" name="country" value="SUI"/>', 'role="listbox"', 'id="c-list-0" role="option" aria-selected="true"', '<p class="isa-autocomplete__empty" role="status" hidden="">No matches</p>'])
+  for (const part of ['<label class="isa-label" for="c">Country</label>', 'role="combobox"', 'aria-expanded="false"', 'aria-controls="c-list"', 'value="Switzerland"', '<input type="hidden" name="country" value="SUI"/>', 'role="listbox"', 'id="c-list-0" role="option" aria-selected="true"', '<span>Switzerland</span></li>', '<p class="isa-autocomplete__empty" role="status" hidden="">No matches</p>'])
     assert.ok(out.includes(part), `Autocomplete: missing ${part}\n${out}`);
 }
 {

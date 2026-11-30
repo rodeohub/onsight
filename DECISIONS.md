@@ -74,7 +74,7 @@ Agents working with Roberto: raise the open questions with him at the start of a
 3. **Solid badges (parked by Roberto, 2026-11-14):** SportHub has two solid badges (athlete: white on red, judge: white on green). Add a solid badge style, or keep soft and outline only? Do not raise again until Roberto does or the SportHub migration starts.
 
 4. **Custom address for Storybook and the preview page (open, optional):** both are on GitHub Pages. A subdomain such as onsight.whyrodeo.com or an ISA domain can point to them later with one DNS record and a custom domain in the repo's Pages settings (verify the domain in GitHub first). Revisit when the repository moves to the `slacklineinternational` account.
-5. **Visual regression (open):** add Chromatic (removed from the Storybook setup for now) or Playwright screenshots, after more components have stories.
+5. **Visual regression (on hold, Roberto, 2026-11-30: not needed yet; do not raise until Roberto does):** add Chromatic (removed from the Storybook setup for now) or Playwright screenshots, after more components have stories.
 6. **Name clash (open):** the top-level `react/` folder shadows the npm package `react` in the Storybook test setup. Worked around with an alias in `vitest.config.js`. Accept it, or rename the folder (would break `@slacklineinternational/onsight/react` imports, so a major version).
 
 ## Next steps
