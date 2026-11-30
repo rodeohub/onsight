@@ -4,6 +4,9 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Fix: error text color and the invalid border on inputs and selects now use `!important`, so unlayered app styles no longer hide errors. If your project recolors `.isa-error` or the invalid border on purpose, that override stops working unless it is an `!important` rule in an earlier layer such as `base`.
+- Fix: `pageList` is now exported from `@slacklineinternational/onsight/react`, as the types already said.
+- Fix: Autocomplete suggestions with a highlighted match no longer split into columns. The option label is now wrapped in a `<span>` (React and `isa.js`).
+- Fix: Dialog stays centered when a CSS reset (such as Tailwind's) removes margins.
 - Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField and Card (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
 
 ## 0.18.0 (2026-11-22)

@@ -80,7 +80,7 @@ export const Autocomplete = forwardRef(function Autocomplete(
         'ul',
         { className: 'isa-autocomplete__list', id: listId, role: 'listbox', 'aria-label': typeof label === 'string' ? label : undefined, hidden: !(open && shown.length > 0), onPointerDown: (e) => e.preventDefault() },
         shown.map((o, i) =>
-          h('li', { key: o.value, id: `${listId}-${i}`, role: 'option', 'aria-selected': o.value === value, className: cx('isa-autocomplete__option', i === active && 'is-active'), onClick: () => pick(o) }, highlight(o.label, text === labelOf(value) ? '' : query)),
+          h('li', { key: o.value, id: `${listId}-${i}`, role: 'option', 'aria-selected': o.value === value, className: cx('isa-autocomplete__option', i === active && 'is-active'), onClick: () => pick(o) }, h('span', null, highlight(o.label, text === labelOf(value) ? '' : query))),
         ),
       ),
       h('p', { className: 'isa-autocomplete__empty', role: 'status', hidden: !(open && query && shown.length === 0) }, noResultsText),

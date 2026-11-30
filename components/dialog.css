@@ -5,7 +5,9 @@
   box-sizing: border-box;
   width: calc(100% - var(--isa-space-4) * 2);
   max-width: var(--isa-size-dialog-max);
+  height: fit-content;
   max-height: calc(100dvh - var(--isa-space-4) * 2);
+  margin: auto; /* a CSS reset (Tailwind) removes the browser's own, which pins the dialog to the top */
   padding: 0;
   border: 0;
   border-radius: var(--isa-radius-lg);
