@@ -66,6 +66,10 @@ eq(h(CardGrid, null, h(Card, { title: 'A' }), h(Card, { title: 'B' })), '<ul cla
 
 const table = render(h(Table, { caption: 'Ranking', sort: { key: 'rank', direction: 'ascending' }, columns: [{ key: 'rank', header: 'Rank', align: 'right', sortable: true }, { key: 'name', header: 'Athlete', rowHeader: true }, { key: 'pts', header: 'Points', align: 'right', sortable: true, render: (r) => r.pts * 2 }], rows: [{ rank: 1, name: 'A', pts: 5 }] }));
 for (const part of ['class="isa-table-wrap" role="region" tabindex="0"', '<caption', 'Ranking</caption>', '<th scope="col" class="isa-table__num" aria-sort="ascending"><button type="button" class="isa-table__sort">Rank<svg', 'aria-sort="none"', '<th scope="row">A</th>', '<td class="isa-table__num">10</td>']) assert.ok(table.includes(part), `Table: missing ${part} in ${table}`);
+{
+  const out = render(h(Table, { caption: 'Events', columns: [{ key: 'n', header: 'Name' }], rows: [{ n: 'A' }, { n: 'B' }], rowClassName: (r, i) => (i === 0 ? 'same-event' : undefined) }));
+  assert.ok(out.includes('<tr class="same-event"><td>A</td></tr><tr><td>B</td></tr>'), `Table rowClassName: ${out}`);
+}
 has(h(Table, { caption: 'X', captionHidden: true, compact: true, stickyFirst: true, columns: [], rows: [] }), 'class="isa-table isa-table--compact isa-table--sticky-first"', 'class="isa-visually-hidden"');
 
 eq(h(Spinner, null), '<span role="status" class="isa-spinner"><span class="isa-visually-hidden">Loading</span></span>');
