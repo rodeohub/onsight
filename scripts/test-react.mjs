@@ -39,6 +39,11 @@ has(h(SelectField, { label: 'Rows per page', id: 'r', inline: true }, h('option'
 lacks(h(SelectField, { label: 'Rows per page', inline: true }), 'inline=');
 eq(h(Checkbox, { label: 'Agree', name: 'a' }), '<label class="isa-check"><input type="checkbox" name="a"/><span>Agree</span></label>');
 eq(h(Radio, { name: 'g', value: 'w' }, 'Women'), '<label class="isa-check"><input type="radio" name="g" value="w"/><span>Women</span></label>');
+has(h(Checkbox, { label: 'Agree', id: 'a', error: 'Accept the terms', 'aria-describedby': 'terms' }),
+  '<label class="isa-check"><input',
+  'aria-describedby="terms a-error"', 'aria-invalid="true"', '</label><p class="isa-error" id="a-error"><svg', 'Accept the terms</p>');
+lacks(h(Radio, { name: 'g', label: 'Women', error: 'Choose one' }), 'Choose one');
+lacks(h(Radio, { name: 'g', label: 'Women', error: 'Choose one' }), 'error=');
 has(h(Fieldset, { legend: 'Category', id: 'f', error: 'Choose one' }), '<fieldset id="f" class="isa-fieldset" aria-describedby="f-error"><legend class="isa-label">Category</legend>', 'id="f-error"');
 const auto = render(h(TextField, { label: 'Auto' }));
 assert.equal(auto.match(/for="([^"]+)"/)[1], auto.match(/<input id="([^"]+)"/)[1]);

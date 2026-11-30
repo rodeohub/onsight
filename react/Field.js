@@ -1,7 +1,7 @@
 // Onsight: form fields (React). Needs @slacklineinternational/onsight/components.css loaded.
 // Docs: docs/components/field.md
 // Plain controlled or uncontrolled inputs: works with any form library (spread its field props).
-import { createElement as h, forwardRef, useId } from 'react';
+import { createElement as h, forwardRef, Fragment, useId } from 'react';
 import { StatusIcon } from './icons.js';
 
 const cx = (...parts) => parts.filter(Boolean).join(' ');
@@ -47,8 +47,25 @@ export const TextArea = makeField('TextArea', ({ rows = 3, ...p }) => h('textare
 export const SelectField = makeField('SelectField', ({ children, ...p }) => h('span', { className: 'isa-select' }, h('select', p, children)));
 
 function makeCheck(displayName, type) {
-  const Component = forwardRef(function Check({ label, className, children, ...rest }, ref) {
-    return h('label', { className: cx('isa-check', className) }, h('input', { ...rest, ref, type }), h('span', null, label ?? children));
+  const Component = forwardRef(function Check({ label, className, children, error, ...rest }, ref) {
+    const autoId = useId();
+    // A radio error belongs to the whole group, so only a checkbox shows its own.
+    const message = type === 'checkbox' ? error : null;
+    if (type === 'radio' && error && typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
+      console.error('[isa] Radio: put the error on the Fieldset around the group, not on one radio.');
+    }
+    const errorId = `${rest.id ?? autoId}-error`;
+    const inputProps = message
+      ? { ...rest, 'aria-invalid': true, 'aria-describedby': cx(rest['aria-describedby'], errorId) }
+      : rest;
+    // Always a fragment: changing the outer element when an error appears would remount the input
+    // and lose focus and the checked state. The message stays outside the label, so it is not part of its name.
+    return h(
+      Fragment,
+      null,
+      h('label', { className: cx('isa-check', className) }, h('input', { ...inputProps, ref, type }), h('span', null, label ?? children)),
+      message ? h('p', { className: 'isa-error', id: errorId }, h(StatusIcon, { name: 'danger' }), message) : null,
+    );
   });
   Component.displayName = displayName;
   return Component;
