@@ -3,6 +3,7 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: inline fields, with the label beside the control, for short controls such as "Rows per page": class `isa-field--inline`, or the `inline` prop on `TextField`, `TextArea` and `SelectField`.
 - Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField and Card (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
 
 ## 0.18.0 (2026-11-22)

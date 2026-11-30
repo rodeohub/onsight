@@ -32,7 +32,7 @@ React: `import { Pagination } from "@slacklineinternational/onsight/react"`.
 | `siblings` | pages shown on each side of the current one | 1 |
 | `labels` | texts for translation | English |
 
-Renders nothing when there is only one page. The page size selector ("Show 10, 50, 100") is not part of it: use a Select.
+Renders nothing when there is only one page. The page size selector ("Show 10, 50, 100") is not part of it: use a Select with the label beside it (`<SelectField label="Rows per page" inline>`, see [field.md](field.md)).
 
 ## 6. States
 Default, hover, current page (outlined, bold), disabled (Previous on the first page, Next on the last), focus.

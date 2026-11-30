@@ -18,7 +18,7 @@ function messages(id, help, error) {
 }
 
 function makeField(displayName, renderControl) {
-  const Component = forwardRef(function Field({ label, help, error, optional, id, className, 'aria-describedby': describedByProp, ...rest }, ref) {
+  const Component = forwardRef(function Field({ label, help, error, optional, inline, id, className, 'aria-describedby': describedByProp, ...rest }, ref) {
     const autoId = useId();
     const fieldId = id ?? autoId;
     const { helpEl, errorEl, describedBy } = messages(fieldId, help, error);
@@ -31,7 +31,7 @@ function makeField(displayName, renderControl) {
     };
     return h(
       'div',
-      { className: cx('isa-field', className) },
+      { className: cx('isa-field', inline && 'isa-field--inline', className) },
       h('label', { className: 'isa-label', htmlFor: fieldId }, labelContent(label, optional)),
       helpEl,
       renderControl(controlProps),

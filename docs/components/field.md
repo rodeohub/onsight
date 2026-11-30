@@ -32,6 +32,7 @@ HTML classes:
 | Class | On |
 | --- | --- |
 | `isa-field` | wrapper `<div>` around one field |
+| `isa-field--inline` | added to the wrapper: label beside the control. For short, self-explanatory controls such as "Rows per page", without help text; an error wraps below |
 | `isa-label` | `<label>` or `<legend>`; add `<span class="isa-label__optional">(optional)</span>` when optional |
 | `isa-help`, `isa-error` | `<p>` with an `id`, linked by `aria-describedby` |
 | `isa-input` | `<input>` and `<textarea>` |
@@ -43,7 +44,7 @@ React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } f
 
 | Component | Own props | Renders |
 | --- | --- | --- |
-| `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional` | the whole field, ids and ARIA wired up |
+| `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional`, `inline` | the whole field, ids and ARIA wired up |
 | `Checkbox`, `Radio` | `label` or children | `isa-check` row |
 | `Fieldset` | `legend` (required), `help`, `error`, `optional` | group |
 
