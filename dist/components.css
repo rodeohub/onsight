@@ -659,6 +659,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   cursor: inherit;
 }
 .isa-check:has(input:disabled) { color: var(--isa-color-field-fg-disabled); cursor: not-allowed; }
+/* A checkbox's own error: extra space below, so it reads as part of the box above, not the next one. */
+.isa-check + .isa-error { margin-bottom: var(--isa-space-3); }
 
 /* Fieldset: groups checkboxes or radios under one question. */
 .isa-fieldset {

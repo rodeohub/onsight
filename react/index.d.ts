@@ -70,7 +70,11 @@ export interface CheckProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   /** Visible label (or pass children). */
   label?: React.ReactNode;
 }
-export declare const Checkbox: React.ForwardRefExoticComponent<CheckProps & React.RefAttributes<HTMLInputElement>>;
+export interface CheckboxProps extends CheckProps {
+  /** Error message shown below the checkbox. Sets aria-invalid and links the message. For radios, use Fieldset's error. */
+  error?: React.ReactNode;
+}
+export declare const Checkbox: React.ForwardRefExoticComponent<CheckboxProps & React.RefAttributes<HTMLInputElement>>;
 export declare const Radio: React.ForwardRefExoticComponent<CheckProps & React.RefAttributes<HTMLInputElement>>;
 
 export interface FieldsetProps extends React.FieldsetHTMLAttributes<HTMLFieldSetElement> {

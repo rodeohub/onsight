@@ -45,7 +45,8 @@ React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } f
 | Component | Own props | Renders |
 | --- | --- | --- |
 | `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional`, `inline` | the whole field, ids and ARIA wired up |
-| `Checkbox`, `Radio` | `label` or children | `isa-check` row |
+| `Checkbox` | `label` or children, `error` | `isa-check` row, with the error message after it |
+| `Radio` | `label` or children | `isa-check` row |
 | `Fieldset` | `legend` (required), `help`, `error`, `optional` | group |
 
 All other props go to the native control (`value`, `onChange`, `name`, `required`, `autoComplete`...), so they work with any form library. `optional` accepts a string for translated text.
@@ -60,7 +61,8 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
 - Inputs are 16px text and at least 44px high; checkbox and radio rows are tappable across their whole width.
 - Set `autocomplete` and the right `type` and `inputmode` so phones show the right keyboard and can fill in known data.
 - Group related checkboxes or radios in a fieldset with a legend that asks the question.
-- One column on phones. Labels above controls, not beside them.
+- A single checkbox can show its own error (`<Checkbox error="...">`). It renders the label and the message as two siblings, so in a row or a widely spaced layout, wrap it in a `<div>`. A radio error belongs to the group: use `<Fieldset error="...">`.
+- One column on phones. Labels above controls, not beside them; the exception is the inline variant for short controls such as "Rows per page".
 
 ## 8. Example
 ```html
