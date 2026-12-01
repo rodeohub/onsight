@@ -70,6 +70,7 @@ for (const part of ['class="isa-table-wrap" role="region" tabindex="0"', '<capti
   const out = render(h(Table, { caption: 'Events', columns: [{ key: 'n', header: 'Name' }], rows: [{ n: 'A' }, { n: 'B' }], rowClassName: (r, i) => (i === 0 ? 'same-event' : undefined) }));
   assert.ok(out.includes('<tr class="same-event"><td>A</td></tr><tr><td>B</td></tr>'), `Table rowClassName: ${out}`);
 }
+has(h(Table, { caption: 'W', columns: [{ key: 'n', header: 'Name', width: '12rem' }, { key: 'p', header: 'Points' }], rows: [] }), '<th scope="col" style="width:12rem">Name</th><th scope="col">Points</th>');
 has(h(Table, { caption: 'X', captionHidden: true, compact: true, stickyFirst: true, columns: [], rows: [] }), 'class="isa-table isa-table--compact isa-table--sticky-first"', 'class="isa-visually-hidden"');
 
 eq(h(Spinner, null), '<span role="status" class="isa-spinner"><span class="isa-visually-hidden">Loading</span></span>');

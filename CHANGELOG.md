@@ -3,6 +3,7 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: `Table` columns take `width`, such as `'12rem'` or `'30%'`.
 - Changed: React `Pagination` now stays visible when there is one page or none, with Previous and Next disabled. Before, it rendered nothing. To keep hiding it, use `{pageCount > 1 && <Pagination ... />}`.
 - Fix: in the `isa.js` Autocomplete, reopening the list after picking shows all options again, not only the picked one.
 - New: Autocomplete can keep text that matches no option: `allowCustomValue` in React, `data-isa-allow-custom` on the wrapper in HTML.
