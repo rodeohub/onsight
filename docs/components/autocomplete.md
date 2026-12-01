@@ -24,6 +24,8 @@ HTML (needs `dist/isa.js`): inside an `isa-field`, `<div class="isa-autocomplete
 - `<ul class="isa-autocomplete__list" id="LIST-ID" role="listbox" aria-label="..." hidden>` with `<li class="isa-autocomplete__option" role="option" data-value="...">`,
 - `<p class="isa-autocomplete__empty" role="status" hidden>No matches</p>`.
 
+Add `data-isa-allow-custom` to the wrapper to keep text that matches no option (see below).
+
 Picking an option fires `isa:select` on the wrapper with `detail: { value, label }`.
 
 React: `import { Autocomplete } from "@slacklineinternational/onsight/react"`. It renders the whole field.
@@ -39,8 +41,16 @@ React: `import { Autocomplete } from "@slacklineinternational/onsight/react"`. I
 | `help`, `error`, `optional` | as in the other form fields | |
 | `noResultsText` | text for translation | `No matches` |
 | `name` | adds a hidden input with the value | |
+| `allowCustomValue` | keep text that matches no option (see below) | `false` |
 
 Other props go to the input (`placeholder`, `disabled`, `required`).
+
+**Custom values** (`allowCustomValue`, or `data-isa-allow-custom` in HTML): the suggestions are help, not a limit.
+- Typed text stays in the field, and the value follows it while typing: `onChange(text, null)`, trimmed. In HTML the hidden input receives it.
+- Text equal to an option's label (ignoring case) counts as that option, so the same thing is not saved two ways.
+- A `value` that matches no option is shown as written. A custom text equal to an option's `value` is shown as that option.
+- There is no "No matches" line.
+- Use it only when any text is acceptable. `isa:select` still fires only when an option is picked.
 
 ## 6. States
 Closed, open, option active (arrow keys or pointer: tinted with a bar on the left), option picked (bold when the list reopens), no matches, plus the input states (focus, invalid, disabled).
@@ -50,7 +60,7 @@ Closed, open, option active (arrow keys or pointer: tinted with a bar on the lef
 - The list opens on typing, click or arrow keys, not on focus alone, so tabbing through a form does not open lists.
 - Options are 44px tall. The active option is marked by a bar and background, not color alone.
 - The field needs a visible label. The "No matches" line is a status message that screen readers announce.
-- The value is only set by picking an option. If the person types and leaves, the value stays empty: validate and show an error on the field.
+- By default the value is only set by picking an option. If the person types and leaves, the value stays empty: validate and show an error on the field. With custom values, the typed text is the value.
 
 ## 8. Example
 ```jsx

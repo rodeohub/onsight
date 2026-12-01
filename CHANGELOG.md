@@ -3,6 +3,9 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- Fix: in the `isa.js` Autocomplete, reopening the list after picking shows all options again, not only the picked one.
+- New: Autocomplete can keep text that matches no option: `allowCustomValue` in React, `data-isa-allow-custom` on the wrapper in HTML.
+- Fix: React Autocomplete no longer empties the field when you edit the text after picking an option.
 - New: `Table` takes `rowClassName`, to put a class on a row.
 - New: `Checkbox` takes `error`: the message shows below it, linked to the box, with `aria-invalid`. For radios, keep using the `error` of `Fieldset`.
 - New: inline fields, with the label beside the control, for short controls such as "Rows per page": class `isa-field--inline`, or the `inline` prop on `TextField`, `TextArea` and `SelectField`.
@@ -10,7 +13,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 - Fix: `pageList` is now exported from `@slacklineinternational/onsight/react`, as the types already said.
 - Fix: Autocomplete suggestions with a highlighted match no longer split into columns. The option label is now wrapped in a `<span>` (React and `isa.js`).
 - Fix: Dialog stays centered when a CSS reset (such as Tailwind's) removes margins.
-- Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField and Card (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
+- Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField, Card and Autocomplete (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
 
 ## 0.18.0 (2026-11-22)
 - New: `npx onsight-init`. Run it in a project root after installing. It adds a marked Onsight section to the project's `AGENTS.md` (created if missing) that points agents to the installed package's `AGENTS.md`, docs and CHANGELOG, and links `AGENTS.md` from `CLAUDE.md`. Running it again only replaces its own section. `--dry-run` shows the changes first.

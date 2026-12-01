@@ -119,6 +119,13 @@ assert.throws(() => render(h(Probe)), /ToastProvider/);
     assert.ok(out.includes(part), `Autocomplete: missing ${part}\n${out}`);
 }
 {
+  const options = [{ value: 'SUI', label: 'Switzerland' }];
+  has(h(Autocomplete, { label: 'Country', name: 'c', value: 'Austria', options, allowCustomValue: true }), 'value="Austria"', '<input type="hidden" name="c" value="Austria"/>');
+  has(h(Autocomplete, { label: 'Country', value: 'SUI', options, allowCustomValue: true }), 'value="Switzerland"');
+  has(h(Autocomplete, { label: 'Country', value: 'Austria', options }), 'value=""');
+  assert.ok(!/allowcustomvalue/i.test(render(h(Autocomplete, { label: 'Country', options, allowCustomValue: true }))), 'Autocomplete: allowCustomValue must not reach the DOM');
+}
+{
   const out = render(h(Filters, { label: 'Filter athletes', onReset() {}, activeCount: 2 }, h(TextField, { label: 'Name', id: 'n' })));
   for (const part of ['class="isa-button isa-button--neutral isa-filters__toggle" aria-expanded="false"', 'Filters (2)', 'role="group" aria-label="Filter athletes"', '<button type="button" class="isa-button isa-button--ghost">Reset</button>'])
     assert.ok(out.includes(part), `Filters: missing ${part}\n${out}`);
