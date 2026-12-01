@@ -70,6 +70,7 @@ for (const part of ['class="isa-table-wrap" role="region" tabindex="0"', '<capti
   const out = render(h(Table, { caption: 'Events', columns: [{ key: 'n', header: 'Name' }], rows: [{ n: 'A' }, { n: 'B' }], rowClassName: (r, i) => (i === 0 ? 'same-event' : undefined) }));
   assert.ok(out.includes('<tr class="same-event"><td>A</td></tr><tr><td>B</td></tr>'), `Table rowClassName: ${out}`);
 }
+has(h(Table, { caption: 'W', columns: [{ key: 'n', header: 'Name', width: '12rem' }, { key: 'p', header: 'Points' }], rows: [] }), '<th scope="col" style="width:12rem">Name</th><th scope="col">Points</th>');
 has(h(Table, { caption: 'X', captionHidden: true, compact: true, stickyFirst: true, columns: [], rows: [] }), 'class="isa-table isa-table--compact isa-table--sticky-first"', 'class="isa-visually-hidden"');
 
 eq(h(Spinner, null), '<span role="status" class="isa-spinner"><span class="isa-visually-hidden">Loading</span></span>');
@@ -102,7 +103,12 @@ assert.deepEqual(pageList(1, 1), [1]);
 const pag = render(h(Pagination, { page: 1, pageCount: 12, onPageChange() {} }));
 for (const part of ['<nav aria-label="Pagination" class="isa-pagination">', 'aria-label="Previous page" type="button" class="isa-pagination__item" disabled=""', 'aria-label="Page 1" aria-current="page"', 'class="isa-pagination__gap"', 'aria-label="Page 12"', 'aria-label="Next page"']) assert.ok(pag.includes(part), `Pagination: missing ${part} in ${pag}`);
 has(h(Pagination, { page: 2, pageCount: 3, getHref: (p) => `?page=${p}` }), '<a aria-label="Page 3" class="isa-pagination__item" href="?page=3">3</a>', 'href="?page=1"');
-eq(h(Pagination, { page: 1, pageCount: 1 }), '');
+for (const pageCount of [1, 0]) {
+  const one = render(h(Pagination, { page: 1, pageCount, onPageChange() {} }));
+  for (const part of ['aria-label="Previous page" type="button" class="isa-pagination__item" disabled=""', 'aria-label="Page 1" aria-current="page"', 'aria-label="Next page" type="button" class="isa-pagination__item" disabled=""']) assert.ok(one.includes(part), `Pagination with ${pageCount} pages: missing ${part} in ${one}`);
+  assert.ok(!one.includes('Page 0') && !one.includes('Page 2'), one);
+}
+assert.deepEqual(pageList(1, 0), [1]);
 
 eq(h(Breadcrumbs, { items: [{ href: '/', label: 'Home' }, { href: '/events', label: 'Competitions' }, { label: 'Results' }] }),
   '<nav aria-label="Breadcrumb" class="isa-breadcrumbs"><ol><li><a href="/">Home</a></li><li><a href="/events">Competitions</a></li><li><span aria-current="page">Results</span></li></ol></nav>');

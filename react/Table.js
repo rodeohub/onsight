@@ -35,7 +35,7 @@ export function Table({ columns, rows, caption, captionHidden = false, sort, onS
           columns.map((col) =>
             h(
               'th',
-              { key: col.key, scope: 'col', className: cellClass(col), 'aria-sort': col.sortable ? (sort && sort.key === col.key ? sort.direction : 'none') : undefined },
+              { key: col.key, scope: 'col', className: cellClass(col), style: col.width ? { width: col.width } : undefined, 'aria-sort': col.sortable ? (sort && sort.key === col.key ? sort.direction : 'none') : undefined },
               col.sortable ? h('button', { type: 'button', className: 'isa-table__sort', onClick: () => nextSort(col.key) }, col.header, sortIcon) : col.header,
             ),
           ),

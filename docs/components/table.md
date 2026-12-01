@@ -31,7 +31,7 @@ React: `import { Table } from "@slacklineinternational/onsight/react"`.
 
 | Prop | Type |
 | --- | --- |
-| `columns` | `{ key, header, align?, sortable?, rowHeader?, render? }[]` |
+| `columns` | `{ key, header, align?, sortable?, rowHeader?, render?, width? }[]` |
 | `rows` | data objects, already sorted and paged |
 | `caption` | names the table (required, or `aria-label`) |
 | `captionHidden` | keep the caption for screen readers only |
@@ -62,6 +62,8 @@ Row hover. Sorted column (dark label, full arrow, arrow turned for descending). 
   ]}
   rows={sortedRows} />
 ```
+Column width: `width` takes CSS such as `"12rem"` or `"30%"` and is set on the header cell. It is a preference, not an exact size. With spare room the column can come out wider; on narrow screens it gets only what the other columns leave, which can be much less; and header text, which does not wrap, can widen it. In HTML, set the same on the `<th>`.
+
 Rows that belong together (several contests of one event): give the row a class and remove its line in your own CSS.
 ```jsx
 <Table ... rows={contests}

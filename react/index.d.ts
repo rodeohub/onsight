@@ -158,6 +158,8 @@ export interface TableColumn<Row = any> {
   /** Marks the cell that names the row (rendered as a row header). */
   rowHeader?: boolean;
   render?: (row: Row, index: number) => React.ReactNode;
+  /** Preferred column width as CSS, such as '12rem' or '30%'. A preference: the browser may give the column more or less. */
+  width?: string;
 }
 export interface TableSort { key: string; direction: 'ascending' | 'descending'; }
 export interface TableProps<Row = any> {
