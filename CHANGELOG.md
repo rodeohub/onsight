@@ -13,7 +13,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 - Fix: `pageList` is now exported from `@slacklineinternational/onsight/react`, as the types already said.
 - Fix: Autocomplete suggestions with a highlighted match no longer split into columns. The option label is now wrapped in a `<span>` (React and `isa.js`).
 - Fix: Dialog stays centered when a CSS reset (such as Tailwind's) removes margins.
-- Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField and Card (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
+- Dev only, nothing changes for projects: Storybook with the accessibility addon and stories for Button, Badge, Alert, TextField, Card and Autocomplete (`npm run storybook`, `npm run test:stories`). Storybook is online at /storybook/ on the GitHub Pages site. CI has a new `stories` job and `main` is protected. The npm package is unchanged (`files` keeps dev tools out).
 
 ## 0.18.0 (2026-11-22)
 - New: `npx onsight-init`. Run it in a project root after installing. It adds a marked Onsight section to the project's `AGENTS.md` (created if missing) that points agents to the installed package's `AGENTS.md`, docs and CHANGELOG, and links `AGENTS.md` from `CLAUDE.md`. Running it again only replaces its own section. `--dry-run` shows the changes first.
