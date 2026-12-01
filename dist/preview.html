@@ -888,6 +888,7 @@ function initAutocompletes(root = document) {
     options.forEach((o, i) => { o.dataset.label = o.textContent.trim(); o.id ||= `${list.id || 'isa-ac'}-${i}`; });
     const visible = () => options.filter((o) => !o.hidden);
     let active = null;
+    let typed = false; // typing filters the list; after a pick it shows every option again
     const setActive = (o) => {
       active?.classList.remove('is-active');
       active = o;
@@ -896,7 +897,7 @@ function initAutocompletes(root = document) {
     };
     const close = () => { list.hidden = true; if (empty) empty.hidden = true; input.setAttribute('aria-expanded', 'false'); setActive(null); };
     const open = () => {
-      const q = input.value.trim().toLowerCase();
+      const q = typed ? input.value.trim().toLowerCase() : '';
       for (const o of options) {
         const label = o.dataset.label;
         const at = q ? label.toLowerCase().indexOf(q) : 0;
@@ -920,11 +921,13 @@ function initAutocompletes(root = document) {
     const select = (o) => {
       for (const x of options) x.setAttribute('aria-selected', String(x === o));
       input.value = o.dataset.label;
+      typed = false;
       if (hidden) hidden.value = o.dataset.value ?? o.dataset.label;
       close();
       box.dispatchEvent(new CustomEvent('isa:select', { bubbles: true, detail: { value: o.dataset.value ?? o.dataset.label, label: o.dataset.label } }));
     };
     input.addEventListener('input', () => {
+      typed = true;
       const text = input.value.trim();
       const match = custom ? options.find((o) => o.dataset.label.toLowerCase() === text.toLowerCase()) : null;
       for (const x of options) x.setAttribute('aria-selected', String(x === match));
