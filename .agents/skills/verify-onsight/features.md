@@ -11,6 +11,8 @@ Names are `components/<name>.examples.html`.
 | tooltip | Hover or focus; Escape closes | `[aria-describedby="ex-tip-1"]`, `#ex-tip-1` | Showing is CSS only; script handles Escape and edge fitting. Hidden bubbles use `display: none`. |
 | toast | Buttons show messages | "Show success", "Show error (stays until closed)" | Use `clock: true` to test timing. "Close" needs `exact: true`. |
 | autocomplete | Type, arrows, Enter, click, Escape | `#ex-ac-country`, `input[name="country"]` | The value is in the hidden input. |
+| picker | Button opens a panel of checkboxes (Show) or radios with icons (Discipline); Enter or Escape closes, a click outside or Tab away too | buttons "Show", "Discipline" (names start with the label), `#ex-show-button`, `#ex-disc-button`, `input[name="disc"]` | Radios close on a click, not on arrow keys. Clicking an option's text keeps focus in the panel. `#ex-size-button2` is disabled. |
+| table (selection) | Header box selects or clears all rows; row boxes | checkbox "Select all rows", "Select Athlete 1" to "Select Athlete 3", `table[data-isa-select]` | One row starts checked, so the header starts mixed (`indeterminate`). |
 | filters | Filters button on phones | button "Filters", `#ex-f-name` | Fields are always shown on wide screens. |
 | theme switch | Button toggles light and dark | `[data-isa-theme-toggle]` | No example has one: add it and call `initTheme()`, or use `dist/preview.html`. |
 
