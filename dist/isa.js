@@ -240,30 +240,42 @@ export function initPickers(root = document) {
     const panel = button && document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) continue;
     const inputs = () => [...panel.querySelectorAll('input:not(:disabled)')];
+    // A press outside closes the panel. The press on the field's own <label> counts as inside: the label
+    // forwards a click to the button, which would open the panel again.
+    const outside = (e) => { if (!box.contains(e.target) && !e.target.closest?.(`label[for="${button.id}"]`)) close(false); };
     const close = (focusButton) => {
       if (panel.hidden) return;
       panel.hidden = true;
       button.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside);
       if (focusButton) button.focus();
     };
     const open = () => {
       panel.hidden = false;
       button.setAttribute('aria-expanded', 'true');
+      document.addEventListener('pointerdown', outside);
       (inputs().find((i) => i.checked) ?? inputs()[0])?.focus();
     };
     button.addEventListener('click', () => (panel.hidden ? open() : close(false)));
     button.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && panel.hidden) { e.preventDefault(); open(); } });
-    panel.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); close(true); }
+    // Escape anywhere in the picker (also on the button, when no option can take focus); Enter inside the panel.
+    box.addEventListener('keydown', (e) => {
+      if (panel.hidden) return;
+      if (e.key === 'Escape' || (e.key === 'Enter' && panel.contains(e.target))) { e.preventDefault(); close(true); }
     });
     panel.addEventListener('change', () => pickerSummary(box));
-    // Pressing on an option's text would move focus out of the panel (labels are not focusable) and close it
-    // before the click lands. Keep focus where it is; the click still checks the box.
-    panel.addEventListener('pointerdown', (e) => { if (!e.target.matches('input')) e.preventDefault(); });
+    // A press in the panel keeps focus where it is (labels are not focusable, and Safari and Firefox on macOS
+    // do not focus a clicked box); the click still checks it, and then focus goes to that box.
+    panel.addEventListener('pointerdown', (e) => e.preventDefault());
     // A pick with the pointer closes a menu (radios); arrow keys move through radios without closing.
-    panel.addEventListener('click', (e) => { if (e.detail > 0 && e.target.matches('input[type="radio"]')) close(true); });
-    box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) close(false); });
-    document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) close(false); });
+    panel.addEventListener('click', (e) => {
+      if (!e.target.matches('input')) return;
+      if (e.detail > 0 && e.target.type === 'radio') close(true);
+      else e.target.focus();
+    });
+    // Tab away closes. Only when focus lands somewhere: a click that focuses nothing (relatedTarget null) is
+    // handled by the outside press, so a click inside the panel or on the button does not close it here.
+    box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(false); });
     box.closest('form')?.addEventListener('reset', () => setTimeout(() => pickerSummary(box)));
     pickerSummary(box);
   }

@@ -3,7 +3,7 @@
 // Docs: docs/components/picker.md
 // A button that looks like a select opens a panel of native checkboxes (pick several) or radios (pick one,
 // options may have icons). Controlled: pass value and onChange.
-import { createElement as h, forwardRef, Fragment, useEffect, useId, useRef, useState } from 'react';
+import { createElement as h, forwardRef, Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { cx, infoTooltip, labelContent, messages } from './Field.js';
 
 function makePicker(displayName, type) {
@@ -20,7 +20,7 @@ function makePicker(displayName, type) {
     const boxRef = useRef(null);
     const panelRef = useRef(null);
     const buttonRef = useRef(null);
-    const setButton = (el) => { buttonRef.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el; };
+    const setButton = useCallback((el) => { buttonRef.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el; }, [ref]);
     const picked = multiple ? options.filter((o) => (value ?? []).includes(o.value)) : options.filter((o) => o.value === value);
     const count = (labels && labels.count) || ((n) => `${n} selected`);
     const empty = placeholder ?? (multiple ? 'None selected' : 'Choose');
@@ -31,7 +31,8 @@ function makePicker(displayName, type) {
       if (!open) return;
       const inputs = [...(panelRef.current?.querySelectorAll('input:not(:disabled)') ?? [])];
       (inputs.find((i) => i.checked) ?? inputs[0])?.focus();
-      const outside = (e) => { if (!boxRef.current?.contains(e.target)) setOpen(false); };
+      // The field's own <label> counts as inside: it forwards a click to the button, which would reopen it.
+      const outside = (e) => { if (!boxRef.current?.contains(e.target) && !e.target.closest?.(`label[for="${CSS.escape(fieldId)}"]`)) setOpen(false); };
       document.addEventListener('pointerdown', outside);
       return () => document.removeEventListener('pointerdown', outside);
     }, [open]);
@@ -60,7 +61,11 @@ function makePicker(displayName, type) {
         {
           ref: boxRef,
           className: cx('isa-picker', error && 'isa-picker--invalid'),
-          onBlur: (e) => { if (!boxRef.current?.contains(e.relatedTarget)) setOpen(false); },
+          // Tab away closes. Only when focus lands somewhere: Safari and Firefox on macOS do not focus a clicked
+          // box or button (relatedTarget null), and the outside press handles clicks.
+          onBlur: (e) => { if (e.relatedTarget && !boxRef.current?.contains(e.relatedTarget)) setOpen(false); },
+          // Escape anywhere in the picker, also on the button when no option can take focus.
+          onKeyDown: (e) => { if (open && e.key === 'Escape') { e.preventDefault(); close(true); } },
         },
         h(
           'button',
@@ -89,9 +94,9 @@ function makePicker(displayName, type) {
             className: 'isa-picker__panel',
             id: panelId,
             hidden: !open,
-            onKeyDown: (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); close(true); } },
-            // Pressing on an option's text would move focus out (labels are not focusable) and close the panel.
-            onPointerDown: (e) => { if (!e.target.matches('input')) e.preventDefault(); },
+            onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); close(true); } },
+            // A press keeps focus where it is (labels are not focusable); the click then focuses the box.
+            onPointerDown: (e) => e.preventDefault(),
           },
           h(
             'fieldset',
@@ -109,7 +114,7 @@ function makePicker(displayName, type) {
                   checked: picked.includes(o),
                   onChange: () => toggle(o),
                   // A pick with the pointer closes a menu; arrow keys move through radios without closing.
-                  onClick: multiple ? undefined : (e) => { if (e.detail > 0) close(true); },
+                  onClick: (e) => { if (!multiple && e.detail > 0) close(true); else e.currentTarget.focus(); },
                 }),
                 h('span', null, icon(o), o.label),
               ),

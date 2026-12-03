@@ -56,11 +56,11 @@ React: `import { MultiSelectField, MenuSelectField } from "@slacklineinternation
 | `onChange` | Multiselect: `(values) => void`. Menu select: `(value, option) => void` | |
 | `placeholder` | button text when nothing is picked | `None selected`, `Choose` |
 | `labels` | Multiselect: `{ count: (n) => string }`, for translation | `{n} selected` |
-| `name` | name of the checkboxes or radios, for forms | |
+| `name` | name of the checkboxes or radios, for forms. Unique in the form: radios with one name are one group, so two menus sharing it would uncheck each other | |
 | `help`, `error`, `optional`, `tooltip`, `tooltipLabel` | as in the other form fields | |
 | `disabled` | disables the button | |
 
-Other props go to the button.
+Other props go to the button. Values in `value` that match no option are kept (and sent back in `onChange`) but not counted or shown.
 
 ## 6. States
 Closed, open (arrow turned over), nothing picked (placeholder in the placeholder color), one or several picked, option focused (focus ring on its box), option disabled, invalid (red border plus the error text), disabled.
@@ -69,7 +69,7 @@ Closed, open (arrow turned over), nothing picked (placeholder in the placeholder
 - Native checkboxes and radios in a fieldset: screen readers announce them as usual, and the browser handles Space, the arrow keys between radios and form submission.
 - The button is named by the label and the current choice ("Discipline Speed Highline") and says whether it is open (`aria-expanded`). It does not name itself: a button that points `aria-labelledby` at itself gets only its `<label>` text.
 - Keyboard: Enter, Space or the arrow keys on the button open the panel and move focus to the picked option (or the first). Space checks a box. Arrow keys move between radios and pick, without closing. Enter or Escape closes and returns focus to the button. Tab away closes.
-- Pointer: a click on the button opens and closes. A click on an option's text checks it; in a menu it also closes the panel. A click outside closes.
+- Pointer: a click on the button or the label opens and closes. A click on an option or its text checks it; in a menu it also closes the panel. A click outside closes. A press inside the panel does not move focus out of it, so the panel also stays open in Safari and Firefox on macOS, which do not focus clicked boxes.
 - Icons are decorative (`aria-hidden`): the option text must say it all. Do not use an icon alone.
 - The panel is 44px per row, scrolls when long, and fits a 360px screen. It opens downward only.
 - Use a placeholder that says what an empty choice means ("All records" for a filter, "None selected" in a form).
