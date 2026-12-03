@@ -2,10 +2,10 @@
 <h3>Underline (default)</h3>
 <div class="isa-tabs" role="tablist" aria-label="Sport Hub sections">
   <button type="button" class="isa-tab" role="tab" id="ex-t1" aria-controls="ex-p1" aria-selected="true">Rankings</button>
-  <button type="button" class="isa-tab" role="tab" id="ex-t2" aria-controls="ex-p2">Events</button>
-  <button type="button" class="isa-tab" role="tab" id="ex-t3" aria-controls="ex-p3">Athletes</button>
-  <button type="button" class="isa-tab" role="tab" id="ex-t4" aria-controls="ex-p4">Judges</button>
-  <button type="button" class="isa-tab" role="tab" id="ex-t5" disabled>World Records</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-t2" aria-controls="ex-p2" aria-selected="false">Events</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-t3" aria-controls="ex-p3" aria-selected="false">Athletes</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-t4" aria-controls="ex-p4" aria-selected="false">Judges</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-t5" aria-selected="false" disabled>World Records</button>
 </div>
 <div class="isa-tabpanel" role="tabpanel" id="ex-p1" aria-labelledby="ex-t1" tabindex="0">Rankings content.</div>
 <div class="isa-tabpanel" role="tabpanel" id="ex-p2" aria-labelledby="ex-t2" tabindex="0" hidden>Events content.</div>
@@ -13,16 +13,22 @@
 <div class="isa-tabpanel" role="tabpanel" id="ex-p4" aria-labelledby="ex-t4" tabindex="0" hidden>Judges content.</div>
 <h3>Large</h3>
 <div class="isa-tabs isa-tabs--large" role="tablist" aria-label="Example large tabs">
-  <button type="button" class="isa-tab" role="tab" aria-selected="true">Rankings</button>
-  <button type="button" class="isa-tab" role="tab">Events</button>
-  <button type="button" class="isa-tab" role="tab">Judges and Scoring</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-large-t1" aria-controls="ex-large-p1" aria-selected="true">Rankings</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-large-t2" aria-controls="ex-large-p2" aria-selected="false">Events</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-large-t3" aria-controls="ex-large-p3" aria-selected="false">Judges and Scoring</button>
 </div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-large-p1" aria-labelledby="ex-large-t1" tabindex="0">Rankings content.</div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-large-p2" aria-labelledby="ex-large-t2" tabindex="0" hidden>Events content.</div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-large-p3" aria-labelledby="ex-large-t3" tabindex="0" hidden>Judges and scoring content.</div>
 <h3>Pill (filters)</h3>
 <div class="isa-tabs isa-tabs--pill" role="tablist" aria-label="Category">
-  <button type="button" class="isa-tab" role="tab" aria-selected="true">Women</button>
-  <button type="button" class="isa-tab" role="tab">Men</button>
-  <button type="button" class="isa-tab" role="tab">All</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-pill-t1" aria-controls="ex-pill-p1" aria-selected="true">Women</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-pill-t2" aria-controls="ex-pill-p2" aria-selected="false">Men</button>
+  <button type="button" class="isa-tab" role="tab" id="ex-pill-t3" aria-controls="ex-pill-p3" aria-selected="false">All</button>
 </div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-pill-p1" aria-labelledby="ex-pill-t1" tabindex="0">Women events.</div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-pill-p2" aria-labelledby="ex-pill-t2" tabindex="0" hidden>Men events.</div>
+<div class="isa-tabpanel" role="tabpanel" id="ex-pill-p3" aria-labelledby="ex-pill-t3" tabindex="0" hidden>All events.</div>
 <h3>As page navigation (links)</h3>
 <nav class="isa-tabs" aria-label="Event pages">
   <a class="isa-tab" href="#" aria-current="page">Overview</a>

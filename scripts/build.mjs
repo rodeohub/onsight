@@ -136,7 +136,7 @@ ${['red', 'green', 'gray'].map((h) => `<div class="scale">${keys(`color.${h}.`).
 <h3>Shadows</h3><div class="row">${keys('shadow.').map((k) => `<div class="box" style="border-color:transparent;box-shadow:${base[k].value};border-radius:var(--isa-radius-lg)"><code>${k.slice(7)}</code></div>`).join('')}</div>
 <h3>Screen sizes</h3><p>Layouts start from the phone and change at: ${keys('breakpoint.').map((k) => `<code>${k.slice(11)}</code> ${px(base[k].value)}`).join(', ')}. Content is at most ${px(base['size.content-max'].value)} wide; text pages ${px(base['size.content-narrow'].value)}. Touch targets: ${px(base['size.touch-target'].value)}.</p>`],
 ];
-const compTitle = (f) => f.replace('.examples.html', '').replace(/^./, (c) => c.toUpperCase()).replace('Field', 'Form fields').replace('Navigation', 'Header, navigation and footer').replace('Empty', 'Empty state').replace('Page', 'Page layout');
+const compTitle = (f) => f.replace('.examples.html', '').replace(/^./, (c) => c.toUpperCase()).replace('Field', 'Form fields').replace('Navigation', 'Header, navigation and footer').replace('Empty', 'Empty state').replace('Page', 'Page layout').replace('Picker', 'Multiselect and menu select');
 const comps = readdirSync('components').filter((f) => f.endsWith('.examples.html')).sort().map((f) => [compTitle(f), readFileSync(`components/${f}`, 'utf8')]);
 // Color roles, grouped by what they are for.
 const roleRow = (k) => `<tr><td><code>${k.slice(6)}</code></td><td>${sw(v(k))}</td>${dark ? `<td>${sw(resolve(dark, dark[k].value))}</td>` : ''}<td>${all[k].description ?? ''}</td></tr>`;
@@ -205,7 +205,7 @@ td.ondark{background:#151515}
 </style></head>
 <body><a class="isa-skip-link" href="#main">Skip to content</a>
 <div class="layout"><nav class="toc toc-side" aria-label="Contents"><strong>${name}</strong><ul>${tocList}</ul></nav>
-<main id="main"><div class="row" style="justify-content:space-between" id="top"><span class="mast">${logo('isa-wide/isa-wide-color.svg', 'International Slackline Association', 40).replace('<img ', '<img class="only-light" ')}${logo('isa-wide/isa-wide-white.svg', 'International Slackline Association', 40).replace('<img ', '<img class="only-dark" ')}</span>${themeButton}</div>
+<main id="main" tabindex="-1"><div class="row" style="justify-content:space-between" id="top"><span class="mast">${logo('isa-wide/isa-wide-color.svg', 'International Slackline Association', 40).replace('<img ', '<img class="only-light" ')}${logo('isa-wide/isa-wide-white.svg', 'International Slackline Association', 40).replace('<img ', '<img class="only-dark" ')}</span>${themeButton}</div>
 <h1>${name}</h1><p class="lead">The official design system of the International Slackline Association (ISA). Version ${pkg.version}.</p><p>The decisions first (colors, logos, fonts, spacing), then live examples of every component, built from the same CSS that projects install. Press Tab to see focus rings.</p>
 <details class="toc toc-top"><summary>Contents</summary><nav aria-label="Contents"><ul>${tocList}</ul></nav></details>
 ${foundations.map(([t, b]) => section(t, b)).join('\n')}
