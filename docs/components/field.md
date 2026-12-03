@@ -7,7 +7,7 @@
 - Live examples: `components/field.examples.html` (rendered in `dist/preview.html`)
 
 ## 2. Overview
-The parts of a form: label, help text, error text, text input, text area, select, checkbox, radio, and a fieldset that groups checkboxes or radios.
+The parts of a form: label, help text, error text, text input, text area, select, file input, checkbox, radio, and a fieldset that groups checkboxes or radios.
 
 | Need | Use |
 | --- | --- |
@@ -17,8 +17,9 @@ The parts of a form: label, help text, error text, text input, text area, select
 | One choice from 2 to 4 options | Radios in a fieldset |
 | Several choices | Checkboxes in a fieldset |
 | A single yes/no (consent) | One checkbox |
+| Uploading files (photos, documents) | File input |
 
-Not built yet: autocomplete, date picker, file upload, toggle switch. Use native inputs with `isa-input` until they exist.
+Not built yet: date picker, toggle switch, a drag-and-drop area for files. For suggestions while typing, see [Autocomplete](autocomplete.md). Use native inputs with `isa-input` until they exist.
 
 ## 3. Anatomy
 Field: label, optional help text, control, optional error text, in that order. Help sits above the control so it is read first and stays visible above a phone keyboard.
@@ -35,17 +36,17 @@ HTML classes:
 | `isa-field--inline` | added to the wrapper: label beside the control. For short, self-explanatory controls such as "Rows per page", without help text; an error wraps below |
 | `isa-label` | `<label>` or `<legend>`; add `<span class="isa-label__optional">(optional)</span>` when optional |
 | `isa-help`, `isa-error` | `<p>` with an `id`, linked by `aria-describedby` |
-| `isa-input` | `<input>` and `<textarea>` |
+| `isa-input` | `<input>` and `<textarea>`; also `<input type="file">`, where the browser's "Choose file" button looks like a small neutral button |
 | `isa-select` | `<span>` wrapped around a native `<select>` |
 | `isa-check` | `<label>` wrapped around a checkbox or radio and its text |
 | `isa-fieldset` | `<fieldset>` with a `<legend class="isa-label">` |
 | `isa-label-row` | a `<div>` around the label and an info [Tooltip](tooltip.md), so the button sits beside the label (a `<label>` may hold only its control). In a fieldset, put the class on the `<legend>` itself, wrap the legend text in a `<span id>` and name the fieldset with `aria-labelledby` pointing to that span |
 
-React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
+React: `import { TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
 
 | Component | Own props | Renders |
 | --- | --- | --- |
-| `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional`, `inline`, `tooltip`, `tooltipLabel` | the whole field, ids and ARIA wired up |
+| `TextField`, `TextArea`, `SelectField`, `FileField` | `label` (required), `help`, `error`, `optional`, `inline`, `tooltip`, `tooltipLabel` | the whole field, ids and ARIA wired up |
 | `Checkbox` | `label` or children, `error` | `isa-check` row, with the error message after it |
 | `Radio` | `label` or children | `isa-check` row |
 | `Fieldset` | `legend` (required), `help`, `error`, `optional`, `tooltip`, `tooltipLabel` | group |
@@ -63,6 +64,7 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
 - Set `autocomplete` and the right `type` and `inputmode` so phones show the right keyboard and can fill in known data.
 - Group related checkboxes or radios in a fieldset with a legend that asks the question.
 - A single checkbox can show its own error (`<Checkbox error="...">`). It renders the label and the message as two siblings, so in a row or a widely spaced layout, wrap it in a `<div>`. A radio error belongs to the group: use `<Fieldset error="...">`.
+- File input: a native `<input type="file">`, so it works with the keyboard, screen readers and the phone's camera and file picker. Say in the help text which files are accepted and how large they may be, and set `accept` to match (`accept="image/*"`, `accept=".pdf"`). The browser shows the button text and the file name in its own language, and it cannot be styled further. Its value cannot be set from code: read the files in `onChange` or from the form. Check type and size again after upload, and show what went wrong as the field's `error`.
 - Tooltip (`tooltip`): an info button beside the label with a short extra hint, such as what a term means. Anything people need to fill in the field goes in `help`, which is always visible; tooltips are easy to miss on phones. The button is named "About <label>" (set `tooltipLabel` when the label is not plain text, or to translate). The hint is linked to the button, not to the control, so screen readers do not read it twice.
 - One column on phones. Labels above controls, not beside them; the exception is the inline variant for short controls such as "Rows per page".
 
@@ -95,6 +97,7 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
 ```jsx
 <TextField label="Email" type="email" autoComplete="email" error={errors.email} {...register("email")} />
 <SelectField label="Country" name="country"><option>Switzerland</option></SelectField>
+<FileField label="Event poster" accept="image/*" help="A JPG or PNG, up to 5 MB." onChange={(e) => setPoster(e.target.files[0])} />
 <SelectField label="Contest size" tooltip="The size sets how many ranking points an event gives."><option>Small</option></SelectField>
 <Fieldset legend="Disciplines">
   <Checkbox name="d" value="freestyle" label="Freestyle Highline" />
