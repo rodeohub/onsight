@@ -9,8 +9,7 @@ before(async () => { browser = await launch(); });
 after(async () => { await browser?.close(); });
 
 // One fresh page per test; script errors and missing files fail it.
-// "todo" marks a known failure: it is reported but does not fail the run.
-const on = (title, name, { todo, ...options }, run) => test(title, { todo }, async () => {
+const on = (title, name, options, run) => test(title, async () => {
   const { page, errors, close } = await openExample(browser, name, options);
   try { await run(page); assert.deepEqual(errors, []); } finally { await close(); }
 });
@@ -74,6 +73,13 @@ for (const [name, opener, id] of [
 });
 
 describe('tooltip', () => {
+  on('hidden bubbles take no space at 320px', 'tooltip', { width: 320 }, async (page) => {
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
+  });
+  on('the hidden text still describes its button', 'tooltip', {}, async (page) => {
+    const button = page.getByRole('button', { name: 'About contest size', description: 'The size sets how many ranking points an event gives.' });
+    assert.equal(await button.count(), 1);
+  });
   const tip = (page) => page.locator('#ex-tip-1');
   const trigger = '[aria-describedby="ex-tip-1"]';
   on('shows on focus, Escape hides it, it comes back next time', 'tooltip', {}, async (page) => {
@@ -206,8 +212,7 @@ describe('theme switch', () => {
 
 describe('360px, light and dark', () => {
   for (const name of ['tabs', 'dialog', 'drawer', 'tooltip', 'toast', 'autocomplete', 'filters', 'navigation']) {
-    const todo = name === 'tooltip' && 'known bug: hidden bubbles widen the page below 362px';
-    for (const theme of ['light', 'dark']) on(`${name} (${theme}) has no sideways scroll`, name, { theme, todo }, async (page) => {
+    for (const theme of ['light', 'dark']) on(`${name} (${theme}) has no sideways scroll`, name, { theme }, async (page) => {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
     });
   }
