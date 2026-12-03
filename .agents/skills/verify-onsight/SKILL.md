@@ -17,7 +17,7 @@ Nothing to start. `scripts/behavior-harness.mjs` loads `components/<name>.exampl
 ## Doctor
     npm run test:behavior
 
-If Chromium is missing: `npx playwright install chromium`. A failure here is a finding: report it before driving anything. `todo` lines are known failures; mention them if they touch your change.
+If Chromium is missing: `npx playwright install chromium`. A failure here is a finding: report it before driving anything.
 
 ## Drive
 1. Look up the component in `features.md`.

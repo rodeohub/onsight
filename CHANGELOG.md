@@ -3,7 +3,8 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
-- Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`. Known issue found by them: tooltips near the screen edge can cause sideways scroll below 362px.
+- Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`.
+- Fix: hidden tooltips no longer take up space, so they cannot make a narrow page scroll sideways. Tooltips now fade in and disappear without a fade.
 - New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
 - Docs: how to lay out a table footer (count, Rows per page, Pagination) on one centered line, in `pagination.md` and the rankings example page.
 
