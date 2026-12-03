@@ -70,12 +70,15 @@ Agents working with Roberto: raise the open questions with him at the start of a
 | 2026-12-01 | Autocomplete can accept custom text (opt-in, GitHub issue 9). Whatever is typed counts; no extra "Use this" row to choose. Text equal to an option label counts as that option. | Roberto, Claude |
 | 2026-12-01 | Autocomplete stories added (a sixth component), including interaction tests, so CI catches typing behavior that static rendering cannot. | Roberto, Claude |
 | 2026-12-01 | Pagination always shows, also with one page (GitHub issue 9), so table footers do not jump. Not chosen: an opt-in prop that keeps the old default. | Roberto |
+| 2026-12-03 | On trial, to keep or remove after real use: browser tests for `isa.js` (`npm run test:behavior`, in CI) and a `verify-onsight` agent skill for checks a person would make by eye. Written for this repo, not installed from Cursor's `create-verification-skill`. | Roberto, Claude |
 
 ## Pending actions
+- **Verification trial (started 2026-12-03):** after the next few component changes, decide whether `test:behavior` and `verify-onsight` stay. To remove: `scripts/behavior-harness.mjs`, `scripts/test-behavior.mjs`, the script in `package.json`, the CI step, and `verify-onsight` in `.claude/skills/` and `.agents/skills/`.
 - **Storybook stories (go-ahead needed per batch):** done: Button, Badge, Alert, TextField, Card (approved by Roberto 2026-11-23) and Autocomplete (approved 2026-12-01); 50 tests, accessibility violations fail the run. The other React components have none yet (Avatar, Breadcrumbs, Dialog, Drawer, EmptyState, Fieldset, Filters, Navigation and Header/Footer, Page, Pagination, Spinner, Table, Tabs, Theme, Toast, Tooltip, TextArea, SelectField, Checkbox, Radio). Planned in batches: forms, navigation, overlays. Do not write more until Roberto says so.
 - **Missing logos:** more may follow (for example ISA Nature). Roberto provides the SVGs; they go into `assets/logos/` (list in `assets/logos/README.md`, Still missing).
 
 ## Open questions
+7. **Tooltip widens narrow pages (open):** hidden tooltip bubbles still take up space, so `components/tooltip.examples.html` scrolls sideways below 362px (2px at 360px). The test is marked `todo` until fixed.
 3. **Solid badges (parked by Roberto, 2026-11-14):** SportHub has two solid badges (athlete: white on red, judge: white on green). Add a solid badge style, or keep soft and outline only? Do not raise again until Roberto does or the SportHub migration starts.
 
 4. **Custom address for Storybook and the preview page (open, optional):** both are on GitHub Pages. A subdomain such as onsight.whyrodeo.com or an ISA domain can point to them later with one DNS record and a custom domain in the repo's Pages settings (verify the domain in GitHub first). Revisit when the repository moves to the `slacklineinternational` account.

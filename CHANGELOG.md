@@ -2,6 +2,9 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
+## Unreleased
+- Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`. Known issue found by them: tooltips near the screen edge can cause sideways scroll below 362px.
+
 ## 0.19.0 (2026-12-02)
 - New: `Table` columns take `width`, such as `'12rem'` or `'30%'`.
 - Changed: React `Pagination` now stays visible when there is one page or none, with Previous and Next disabled. Before, it rendered nothing. To keep hiding it, use `{pageCount > 1 && <Pagination ... />}`.

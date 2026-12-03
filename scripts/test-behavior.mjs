@@ -1,0 +1,214 @@
+// Drives dist/isa.js in a real browser against components/*.examples.html, with mouse and keyboard.
+//   npm run test:behavior      (needs Chromium: npx playwright install chromium)
+import assert from 'node:assert/strict';
+import { after, before, describe, test } from 'node:test';
+import { launch, openExample } from './behavior-harness.mjs';
+
+let browser;
+before(async () => { browser = await launch(); });
+after(async () => { await browser?.close(); });
+
+// One fresh page per test; script errors and missing files fail it.
+// "todo" marks a known failure: it is reported but does not fail the run.
+const on = (title, name, { todo, ...options }, run) => test(title, { todo }, async () => {
+  const { page, errors, close } = await openExample(browser, name, options);
+  try { await run(page); assert.deepEqual(errors, []); } finally { await close(); }
+});
+
+const attr = (locator, name) => locator.getAttribute(name);
+const focused = (page) => page.evaluate(() => document.activeElement.id || document.activeElement.getAttribute('aria-label') || document.activeElement.textContent.trim());
+const visible = (locator, yes = true) => locator.waitFor({ state: yes ? 'visible' : 'hidden' });
+
+describe('tabs', () => {
+  on('click shows only the matching panel', 'tabs', {}, async (page) => {
+    await page.click('#ex-t2');
+    assert.equal(await attr(page.locator('#ex-t2'), 'aria-selected'), 'true');
+    assert.equal(await attr(page.locator('#ex-t1'), 'aria-selected'), 'false');
+    await visible(page.locator('#ex-p2'));
+    await visible(page.locator('#ex-p1'), false);
+  });
+  on('arrows, Home and End move selection and skip disabled tabs', 'tabs', {}, async (page) => {
+    await page.focus('#ex-t1');
+    for (const [key, id] of [['ArrowRight', 'ex-t2'], ['End', 'ex-t4'], ['ArrowRight', 'ex-t1'], ['ArrowLeft', 'ex-t4'], ['Home', 'ex-t1']]) {
+      await page.keyboard.press(key);
+      assert.equal(await focused(page), id, `after ${key}`);
+      assert.equal(await attr(page.locator(`#${id}`), 'aria-selected'), 'true');
+    }
+  });
+  on('only the selected tab is in the Tab order', 'tabs', {}, async (page) => {
+    await page.focus('#ex-t1');
+    await page.keyboard.press('Tab');
+    assert.equal(await focused(page), 'ex-p1');
+  });
+});
+
+for (const [name, opener, id] of [
+  ['dialog', 'Open dialog', 'ex-dialog'],
+  ['drawer', 'Open drawer (right)', 'ex-drawer-end'],
+  ['navigation', 'Menu', 'ex-menu'],
+]) describe(`${name}: #${id}`, () => {
+  const button = (page) => page.getByRole('button', { name: opener, exact: true });
+  const open = async (page) => { await button(page).click(); await visible(page.locator(`#${id}`)); };
+  on('opens as a modal with focus inside; Escape closes and returns focus', name, {}, async (page) => {
+    await button(page).focus();
+    await page.keyboard.press('Enter');
+    await visible(page.locator(`#${id}`));
+    assert.ok(await page.evaluate((d) => document.getElementById(d).matches(':modal') && document.getElementById(d).contains(document.activeElement), id));
+    await page.keyboard.press('Escape');
+    await visible(page.locator(`#${id}`), false);
+    assert.equal(await focused(page), opener);
+  });
+  on('close button closes', name, {}, async (page) => {
+    await open(page);
+    await page.locator(`#${id} [aria-label="Close"]`).click();
+    await visible(page.locator(`#${id}`), false);
+  });
+  on('click on the dimmed area closes, click inside does not', name, { width: 700 }, async (page) => {
+    await open(page);
+    await page.locator(`#${id} h2`).click();
+    assert.ok(await page.locator(`#${id}`).isVisible());
+    const box = await page.locator(`#${id}`).boundingBox();
+    await page.mouse.click(box.x > 20 ? 5 : 695, 5);
+    await visible(page.locator(`#${id}`), false);
+  });
+});
+
+describe('tooltip', () => {
+  const tip = (page) => page.locator('#ex-tip-1');
+  const trigger = '[aria-describedby="ex-tip-1"]';
+  on('shows on focus, Escape hides it, it comes back next time', 'tooltip', {}, async (page) => {
+    await page.focus(trigger);
+    await visible(tip(page));
+    await page.keyboard.press('Escape');
+    await visible(tip(page), false);
+    await page.locator(trigger).blur();
+    await page.focus(trigger);
+    await visible(tip(page));
+  });
+  for (const id of ['ex-tip-1', 'ex-tip-2']) on(`#${id} stays on screen at 360px`, 'tooltip', {}, async (page) => {
+    await page.focus(`[aria-describedby="${id}"]`);
+    await visible(page.locator(`#${id}`));
+    const box = await page.locator(`#${id}`).boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= 360, `from ${box.x} to ${box.x + box.width}`);
+  });
+});
+
+describe('toast', () => {
+  const toasts = (page) => page.locator('.isa-toast');
+  const show = (page, name) => page.getByRole('button', { name }).click();
+  on('success leaves after 6 seconds', 'toast', { clock: true }, async (page) => {
+    await show(page, 'Show success');
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(5000);
+    assert.equal(await toasts(page).count(), 1);
+    await page.clock.runFor(1500);
+    assert.equal(await toasts(page).count(), 0);
+  });
+  on('stays while hovered', 'toast', { clock: true }, async (page) => {
+    await show(page, 'Show info');
+    await toasts(page).hover();
+    await page.clock.runFor(20000);
+    assert.equal(await toasts(page).count(), 1);
+  });
+  on('error is an alert, stays, and closes with its button', 'toast', { clock: true }, async (page) => {
+    await show(page, 'Show error (stays until closed)');
+    await page.clock.runFor(60000);
+    assert.equal(await attr(toasts(page), 'role'), 'alert');
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    assert.equal(await toasts(page).count(), 0);
+  });
+  on('message is inserted as text, never as HTML', 'toast', {}, async (page) => {
+    await page.evaluate(async () => (await import('/dist/isa.js')).showToast('<img src=x onerror=alert(1)>', { title: '<b>t</b>' }));
+    assert.equal(await page.locator('.isa-toast__body img, .isa-toast__body b').count(), 0);
+  });
+});
+
+describe('autocomplete', () => {
+  const input = '#ex-ac-country';
+  const options = (page) => page.locator('[role="option"]:visible').allTextContents();
+  const value = (page) => page.inputValue('input[name="country"]');
+  on('typing filters; arrows and Enter pick an option', 'autocomplete', {}, async (page) => {
+    await page.fill(input, 'an');
+    assert.deepEqual(await options(page), ['France', 'Germany', 'Switzerland']); // every country containing "an"
+    await page.keyboard.press('ArrowDown');
+    assert.ok(await attr(page.locator(input), 'aria-activedescendant'));
+    await page.keyboard.press('Enter');
+    assert.equal(await page.inputValue(input), 'France');
+    assert.equal(await value(page), 'FRA');
+    assert.equal(await attr(page.locator(input), 'aria-expanded'), 'false');
+  });
+  on('click picks; reopening shows every option', 'autocomplete', {}, async (page) => {
+    await page.fill(input, 'bra');
+    await page.getByRole('option', { name: 'Brazil' }).click();
+    assert.equal(await value(page), 'BRA');
+    await page.click(input);
+    assert.equal((await options(page)).length, 7);
+  });
+  on('no match shows the empty message; Escape closes it', 'autocomplete', {}, async (page) => {
+    await page.fill(input, 'zzz');
+    await visible(page.getByText('No matches'));
+    assert.equal(await value(page), '');
+    await page.keyboard.press('Escape');
+    await visible(page.getByText('No matches'), false);
+  });
+  on('data-isa-allow-custom keeps typed text', 'autocomplete', {}, async (page) => {
+    await page.evaluate(async () => {
+      const box = document.querySelector('[data-isa-autocomplete]');
+      const copy = box.cloneNode(true); // a fresh element, without the first init's listeners
+      delete copy.dataset.isaReady;
+      copy.setAttribute('data-isa-allow-custom', '');
+      box.replaceWith(copy);
+      (await import('/dist/isa.js')).initAutocompletes();
+    });
+    await page.fill(input, 'Narnia');
+    assert.equal(await value(page), 'Narnia');
+    await visible(page.getByText('No matches'), false);
+  });
+});
+
+describe('filters', () => {
+  on('on phones the Filters button opens and closes the fields', 'filters', {}, async (page) => {
+    const toggle = page.getByRole('button', { name: 'Filters', exact: true });
+    await visible(page.locator('#ex-f-name'), false);
+    await toggle.click();
+    assert.equal(await attr(toggle, 'aria-expanded'), 'true');
+    await visible(page.locator('#ex-f-name'));
+    await toggle.click();
+    await visible(page.locator('#ex-f-name'), false);
+  });
+  on('on wide screens the fields are always shown', 'filters', { width: 1024 }, async (page) => {
+    await visible(page.locator('#ex-f-name'));
+    await visible(page.locator('.isa-filters__toggle'), false);
+  });
+});
+
+// The examples have no theme switch, so add one and start it the way a page would.
+describe('theme switch', () => {
+  const addSwitch = (page) => page.evaluate(async () => {
+    document.querySelector('main').insertAdjacentHTML('afterbegin', '<button type="button" data-isa-theme-toggle aria-pressed="false">Dark mode</button>');
+    (await import('/dist/isa.js')).initTheme();
+  });
+  const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme);
+  const pressed = (page) => page.getByRole('button', { name: 'Dark mode' }).getAttribute('aria-pressed');
+  on('switches, reports its state and is remembered after a reload', 'tabs', {}, async (page) => {
+    await addSwitch(page);
+    await page.getByRole('button', { name: 'Dark mode' }).click();
+    assert.equal(await theme(page), 'dark');
+    assert.equal(await pressed(page), 'true');
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  });
+  on('data-theme="system" follows the device', 'tabs', { theme: 'system', colorScheme: 'dark' }, async (page) => {
+    await addSwitch(page);
+    assert.equal(await pressed(page), 'true');
+  });
+});
+
+describe('360px, light and dark', () => {
+  for (const name of ['tabs', 'dialog', 'drawer', 'tooltip', 'toast', 'autocomplete', 'filters', 'navigation']) {
+    const todo = name === 'tooltip' && 'known bug: hidden bubbles widen the page below 362px';
+    for (const theme of ['light', 'dark']) on(`${name} (${theme}) has no sideways scroll`, name, { theme, todo }, async (page) => {
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
+    });
+  }
+});
