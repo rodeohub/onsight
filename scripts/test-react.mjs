@@ -45,6 +45,16 @@ has(h(Checkbox, { label: 'Agree', id: 'a', error: 'Accept the terms', 'aria-desc
 lacks(h(Radio, { name: 'g', label: 'Women', error: 'Choose one' }), 'Choose one');
 lacks(h(Radio, { name: 'g', label: 'Women', error: 'Choose one' }), 'error=');
 has(h(Fieldset, { legend: 'Category', id: 'f', error: 'Choose one' }), '<fieldset id="f" class="isa-fieldset" aria-describedby="f-error"><legend class="isa-label">Category</legend>', 'id="f-error"');
+// Tooltip beside the label: the button sits outside the <label>, is named after the label, and the hint is not on the input.
+has(h(SelectField, { label: 'Contest size', id: 's', tooltip: 'Sets the points' }, h('option', null, 'S')),
+  '<div class="isa-label-row"><label class="isa-label" for="s">Contest size</label><span class="isa-tooltip">', 'aria-label="About Contest size"', 'role="tooltip"');
+lacks(h(SelectField, { label: 'Contest size', id: 's', tooltip: 'Sets the points' }), 'tooltip=');
+lacks(h(TextField, { label: 'Size', tooltip: 'Hint', tooltipLabel: 'About size' }), 'tooltiplabel=');
+has(h(TextField, { label: h('b', null, 'Size'), id: 's', tooltip: 'Hint', tooltipLabel: 'About size' }), 'aria-label="About size"');
+lacks(h(TextField, { label: 'Email', id: 'e' }), 'isa-label-row');
+has(h(Fieldset, { legend: 'Format', id: 'g', tooltip: 'Open or invitational' }),
+  '<fieldset id="g" class="isa-fieldset" aria-labelledby="g-legend"><legend class="isa-label isa-label-row"><span id="g-legend">Format</span>', 'aria-label="About Format"');
+lacks(h(Fieldset, { legend: 'Category', id: 'f' }), 'aria-labelledby');
 const auto = render(h(TextField, { label: 'Auto' }));
 assert.equal(auto.match(/for="([^"]+)"/)[1], auto.match(/<input id="([^"]+)"/)[1]);
 

@@ -39,15 +39,16 @@ HTML classes:
 | `isa-select` | `<span>` wrapped around a native `<select>` |
 | `isa-check` | `<label>` wrapped around a checkbox or radio and its text |
 | `isa-fieldset` | `<fieldset>` with a `<legend class="isa-label">` |
+| `isa-label-row` | a `<div>` around the label and an info [Tooltip](tooltip.md), so the button sits beside the label (a `<label>` may hold only its control). In a fieldset, put the class on the `<legend>` itself, wrap the legend text in a `<span id>` and name the fieldset with `aria-labelledby` pointing to that span |
 
 React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
 
 | Component | Own props | Renders |
 | --- | --- | --- |
-| `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional`, `inline` | the whole field, ids and ARIA wired up |
+| `TextField`, `TextArea`, `SelectField` | `label` (required), `help`, `error`, `optional`, `inline`, `tooltip`, `tooltipLabel` | the whole field, ids and ARIA wired up |
 | `Checkbox` | `label` or children, `error` | `isa-check` row, with the error message after it |
 | `Radio` | `label` or children | `isa-check` row |
-| `Fieldset` | `legend` (required), `help`, `error`, `optional` | group |
+| `Fieldset` | `legend` (required), `help`, `error`, `optional`, `tooltip`, `tooltipLabel` | group |
 
 All other props go to the native control (`value`, `onChange`, `name`, `required`, `autoComplete`...), so they work with any form library. `optional` accepts a string for translated text.
 
@@ -62,6 +63,7 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
 - Set `autocomplete` and the right `type` and `inputmode` so phones show the right keyboard and can fill in known data.
 - Group related checkboxes or radios in a fieldset with a legend that asks the question.
 - A single checkbox can show its own error (`<Checkbox error="...">`). It renders the label and the message as two siblings, so in a row or a widely spaced layout, wrap it in a `<div>`. A radio error belongs to the group: use `<Fieldset error="...">`.
+- Tooltip (`tooltip`): an info button beside the label with a short extra hint, such as what a term means. Anything people need to fill in the field goes in `help`, which is always visible; tooltips are easy to miss on phones. The button is named "About <label>" (set `tooltipLabel` when the label is not plain text, or to translate). The hint is linked to the button, not to the control, so screen readers do not read it twice.
 - One column on phones. Labels above controls, not beside them; the exception is the inline variant for short controls such as "Rows per page".
 
 ## 8. Example
@@ -73,6 +75,17 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
   <p class="isa-error" id="email-error"><svg aria-hidden="true" ...></svg> Enter a full email address, like name@example.org.</p>
 </div>
 
+<div class="isa-field">
+  <div class="isa-label-row">
+    <label class="isa-label" for="size">Contest size</label>
+    <span class="isa-tooltip">
+      <button type="button" class="isa-button isa-button--ghost isa-button--icon isa-button--small" aria-label="About contest size" aria-describedby="size-tip"><svg aria-hidden="true" ...></svg></button>
+      <span class="isa-tooltip__content" role="tooltip" id="size-tip">The size sets how many ranking points an event gives.</span>
+    </span>
+  </div>
+  <span class="isa-select"><select id="size">...</select></span>
+</div>
+
 <fieldset class="isa-fieldset">
   <legend class="isa-label">Category</legend>
   <label class="isa-check"><input type="radio" name="category" value="women"> <span>Women</span></label>
@@ -82,6 +95,7 @@ Default, hover (darker border), focus (ring), invalid (`aria-invalid="true"`: th
 ```jsx
 <TextField label="Email" type="email" autoComplete="email" error={errors.email} {...register("email")} />
 <SelectField label="Country" name="country"><option>Switzerland</option></SelectField>
+<SelectField label="Contest size" tooltip="The size sets how many ranking points an event gives."><option>Small</option></SelectField>
 <Fieldset legend="Disciplines">
   <Checkbox name="d" value="freestyle" label="Freestyle Highline" />
   <Checkbox name="d" value="speed" label="Speed Highline" />

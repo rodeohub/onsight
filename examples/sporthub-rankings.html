@@ -100,16 +100,19 @@ main p { margin: 0; }
           </table>
         </div>
 
-        <nav class="isa-pagination" aria-label="Pagination">
-          <ul class="isa-pagination__list">
-            <li><button type="button" class="isa-pagination__item" aria-label="Previous page" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="isa-pagination__word">Previous</span></button></li>
-            <li><button type="button" class="isa-pagination__item" aria-label="Page 1" aria-current="page">1</button></li>
-            <li><button type="button" class="isa-pagination__item" aria-label="Page 2">2</button></li>
-            <li><span class="isa-pagination__gap" aria-hidden="true">…</span></li>
-            <li><button type="button" class="isa-pagination__item" aria-label="Page 30">30</button></li>
-            <li><button type="button" class="isa-pagination__item" aria-label="Next page"><span class="isa-pagination__word">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
-          </ul>
-        </nav>
+        <div class="split">
+          <div class="isa-field isa-field--inline"><label class="isa-label" for="rows">Rows per page</label><span class="isa-select"><select id="rows"><option>10</option><option>50</option><option>100</option></select></span></div>
+          <nav class="isa-pagination" aria-label="Pagination">
+            <ul class="isa-pagination__list">
+              <li><button type="button" class="isa-pagination__item" aria-label="Previous page" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="isa-pagination__word">Previous</span></button></li>
+              <li><button type="button" class="isa-pagination__item" aria-label="Page 1" aria-current="page">1</button></li>
+              <li><button type="button" class="isa-pagination__item" aria-label="Page 2">2</button></li>
+              <li><span class="isa-pagination__gap" aria-hidden="true">…</span></li>
+              <li><button type="button" class="isa-pagination__item" aria-label="Page 30">30</button></li>
+              <li><button type="button" class="isa-pagination__item" aria-label="Next page"><span class="isa-pagination__word">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </section>
 

@@ -14,6 +14,8 @@ export const Error = { args: { error: 'Enter an email address like name@example.
 export const HelpAndError = {
   args: { help: 'We only use it to confirm your registration.', error: 'Enter an email address like name@example.com.', defaultValue: 'name@' },
 };
+export const WithTooltip = { args: { label: 'Bib number', type: 'text', tooltip: 'The number on your shirt, given at check-in.' } };
+export const InlineWithTooltip = { args: { label: 'Bib number', type: 'text', inline: true, size: 6, tooltip: 'The number on your shirt, given at check-in.' } };
 export const Inline = { args: { label: 'Bib number', type: 'text', inline: true, size: 6 } };
 export const Disabled = { args: { disabled: true, defaultValue: 'locked@example.com' } };
 export const Required = { args: { required: true } };

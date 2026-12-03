@@ -390,6 +390,23 @@ td.ondark{background:#151515}
       </select>
     </span>
   </div>
+  <!-- Label with a tooltip: the info button sits beside the label, not inside it. -->
+  <div class="isa-field">
+    <div class="isa-label-row">
+      <label class="isa-label" for="ex-size">Contest size</label>
+      <span class="isa-tooltip">
+        <button type="button" class="isa-button isa-button--ghost isa-button--icon isa-button--small" aria-label="About contest size" aria-describedby="ex-size-tip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+        <span class="isa-tooltip__content" role="tooltip" id="ex-size-tip">The size sets how many ranking points an event gives.</span>
+      </span>
+    </div>
+    <span class="isa-select">
+      <select id="ex-size">
+        <option>Small</option>
+        <option>Medium</option>
+        <option>Large</option>
+      </select>
+    </span>
+  </div>
   <div class="isa-field isa-field--inline">
     <label class="isa-label" for="ex-rows">Rows per page</label>
     <span class="isa-select">
@@ -413,6 +430,17 @@ td.ondark{background:#151515}
     <label class="isa-check"><input type="checkbox" checked> <span>Freestyle Highline</span></label>
     <label class="isa-check"><input type="checkbox"> <span>Speed Highline</span></label>
     <label class="isa-check"><input type="checkbox" disabled> <span>Rigging (not offered at this event)</span></label>
+  </fieldset>
+  <!-- Fieldset with a tooltip: the legend is the row, and aria-labelledby names the group by the legend text only. -->
+  <fieldset class="isa-fieldset" aria-labelledby="ex-format-legend">
+    <legend class="isa-label isa-label-row"><span id="ex-format-legend">Format</span>
+      <span class="isa-tooltip">
+        <button type="button" class="isa-button isa-button--ghost isa-button--icon isa-button--small" aria-label="About format" aria-describedby="ex-format-tip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+        <span class="isa-tooltip__content" role="tooltip" id="ex-format-tip">Open events take any athlete; invitational events only invited ones.</span>
+      </span>
+    </legend>
+    <label class="isa-check"><input type="radio" name="ex-format"> <span>Open</span></label>
+    <label class="isa-check"><input type="radio" name="ex-format"> <span>Invitational</span></label>
   </fieldset>
   <fieldset class="isa-fieldset" aria-describedby="ex-cat-error">
     <legend class="isa-label">Category</legend>
