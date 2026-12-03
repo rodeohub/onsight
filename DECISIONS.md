@@ -78,7 +78,7 @@ Agents working with Roberto: raise the open questions with him at the start of a
 
 ## Pending actions
 - **Verification trial (started 2026-12-03):** after the next few component changes, decide whether `test:behavior` and `verify-onsight` stay. To remove: `scripts/behavior-harness.mjs`, `scripts/test-behavior.mjs`, the script in `package.json`, the CI step, and `verify-onsight` in `.claude/skills/` and `.agents/skills/`.
-- **Storybook stories (go-ahead needed per batch):** done: Button, Badge, Alert, TextField, Card (approved by Roberto 2026-11-23) and Autocomplete (approved 2026-12-01); 50 tests, accessibility violations fail the run. The other React components have none yet (Avatar, Breadcrumbs, Dialog, Drawer, EmptyState, Fieldset, Filters, Navigation and Header/Footer, Page, Pagination, Spinner, Table, Tabs, Theme, Toast, Tooltip, TextArea, SelectField, Checkbox, Radio). Planned in batches: forms, navigation, overlays. Do not write more until Roberto says so.
+- **Storybook stories (go-ahead needed per batch):** done: Button, Badge, Alert, TextField, Card (approved by Roberto 2026-11-23) Autocomplete (approved 2026-12-01), Table and FileField (approved 2026-12-03); 74 tests, accessibility violations fail the run. The other React components have none yet (Avatar, Breadcrumbs, Dialog, Drawer, EmptyState, Fieldset, Filters, Navigation and Header/Footer, Page, Pagination, Spinner, Tabs, Theme, Toast, Tooltip, TextArea, SelectField, Checkbox, Radio). Planned in batches: forms, navigation, overlays. Do not write more until Roberto says so.
 - **Missing logos:** more may follow (for example ISA Nature). Roberto provides the SVGs; they go into `assets/logos/` (list in `assets/logos/README.md`, Still missing).
 
 ## Open questions
