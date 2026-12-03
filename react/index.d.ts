@@ -54,6 +54,10 @@ export interface FieldOwnProps {
   error?: React.ReactNode;
   /** Marks the field as optional: true shows "(optional)", a string shows that text (for translations). */
   optional?: boolean | string;
+  /** Short hint in a tooltip on an info button beside the label. Keep what people need to fill the field in `help`. */
+  tooltip?: React.ReactNode;
+  /** Accessible name of the info button. Default: "About <label>" when the label is a string, else "More information". */
+  tooltipLabel?: string;
 }
 export interface ControlOwnProps extends FieldOwnProps {
   /** Label beside the control instead of above it. For short controls such as "Rows per page", without help text. */
@@ -83,6 +87,10 @@ export interface FieldsetProps extends React.FieldsetHTMLAttributes<HTMLFieldSet
   help?: React.ReactNode;
   error?: React.ReactNode;
   optional?: boolean | string;
+  /** Short hint in a tooltip on an info button beside the legend. */
+  tooltip?: React.ReactNode;
+  /** Accessible name of the info button. Default: "About <legend>" when the legend is a string. */
+  tooltipLabel?: string;
 }
 export declare const Fieldset: React.ForwardRefExoticComponent<FieldsetProps & React.RefAttributes<HTMLFieldSetElement>>;
 

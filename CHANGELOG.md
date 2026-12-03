@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
+## Unreleased
+- New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
+- Docs: how to lay out a table footer (count, Rows per page, Pagination) on one centered line, in `pagination.md` and the rankings example page.
+
 ## 0.19.0 (2026-12-02)
 - New: `Table` columns take `width`, such as `'12rem'` or `'30%'`.
 - Changed: React `Pagination` now stays visible when there is one page or none, with Previous and Next disabled. Before, it rendered nothing. To keep hiding it, use `{pageCount > 1 && <Pagination ... />}`.
