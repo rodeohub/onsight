@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup as render } from 'react-dom/server';
 import { initials } from '../react/Avatar.js';
-import { Button, Badge, Alert, TextField, TextArea, SelectField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, Filters, Page, Main, PageTitle, Hero, ThemeToggle, pageList } from '../react/index.js';
+import { Button, Badge, Alert, TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, Filters, Page, Main, PageTitle, Hero, ThemeToggle, pageList } from '../react/index.js';
 
 const eq = (el, html) => assert.equal(render(el), html);
 
@@ -34,6 +34,8 @@ has(h(TextField, { label: 'Email', id: 'e', help: 'We reply here', error: 'Enter
   '<p class="isa-help" id="e-help">We reply here</p>', 'aria-describedby="e-help e-error"', 'aria-invalid="true"', '<p class="isa-error" id="e-error"><svg');
 has(h(TextField, { label: 'Website', id: 'w', optional: true }), '<span class="isa-label__optional"> (optional)</span>');
 has(h(TextArea, { label: 'Notes', id: 'n' }), '<textarea id="n" rows="3" class="isa-input"></textarea>');
+has(h(FileField, { label: 'Poster', id: 'p', accept: 'image/*', help: 'JPG or PNG' }), '<label class="isa-label" for="p">Poster</label>', '<input accept="image/*" id="p" aria-describedby="p-help" type="file" class="isa-input"/>');
+lacks(h(FileField, { label: 'Poster', type: 'text' }), 'type="text"');
 has(h(SelectField, { label: 'Country', id: 'c' }, h('option', null, 'CH')), '<span class="isa-select"><select id="c"><option>CH</option></select></span>');
 has(h(SelectField, { label: 'Rows per page', id: 'r', inline: true }, h('option', null, '10')), '<div class="isa-field isa-field--inline">');
 lacks(h(SelectField, { label: 'Rows per page', inline: true }), 'inline=');
@@ -154,4 +156,19 @@ eq(h(Page, null, h(Main, { narrow: true }, h(PageTitle, { title: 'Results' }, 'L
   assert.ok(out.startsWith('<button type="button" class="isa-header__button" aria-pressed="false" aria-label="Dark mode">'), out);
 }
 
+// Table row selection
+{
+  const cols = [{ key: 'name', header: 'Athlete', rowHeader: true }, { key: 'c', header: 'Country' }];
+  const rs = [{ id: 'a', name: 'Ana', c: 'BR' }, { id: 'b', name: 'Ben', c: 'CH' }];
+  const out = render(h(Table, { caption: 'R', columns: cols, rows: rs, rowKey: (r) => r.id, selectable: true, selectedRows: ['b', 'zz'], onSelectionChange() {} }));
+  assert.ok(out.includes('<th scope="col" class="isa-table__select"><label class="isa-table__check"><input type="checkbox"'));
+  assert.ok(out.includes('Select all rows'));
+  assert.ok(out.includes('<span class="isa-visually-hidden">Select Ana</span>'));
+  assert.ok(/<input type="checkbox" checked=""\/><span class="isa-visually-hidden">Select Ben/.test(out), 'Ben is checked');
+  assert.ok(!/checked=""\/><span class="isa-visually-hidden">Select Ana/.test(out), 'Ana is not checked');
+  assert.ok(!out.includes('selectable=') && !out.includes('rowlabel='));
+  const labelled = render(h(Table, { caption: 'R', columns: [{ key: 'n', header: 'N' }], rows: [{ n: 1 }], rowKey: (r) => r.n, selectable: true, onSelectionChange() {}, rowLabel: () => 'Team 1', labels: { selectAll: 'Alle', selectRow: (n) => `${n} auswählen` } }));
+  assert.ok(labelled.includes('Alle') && labelled.includes('Team 1 auswählen'));
+  lacks(h(Table, { caption: 'R', columns: cols, rows: rs }), 'isa-table__select');
+}
 console.log('React components: all checks passed.');

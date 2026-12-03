@@ -604,6 +604,27 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   color: var(--isa-color-field-fg-disabled);
   cursor: not-allowed;
 }
+/* File input: the native control. The browser's "Choose file" button looks like a small neutral button;
+   the rest of the box shows the chosen file name (text the browser writes, in its own language). */
+.isa-input[type="file"] { display: flex; align-items: center; padding: var(--isa-space-1); cursor: pointer; }
+.isa-input::file-selector-button {
+  min-height: var(--isa-size-control-sm);
+  margin: 0 var(--isa-space-3) 0 0;
+  padding: var(--isa-space-1) var(--isa-space-4);
+  border: var(--isa-border-width-thin) solid var(--isa-color-action-neutral-border);
+  border-radius: var(--isa-radius-sm);
+  background-color: var(--isa-color-action-neutral-bg);
+  color: var(--isa-color-action-neutral-fg);
+  font-family: inherit;
+  font-size: var(--isa-font-size-sm);
+  font-weight: var(--isa-font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--isa-duration-fast);
+}
+.isa-input[type="file"]:hover::file-selector-button { background-color: var(--isa-color-action-neutral-bg-hover); }
+.isa-input[type="file"]:disabled { cursor: not-allowed; }
+.isa-input[type="file"]:disabled::file-selector-button { border-color: transparent; background-color: transparent; color: inherit; cursor: not-allowed; }
+
 /* Invalid: thicker red border. Always paired with an .isa-error message, never color alone. */
 /* !important here and on the .isa-error color: unlayered app CSS (p, input) would otherwise hide
    the error state when this file is imported into a layer. See DECISIONS.md, 2026-11-30. */
@@ -684,7 +705,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-fieldset > .isa-label-row { margin-bottom: var(--isa-space-2); }
 
 @media (prefers-reduced-motion: reduce) {
-  .isa-input, .isa-select > select { transition: none; }
+  .isa-input, .isa-select > select, .isa-input::file-selector-button { transition: none; }
 }
 
 /* Filters: the row of search and filter fields above a table or list. Docs: docs/components/filters.md.
@@ -1022,6 +1043,26 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-table th[aria-sort="descending"] .isa-table__sort svg { opacity: 1; }
 .isa-table th[aria-sort="descending"] .isa-table__sort svg { transform: rotate(180deg); }
 
+/* Row selection: a checkbox column first. The label fills the cell so the whole 44px square is tappable.
+   A row with a checked box is highlighted; the checkbox, not the color, is what tells the state. */
+.isa-table .isa-table__select { width: var(--isa-size-touch-target); padding-block: 0; padding-inline: var(--isa-space-2) 0; }
+.isa-table__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--isa-size-touch-target);
+  height: var(--isa-size-touch-target);
+  cursor: pointer;
+}
+.isa-table__check input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--isa-color-field-accent); cursor: inherit; }
+.isa-table__check input:disabled { cursor: not-allowed; }
+.isa-table__check input:focus-visible {
+  outline: var(--isa-size-focus-ring-width) solid var(--isa-focus-color, var(--isa-color-border-focus));
+  outline-offset: var(--isa-size-focus-ring-offset);
+}
+.isa-table tbody tr:has(> .isa-table__select input:checked) > *,
+.isa-table--sticky-first tbody tr:has(> .isa-table__select input:checked) > * { background-color: var(--isa-color-selected-bg); }
+
 .isa-table--compact th,
 .isa-table--compact td { padding: var(--isa-space-2) var(--isa-space-3); }
 .isa-table--compact { font-size: var(--isa-font-size-sm); }
@@ -1035,6 +1076,16 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 }
 .isa-table--sticky-first thead tr > :first-child { background-color: var(--isa-color-table-header-bg); }
 .isa-table--sticky-first tbody tr:hover > :first-child { background-color: var(--isa-color-table-row-hover-bg); }
+/* With a checkbox column, the column after it (the one that names the row) stays in view too. */
+.isa-table--sticky-first tr > .isa-table__select:first-child + * {
+  position: sticky;
+  left: calc(var(--isa-size-touch-target) + var(--isa-space-2));
+  z-index: var(--isa-z-sticky);
+  background-color: var(--isa-color-surface-default);
+}
+.isa-table--sticky-first thead tr > .isa-table__select:first-child + * { background-color: var(--isa-color-table-header-bg); }
+.isa-table--sticky-first tbody tr:hover > .isa-table__select:first-child + * { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table--sticky-first tbody tr:has(> .isa-table__select input:checked) > .isa-table__select:first-child + * { background-color: var(--isa-color-selected-bg); }
 
 /* Tabs. Docs: docs/components/tabs.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-tabs {

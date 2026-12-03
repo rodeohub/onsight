@@ -67,6 +67,9 @@ export type TextFieldProps = ControlOwnProps & Omit<React.InputHTMLAttributes<HT
 export declare const TextField: React.ForwardRefExoticComponent<TextFieldProps & React.RefAttributes<HTMLInputElement>>;
 export type TextAreaProps = ControlOwnProps & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, keyof ControlOwnProps>;
 export declare const TextArea: React.ForwardRefExoticComponent<TextAreaProps & React.RefAttributes<HTMLTextAreaElement>>;
+/** A file input. The value cannot be set from code (browsers do not allow it): read the files in onChange or from the form. */
+export type FileFieldProps = ControlOwnProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof ControlOwnProps | 'type' | 'value' | 'defaultValue'>;
+export declare const FileField: React.ForwardRefExoticComponent<FileFieldProps & React.RefAttributes<HTMLInputElement>>;
 export type SelectFieldProps = ControlOwnProps & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, keyof ControlOwnProps>;
 export declare const SelectField: React.ForwardRefExoticComponent<SelectFieldProps & React.RefAttributes<HTMLSelectElement>>;
 
@@ -183,6 +186,15 @@ export interface TableProps<Row = any> {
   rowKey?: (row: Row, index: number) => React.Key;
   /** Class for a row's <tr>, for example to style grouped rows. */
   rowClassName?: (row: Row, index: number) => string | undefined;
+  /** Adds a checkbox column with a select-all box in the header. Needs rowKey: selectedRows holds row keys. */
+  selectable?: boolean;
+  /** Keys (from rowKey) of the selected rows. Keys of rows on other pages stay in the list. */
+  selectedRows?: React.Key[];
+  onSelectionChange?: (selectedRows: React.Key[]) => void;
+  /** Name of the row for its checkbox ("Select <name>"). Default: the row header column's value. */
+  rowLabel?: (row: Row, index: number) => string;
+  /** Checkbox names, for translation. */
+  labels?: { selectAll?: string; selectRow?: (name: string) => string };
   compact?: boolean;
   /** Keep the first column visible while scrolling sideways. */
   stickyFirst?: boolean;
