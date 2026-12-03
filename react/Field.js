@@ -54,6 +54,7 @@ function makeField(displayName, renderControl) {
 
 export const TextField = makeField('TextField', ({ type = 'text', ...p }) => h('input', { ...p, type, className: 'isa-input' }));
 export const TextArea = makeField('TextArea', ({ rows = 3, ...p }) => h('textarea', { ...p, rows, className: 'isa-input' }));
+export const FileField = makeField('FileField', (p) => h('input', { ...p, type: 'file', className: 'isa-input' }));
 export const SelectField = makeField('SelectField', ({ children, ...p }) => h('span', { className: 'isa-select' }, h('select', p, children)));
 
 function makeCheck(displayName, type) {

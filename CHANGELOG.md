@@ -3,6 +3,8 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: file input. `FileField` in React (same props as `TextField`, plus `accept` and `multiple`); in HTML, `<input type="file" class="isa-input">`. The browser's "Choose file" button looks like a small neutral button.
+- New: selectable rows in `Table`: `selectable`, `selectedRows`, `onSelectionChange` (row keys from `rowKey`), `rowLabel` and `labels`. A checkbox column with a select-all box that shows a mixed state; selected rows are highlighted. In HTML, `isa-table__select` cells, and `data-isa-select` on the table for select-all through `isa.js`.
 - New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
 - Docs: how to lay out a table footer (count, Rows per page, Pagination) on one centered line, in `pagination.md` and the rankings example page.
 

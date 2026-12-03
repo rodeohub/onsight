@@ -69,6 +69,27 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   color: var(--isa-color-field-fg-disabled);
   cursor: not-allowed;
 }
+/* File input: the native control. The browser's "Choose file" button looks like a small neutral button;
+   the rest of the box shows the chosen file name (text the browser writes, in its own language). */
+.isa-input[type="file"] { display: flex; align-items: center; padding: var(--isa-space-1); cursor: pointer; }
+.isa-input::file-selector-button {
+  min-height: var(--isa-size-control-sm);
+  margin: 0 var(--isa-space-3) 0 0;
+  padding: var(--isa-space-1) var(--isa-space-4);
+  border: var(--isa-border-width-thin) solid var(--isa-color-action-neutral-border);
+  border-radius: var(--isa-radius-sm);
+  background-color: var(--isa-color-action-neutral-bg);
+  color: var(--isa-color-action-neutral-fg);
+  font-family: inherit;
+  font-size: var(--isa-font-size-sm);
+  font-weight: var(--isa-font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--isa-duration-fast);
+}
+.isa-input[type="file"]:hover::file-selector-button { background-color: var(--isa-color-action-neutral-bg-hover); }
+.isa-input[type="file"]:disabled { cursor: not-allowed; }
+.isa-input[type="file"]:disabled::file-selector-button { border-color: transparent; background-color: transparent; color: inherit; cursor: not-allowed; }
+
 /* Invalid: thicker red border. Always paired with an .isa-error message, never color alone. */
 /* !important here and on the .isa-error color: unlayered app CSS (p, input) would otherwise hide
    the error state when this file is imported into a layer. See DECISIONS.md, 2026-11-30. */
@@ -149,5 +170,5 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-fieldset > .isa-label-row { margin-bottom: var(--isa-space-2); }
 
 @media (prefers-reduced-motion: reduce) {
-  .isa-input, .isa-select > select { transition: none; }
+  .isa-input, .isa-select > select, .isa-input::file-selector-button { transition: none; }
 }

@@ -2,6 +2,7 @@
 // Load it once as a module script (type="module") from dist/isa.js, or import { init } from "@slacklineinternational/onsight/isa.js".
 // Tabs:   <div class="isa-tabs" role="tablist"> with <button role="tab" aria-controls="panel-id">
 // Autocomplete: <div class="isa-autocomplete" data-isa-autocomplete> with an input (role="combobox") and a <ul role="listbox"> of options
+// Table selection: <table class="isa-table" data-isa-select>: the header checkbox selects or clears all rows and shows a mixed state
 // Filters: <button class="isa-filters__toggle" aria-expanded="false"> opens the fields on phones
 // Theme: <button data-isa-theme-toggle aria-pressed="false"> switches light and dark and remembers the choice; setTheme('dark')
 // Toast:  <button data-isa-toast="Saved" data-isa-toast-variant="success">, or showToast('Saved', { variant: 'success' })
@@ -216,6 +217,38 @@ export function initFilters(root = document) {
   }
 }
 
+// Table row selection. Only on tables marked data-isa-select (React tables manage their own state).
+// The header box checks or clears every enabled row box, firing a change event on each one it changes,
+// and shows a mixed state when only some rows are checked.
+const rowBoxes = (table) => [...table.querySelectorAll('tbody .isa-table__select input[type="checkbox"]:not(:disabled)')];
+function syncSelectAll(table) {
+  const all = table.querySelector('thead .isa-table__select input[type="checkbox"]');
+  if (!all) return;
+  const boxes = rowBoxes(table), checked = boxes.filter((b) => b.checked).length;
+  all.checked = boxes.length > 0 && checked === boxes.length;
+  all.indeterminate = checked > 0 && checked < boxes.length;
+}
+export function initTableSelection(root = document) {
+  if (root.isaTableSelectionReady) return;
+  root.isaTableSelectionReady = true;
+  root.addEventListener('change', (e) => {
+    const box = e.target;
+    const table = box.closest?.('table[data-isa-select]');
+    if (!table || !box.matches('.isa-table__select input[type="checkbox"]')) return;
+    if (box.closest('thead')) {
+      // Read the header state once: each row's change event below re-syncs the header box.
+      const on = box.checked;
+      for (const b of rowBoxes(table)) {
+        if (b.checked === on) continue;
+        b.checked = on;
+        b.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    syncSelectAll(table);
+  });
+  for (const table of root.querySelectorAll('table[data-isa-select]')) syncSelectAll(table);
+}
+
 // Theme. <html data-theme="light|dark|system">: "system" follows the device until the person uses the switch.
 // The choice is kept in localStorage under "isa-theme". To avoid a flash of the wrong theme, also put this
 // one-liner in <head>: try{var t=localStorage.getItem('isa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -243,7 +276,7 @@ export function initTheme(root = document) {
   syncThemeToggles();
 }
 
-export function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initTheme(root); }
+export function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initTableSelection(root); initTheme(root); }
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());

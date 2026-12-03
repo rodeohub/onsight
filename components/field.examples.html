@@ -56,6 +56,20 @@
     <textarea class="isa-input" id="ex-notes" rows="3"></textarea>
   </div>
   <div class="isa-field">
+    <label class="isa-label" for="ex-poster">Event poster</label>
+    <p class="isa-help" id="ex-poster-help">A JPG or PNG, up to 5 MB.</p>
+    <input class="isa-input" id="ex-poster" type="file" accept="image/*" aria-describedby="ex-poster-help">
+  </div>
+  <div class="isa-field">
+    <label class="isa-label" for="ex-results">Results file</label>
+    <input class="isa-input" id="ex-results" type="file" accept=".pdf,.csv" aria-invalid="true" aria-describedby="ex-results-error">
+    <p class="isa-error" id="ex-results-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg> Choose a PDF or CSV file.</p>
+  </div>
+  <div class="isa-field">
+    <label class="isa-label" for="ex-waiver">Signed waiver</label>
+    <input class="isa-input" id="ex-waiver" type="file" disabled>
+  </div>
+  <div class="isa-field">
     <label class="isa-label" for="ex-id">ISA ID</label>
     <input class="isa-input" id="ex-id" type="text" value="CH_042" disabled>
   </div>

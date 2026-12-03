@@ -422,6 +422,20 @@ td.ondark{background:#151515}
     <textarea class="isa-input" id="ex-notes" rows="3"></textarea>
   </div>
   <div class="isa-field">
+    <label class="isa-label" for="ex-poster">Event poster</label>
+    <p class="isa-help" id="ex-poster-help">A JPG or PNG, up to 5 MB.</p>
+    <input class="isa-input" id="ex-poster" type="file" accept="image/*" aria-describedby="ex-poster-help">
+  </div>
+  <div class="isa-field">
+    <label class="isa-label" for="ex-results">Results file</label>
+    <input class="isa-input" id="ex-results" type="file" accept=".pdf,.csv" aria-invalid="true" aria-describedby="ex-results-error">
+    <p class="isa-error" id="ex-results-error"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg> Choose a PDF or CSV file.</p>
+  </div>
+  <div class="isa-field">
+    <label class="isa-label" for="ex-waiver">Signed waiver</label>
+    <input class="isa-input" id="ex-waiver" type="file" disabled>
+  </div>
+  <div class="isa-field">
     <label class="isa-label" for="ex-id">ISA ID</label>
     <input class="isa-input" id="ex-id" type="text" value="CH_042" disabled>
   </div>
@@ -624,6 +638,28 @@ td.ondark{background:#151515}
     </tbody>
   </table>
 </div>
+<h3>Selectable rows</h3>
+<!-- data-isa-select: isa.js makes the header box select or clear all rows. A row with a checked box is highlighted.
+     Each box is named after its row. Put the actions for the selection (Export, Remove) above the table. -->
+<div class="isa-table-wrap" role="region" aria-labelledby="ex-select-cap" tabindex="0">
+  <table class="isa-table isa-table--sticky-first" data-isa-select>
+    <caption id="ex-select-cap">Registrations, Swiss Highline Open</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="isa-table__select"><label class="isa-table__check"><input type="checkbox"> <span class="isa-visually-hidden">Select all rows</span></label></th>
+        <th scope="col">Athlete</th>
+        <th scope="col">Country</th>
+        <th scope="col">Discipline</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="isa-table__select"><label class="isa-table__check"><input type="checkbox" checked> <span class="isa-visually-hidden">Select Athlete 1</span></label></td><th scope="row"><a href="#">[Athlete 1]</a></th><td>Czechia</td><td>Freestyle Highline</td><td><span class="isa-badge isa-badge--success">Confirmed</span></td></tr>
+      <tr><td class="isa-table__select"><label class="isa-table__check"><input type="checkbox"> <span class="isa-visually-hidden">Select Athlete 2</span></label></td><th scope="row"><a href="#">[Athlete 2]</a></th><td>Brazil</td><td>Speed Highline</td><td><span class="isa-badge">Pending</span></td></tr>
+      <tr><td class="isa-table__select"><label class="isa-table__check"><input type="checkbox"> <span class="isa-visually-hidden">Select Athlete 3</span></label></td><th scope="row"><a href="#">[Athlete 3]</a></th><td>Germany</td><td>Freestyle Highline</td><td><span class="isa-badge">Pending</span></td></tr>
+    </tbody>
+  </table>
+</div>
 <h3>Compact</h3>
 <div class="isa-table-wrap" style="max-width: 28rem">
   <table class="isa-table isa-table--compact">
@@ -775,6 +811,7 @@ td.ondark{background:#151515}
 // Load it once as a module script (type="module") from dist/isa.js, or import { init } from "@slacklineinternational/onsight/isa.js".
 // Tabs:   <div class="isa-tabs" role="tablist"> with <button role="tab" aria-controls="panel-id">
 // Autocomplete: <div class="isa-autocomplete" data-isa-autocomplete> with an input (role="combobox") and a <ul role="listbox"> of options
+// Table selection: <table class="isa-table" data-isa-select>: the header checkbox selects or clears all rows and shows a mixed state
 // Filters: <button class="isa-filters__toggle" aria-expanded="false"> opens the fields on phones
 // Theme: <button data-isa-theme-toggle aria-pressed="false"> switches light and dark and remembers the choice; setTheme('dark')
 // Toast:  <button data-isa-toast="Saved" data-isa-toast-variant="success">, or showToast('Saved', { variant: 'success' })
@@ -989,6 +1026,38 @@ function initFilters(root = document) {
   }
 }
 
+// Table row selection. Only on tables marked data-isa-select (React tables manage their own state).
+// The header box checks or clears every enabled row box, firing a change event on each one it changes,
+// and shows a mixed state when only some rows are checked.
+const rowBoxes = (table) => [...table.querySelectorAll('tbody .isa-table__select input[type="checkbox"]:not(:disabled)')];
+function syncSelectAll(table) {
+  const all = table.querySelector('thead .isa-table__select input[type="checkbox"]');
+  if (!all) return;
+  const boxes = rowBoxes(table), checked = boxes.filter((b) => b.checked).length;
+  all.checked = boxes.length > 0 && checked === boxes.length;
+  all.indeterminate = checked > 0 && checked < boxes.length;
+}
+function initTableSelection(root = document) {
+  if (root.isaTableSelectionReady) return;
+  root.isaTableSelectionReady = true;
+  root.addEventListener('change', (e) => {
+    const box = e.target;
+    const table = box.closest?.('table[data-isa-select]');
+    if (!table || !box.matches('.isa-table__select input[type="checkbox"]')) return;
+    if (box.closest('thead')) {
+      // Read the header state once: each row's change event below re-syncs the header box.
+      const on = box.checked;
+      for (const b of rowBoxes(table)) {
+        if (b.checked === on) continue;
+        b.checked = on;
+        b.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    syncSelectAll(table);
+  });
+  for (const table of root.querySelectorAll('table[data-isa-select]')) syncSelectAll(table);
+}
+
 // Theme. <html data-theme="light|dark|system">: "system" follows the device until the person uses the switch.
 // The choice is kept in localStorage under "isa-theme". To avoid a flash of the wrong theme, also put this
 // one-liner in <head>: try{var t=localStorage.getItem('isa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -1016,7 +1085,7 @@ function initTheme(root = document) {
   syncThemeToggles();
 }
 
-function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initTheme(root); }
+function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initTableSelection(root); initTheme(root); }
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());

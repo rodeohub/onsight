@@ -64,6 +64,7 @@
     ["color.action.neutral-fg", "color.action.neutral-bg-hover", 4.5],
     ["color.action.neutral-fg", "color.action.neutral-bg-active", 4.5],
     ["color.action.neutral-border", "color.surface.default", 3],
+    ["color.action.neutral-border", "color.field.bg", 3],
     ["color.action.ghost-fg", "color.surface.default", 4.5],
     ["color.action.ghost-fg", "color.surface.subtle", 4.5],
     ["color.action.ghost-fg", "color.action.ghost-bg-hover", 4.5],
@@ -136,6 +137,8 @@
     ["color.text.inverse", "color.surface.brand-strong", 4.5],
     ["color.border.focus-inverse", "color.surface.brand-strong", 3],
     ["color.text.default", "color.selected.bg", 4.5],
+    ["color.text.link", "color.selected.bg", 4.5],
+    ["color.field.accent", "color.selected.bg", 3],
     ["color.text.link", "color.surface.muted", 4.5]
   ]
 }
