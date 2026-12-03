@@ -7,6 +7,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 - Fix: hidden tooltips no longer take up space, so they cannot make a narrow page scroll sideways. Tooltips now fade in and disappear without a fade.
 - New: Multiselect and menu select. `MultiSelectField` (pick several, checkboxes) and `MenuSelectField` (pick one, radios, options may have an `icon`) in React; in HTML, `isa-picker` with `data-isa-picker` and `isa.js`. A button that looks like a select opens a panel of native inputs. Docs: `docs/components/picker.md`.
 - Dev only: stories for MultiSelectField and MenuSelectField, with keyboard and pointer tests.
+- Dev only: Storybook stories for Table (sorting and row selection with interaction tests) and FileField.
 - New: file input. `FileField` in React (same props as `TextField`, plus `accept` and `multiple`); in HTML, `<input type="file" class="isa-input">`. The browser's "Choose file" button looks like a small neutral button.
 - New: selectable rows in `Table`: `selectable`, `selectedRows`, `onSelectionChange` (row keys from `rowKey`), `rowLabel` and `labels`. A checkbox column with a select-all box that shows a mixed state; selected rows are highlighted. In HTML, `isa-table__select` cells, and `data-isa-select` on the table for select-all through `isa.js`.
 - New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
