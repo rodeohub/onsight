@@ -42,7 +42,7 @@ HTML classes:
 | `isa-fieldset` | `<fieldset>` with a `<legend class="isa-label">` |
 | `isa-label-row` | a `<div>` around the label and an info [Tooltip](tooltip.md), so the button sits beside the label (a `<label>` may hold only its control). In a fieldset, put the class on the `<legend>` itself, wrap the legend text in a `<span id>` and name the fieldset with `aria-labelledby` pointing to that span |
 
-React: `import { TextField, TextArea, SelectField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
+React: `import { TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
 
 | Component | Own props | Renders |
 | --- | --- | --- |

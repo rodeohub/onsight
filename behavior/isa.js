@@ -229,6 +229,8 @@ function syncSelectAll(table) {
   all.indeterminate = checked > 0 && checked < boxes.length;
 }
 export function initTableSelection(root = document) {
+  // Also on a repeat call, so tables added later (with rows already checked) show the right header state.
+  for (const table of root.querySelectorAll('table[data-isa-select]')) syncSelectAll(table);
   if (root.isaTableSelectionReady) return;
   root.isaTableSelectionReady = true;
   root.addEventListener('change', (e) => {
@@ -246,7 +248,10 @@ export function initTableSelection(root = document) {
     }
     syncSelectAll(table);
   });
-  for (const table of root.querySelectorAll('table[data-isa-select]')) syncSelectAll(table);
+  // A form reset changes the boxes without change events. It happens after the reset event, so wait a tick.
+  root.addEventListener('reset', (e) => setTimeout(() => {
+    for (const table of e.target.querySelectorAll?.('table[data-isa-select]') ?? []) syncSelectAll(table);
+  }));
 }
 
 // Theme. <html data-theme="light|dark|system">: "system" follows the device until the person uses the switch.

@@ -23,6 +23,7 @@ export function Table({ columns, rows, caption, captionHidden = false, sort, onS
   const selected = new Set(selectedRows);
   const selectedHere = ids.filter((id) => selected.has(id)).length;
   const allSelected = ids.length > 0 && selectedHere === ids.length;
+  const mixed = selectedHere > 0 && !allSelected;
   const change = (next) => onSelectionChange && onSelectionChange(next);
   const toggleAll = () => change(allSelected ? selectedRows.filter((id) => !ids.includes(id)) : [...selectedRows, ...ids.filter((id) => !selected.has(id))]);
   const toggle = (id) => change(selected.has(id) ? selectedRows.filter((x) => x !== id) : [...selectedRows, id]);
@@ -55,7 +56,14 @@ export function Table({ columns, rows, caption, captionHidden = false, sort, onS
           null,
           selectable
             ? h('th', { key: '__select', scope: 'col', className: 'isa-table__select' },
-                checkbox({ checked: allSelected, disabled: ids.length === 0, onChange: toggleAll, ref: (el) => { if (el) el.indeterminate = selectedHere > 0 && !allSelected; } }, L.selectAll))
+                checkbox({
+                checked: allSelected,
+                disabled: ids.length === 0,
+                // A click clears the browser's mixed state. Set it again here, in case the selection does not
+                // change (no handler, or the project refuses it) and so nothing re-renders.
+                onChange: (e) => { toggleAll(); e.target.indeterminate = mixed; },
+                ref: (el) => { if (el) el.indeterminate = mixed; },
+              }, L.selectAll))
             : null,
           columns.map((col) =>
             h(

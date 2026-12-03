@@ -11,7 +11,7 @@ Rows of comparable data: rankings, results, lists of events or people.
 
 The system provides the look, the markup and the sort buttons. It does not sort, filter or page the data: the project does that (plain code or a library such as TanStack Table) and passes the resulting rows.
 
-Not for: layout, or a list where each item is a small story (use Cards). Not built yet: pagination and filter bar.
+Not for: layout, or a list where each item is a small story (use Cards). Paging and filters are separate: [Pagination](pagination.md) and [Filters](filters.md).
 
 ## 3. Anatomy
 Scrolling wrapper with a border, caption, header row, body rows. Optional: sort buttons in headers, right-aligned number columns, a row header cell that names each row, a checkbox column for selecting rows.
@@ -40,7 +40,7 @@ React: `import { Table } from "@slacklineinternational/onsight/react"`.
 | `rowKey` | `(row, index) => key` |
 | `rowClassName` | `(row, index) => string`: a class for the row's `<tr>` |
 | `selectable` | adds the checkbox column, with a select-all box in the header. Needs `rowKey` |
-| `selectedRows`, `onSelectionChange` | the keys (from `rowKey`) of the selected rows; a box change calls `onSelectionChange` with the new list |
+| `selectedRows`, `onSelectionChange` | the keys (from `rowKey`) of the selected rows; a box change calls `onSelectionChange` with the new list. Keys are compared exactly: `1` and `"1"` are different, so keep the type `rowKey` returns (convert keys read from a URL) |
 | `rowLabel` | `(row, index) => string`: the row's name for its box ("Select [name]"). Default: the value of the `rowHeader` column |
 | `labels` | `{ selectAll, selectRow: (name) => string }`, for translation |
 | `compact`, `stickyFirst` | booleans |
