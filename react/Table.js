@@ -59,9 +59,10 @@ export function Table({ columns, rows, caption, captionHidden = false, sort, onS
                 checkbox({
                 checked: allSelected,
                 disabled: ids.length === 0,
-                // A click clears the browser's mixed state. Set it again here, in case the selection does not
-                // change (no handler, or the project refuses it) and so nothing re-renders.
-                onChange: (e) => { toggleAll(); e.target.indeterminate = mixed; },
+                // A click clears the browser's mixed state. Put it back first, in case the selection does not
+                // change (no handler, or the project refuses it) and nothing re-renders; a re-render, even a
+                // synchronous one inside toggleAll, then sets the new state through the ref.
+                onChange: (e) => { e.target.indeterminate = mixed; toggleAll(); },
                 ref: (el) => { if (el) el.indeterminate = mixed; },
               }, L.selectAll))
             : null,
