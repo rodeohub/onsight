@@ -44,7 +44,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 ## Changing the system (in this repo)
 1. Edit `tokens/` (DTCG JSON) or `components/`, and the matching doc in `docs/`.
 2. Add any new color pairing to `tokens/contrast-pairs.json`.
-3. Run `npm run check` (builds `dist/`, fails below AA, audits `components/`) and look at `dist/preview.html`. Commit `dist/` with the change.
+3. Run `npm run check` (builds `dist/`, fails below AA, audits `components/`) and look at `dist/preview.html`. Commit `dist/` with the change. After changing `behavior/isa.js` or `components/`, also run `npm run test:behavior` and use the `verify-onsight` skill (on trial).
 4. Record decisions in `DECISIONS.md`. Brand-value changes need Roberto's OK.
 5. Releases: bump `version` in package.json (semantic versioning, see `CHANGELOG.md`) and move the "Unreleased" notes under the new version, in a pull request. After it is merged, tag that commit on `main` as `vX.Y.Z`, push the tag, then publish a GitHub release for the tag. Publishing the release is what publishes to npm. Check that the new version appears on npm.
 6. Writing style for docs: plain, concise, no em dashes.

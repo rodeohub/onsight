@@ -36,3 +36,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Stories render and pass accessibility checks
         run: npm run test:stories
+      - name: Behavior script works with mouse and keyboard
+        run: npm run test:behavior
