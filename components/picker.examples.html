@@ -1,0 +1,63 @@
+<!-- Picker examples: multiselect (checkboxes) and menu select (radios, options may have icons). Needs dist/isa.js.
+     Every snippet is valid usage; copy from here. The icons here are simple placeholders. -->
+<div class="form">
+  <h3>Multiselect</h3>
+  <div class="isa-field">
+    <label class="isa-label" id="ex-show-label" for="ex-show-button">Show</label>
+    <div class="isa-picker" data-isa-picker data-isa-placeholder="All records" data-isa-count="{n} kinds">
+      <button type="button" class="isa-picker__button" id="ex-show-button" aria-expanded="false" aria-controls="ex-show-panel" aria-labelledby="ex-show-label ex-show-value"><span id="ex-show-value" class="isa-picker__value isa-picker__value--placeholder">All records</span></button>
+      <div class="isa-picker__panel" id="ex-show-panel" hidden>
+        <fieldset class="isa-picker__options">
+          <legend class="isa-visually-hidden">Show</legend>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="show" value="world"> <span>World records</span></label>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="show" value="continental"> <span>Continental records</span></label>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="show" value="national"> <span>National records</span></label>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="show" value="women"> <span>Women only</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+  <h3>Menu select with icons</h3>
+  <div class="isa-field">
+    <label class="isa-label" id="ex-disc-label" for="ex-disc-button">Discipline</label>
+    <p class="isa-help" id="ex-disc-help">The main discipline of the contest.</p>
+    <div class="isa-picker" data-isa-picker data-isa-placeholder="Choose a discipline">
+      <button type="button" class="isa-picker__button" id="ex-disc-button" aria-expanded="false" aria-controls="ex-disc-panel" aria-labelledby="ex-disc-label ex-disc-value" aria-describedby="ex-disc-help"><span id="ex-disc-value" class="isa-picker__value"></span></button>
+      <div class="isa-picker__panel" id="ex-disc-panel" hidden>
+        <fieldset class="isa-picker__options">
+          <legend class="isa-visually-hidden">Discipline</legend>
+        <label class="isa-check isa-picker__option"><input type="radio" name="disc" value="freestyle" checked> <span><span class="isa-picker__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M12 17V7"/><circle cx="12" cy="5" r="2"/></svg></span>Freestyle Highline</span></label>
+        <label class="isa-check isa-picker__option"><input type="radio" name="disc" value="speed"> <span><span class="isa-picker__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 12h8M7 8h8"/></svg></span>Speed Highline</span></label>
+        <label class="isa-check isa-picker__option"><input type="radio" name="disc" value="trick"> <span><span class="isa-picker__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M8 13l4-8 4 8"/></svg></span>Trickline</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+  <h3>With an error, and disabled</h3>
+  <div class="isa-field">
+    <label class="isa-label" id="ex-cat-label2" for="ex-cat-button2">Categories</label>
+    <div class="isa-picker isa-picker--invalid" data-isa-picker data-isa-placeholder="None selected">
+      <button type="button" class="isa-picker__button" id="ex-cat-button2" aria-expanded="false" aria-controls="ex-cat-panel2" aria-labelledby="ex-cat-label2 ex-cat-value2" aria-describedby="ex-cat-error2"><span id="ex-cat-value2" class="isa-picker__value isa-picker__value--placeholder">None selected</span></button>
+      <div class="isa-picker__panel" id="ex-cat-panel2" hidden>
+        <fieldset class="isa-picker__options">
+          <legend class="isa-visually-hidden">Categories</legend>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="cat2" value="women"> <span>Women</span></label>
+        <label class="isa-check isa-picker__option"><input type="checkbox" name="cat2" value="men"> <span>Men</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <p class="isa-error" id="ex-cat-error2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg> Choose at least one category.</p>
+  </div>
+  <div class="isa-field">
+    <label class="isa-label" id="ex-size-label2" for="ex-size-button2">Contest size</label>
+    <div class="isa-picker" data-isa-picker data-isa-placeholder="Choose a size">
+      <button type="button" class="isa-picker__button" id="ex-size-button2" aria-expanded="false" aria-controls="ex-size-panel2" aria-labelledby="ex-size-label2 ex-size-value2" disabled><span id="ex-size-value2" class="isa-picker__value isa-picker__value--placeholder">Choose a size</span></button>
+      <div class="isa-picker__panel" id="ex-size-panel2" hidden>
+        <fieldset class="isa-picker__options">
+          <legend class="isa-visually-hidden">Contest size</legend>
+        <label class="isa-check isa-picker__option"><input type="radio" name="size2" value="s"> <span><span class="isa-picker__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 12h8M7 8h8"/></svg></span>Small</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>

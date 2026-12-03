@@ -172,6 +172,78 @@ describe('autocomplete', () => {
   });
 });
 
+describe('picker', () => {
+  const show = (page) => page.getByRole('button', { name: /^Show/ });
+  const disc = (page) => page.getByRole('button', { name: /^Discipline/ });
+  on('multiselect: Enter opens, Space checks, Escape closes and the button shows the count', 'picker', {}, async (page) => {
+    await show(page).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await attr(show(page), 'aria-expanded'), 'true');
+    assert.equal(await page.evaluate(() => document.activeElement.value), 'world'); // focus moves to the first option
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Escape');
+    assert.equal(await attr(show(page), 'aria-expanded'), 'false');
+    assert.equal(await focused(page), 'ex-show-button');
+    assert.equal(await show(page).textContent(), '2 kinds'); // data-isa-count="{n} kinds"
+  });
+  on('multiselect: clicking option text checks it and keeps the panel open; a click outside closes', 'picker', {}, async (page) => {
+    await show(page).click();
+    await page.getByText('National records').click();
+    assert.equal(await page.isChecked('input[value="national"]'), true);
+    assert.equal(await attr(show(page), 'aria-expanded'), 'true');
+    assert.equal(await show(page).textContent(), 'National records');
+    await page.mouse.click(5, 5);
+    assert.equal(await attr(show(page), 'aria-expanded'), 'false');
+  });
+  on('menu: the button is named by label and choice; arrows pick without closing; Enter closes', 'picker', {}, async (page) => {
+    assert.equal(await page.evaluate(() => {
+      const b = document.getElementById('ex-disc-button');
+      return b.getAttribute('aria-labelledby').split(' ').map((id) => document.getElementById(id).textContent.trim()).join(' ');
+    }), 'Discipline Freestyle Highline');
+    await disc(page).click();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await page.inputValue('input[name="disc"]:checked'), 'speed');
+    assert.equal(await attr(disc(page), 'aria-expanded'), 'true');
+    await page.keyboard.press('Enter');
+    assert.equal(await attr(disc(page), 'aria-expanded'), 'false');
+    assert.equal(await disc(page).textContent(), 'Speed Highline');
+  });
+  on('menu: clicking an option picks it and closes; Tab away closes', 'picker', {}, async (page) => {
+    await disc(page).click();
+    await page.getByText('Trickline').click();
+    assert.equal(await attr(disc(page), 'aria-expanded'), 'false');
+    assert.equal(await disc(page).textContent(), 'Trickline');
+    await disc(page).click();
+    await page.keyboard.press('Tab');
+    assert.equal(await attr(disc(page), 'aria-expanded'), 'false');
+  });
+  on('a disabled picker does not open', 'picker', {}, async (page) => {
+    await page.locator('#ex-size-button2').click({ force: true });
+    assert.equal(await attr(page.locator('#ex-size-button2'), 'aria-expanded'), 'false');
+  });
+});
+
+describe('table selection', () => {
+  const all = (page) => page.getByRole('checkbox', { name: 'Select all rows' });
+  const rows = (page) => page.locator('table[data-isa-select] tbody input').evaluateAll((xs) => xs.map((x) => x.checked));
+  const mixed = (page) => all(page).evaluate((e) => e.indeterminate);
+  on('the header box shows a mixed state and selects or clears every row', 'table', {}, async (page) => {
+    assert.equal(await mixed(page), true); // one row starts checked
+    await all(page).click();
+    assert.deepEqual(await rows(page), [true, true, true]);
+    assert.equal(await mixed(page), false);
+    await page.getByRole('checkbox', { name: 'Select Athlete 2' }).click();
+    assert.equal(await mixed(page), true);
+    await all(page).focus();
+    await page.keyboard.press('Space');
+    assert.deepEqual(await rows(page), [true, true, true]);
+    await page.keyboard.press('Space');
+    assert.deepEqual(await rows(page), [false, false, false]);
+  });
+});
+
 describe('filters', () => {
   on('on phones the Filters button opens and closes the fields', 'filters', {}, async (page) => {
     const toggle = page.getByRole('button', { name: 'Filters', exact: true });
@@ -211,7 +283,7 @@ describe('theme switch', () => {
 });
 
 describe('360px, light and dark', () => {
-  for (const name of ['tabs', 'dialog', 'drawer', 'tooltip', 'toast', 'autocomplete', 'filters', 'navigation']) {
+  for (const name of ['tabs', 'dialog', 'drawer', 'tooltip', 'toast', 'autocomplete', 'picker', 'table', 'filters', 'navigation']) {
     for (const theme of ['light', 'dark']) on(`${name} (${theme}) has no sideways scroll`, name, { theme }, async (page) => {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
     });

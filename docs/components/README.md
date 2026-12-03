@@ -2,7 +2,7 @@
 
 Components are extracted from the Slackline Sport Hub one at a time (with its developers' consent, Roberto 2026-11-14), adapted to these foundations, and documented here. Only components that exist in code are documented.
 
-Each component ships as plain CSS (`dist/components.css`, classes `isa-*`, works in any stack) plus an optional React wrapper (`@slacklineinternational/onsight/react`). Plain HTML pages load `dist/isa.js` for the interactive ones (Tabs, Dialog, Drawer, Tooltip). Live examples: `dist/preview.html`, sources in `components/*.examples.html`.
+Each component ships as plain CSS (`dist/components.css`, classes `isa-*`, works in any stack) plus an optional React wrapper (`@slacklineinternational/onsight/react`). Plain HTML pages load `dist/isa.js` for the interactive ones (Tabs, Dialog, Drawer, Tooltip, Autocomplete, Multiselect and menu select, Table row selection). Live examples: `dist/preview.html`, sources in `components/*.examples.html`.
 
 ## Available
 | Component | Doc | Status |
@@ -24,6 +24,7 @@ Each component ships as plain CSS (`dist/components.css`, classes `isa-*`, works
 | Empty state | [empty.md](empty.md) | draft |
 | Toast | [toast.md](toast.md) | draft |
 | Autocomplete | [autocomplete.md](autocomplete.md) | draft |
+| Multiselect and menu select (with icons) | [picker.md](picker.md) | draft |
 | Filters | [filters.md](filters.md) | draft |
 | Page layout | [page.md](page.md) | draft |
 | Form fields (text input, text area, select, checkbox, radio, fieldset) | [field.md](field.md) | draft |

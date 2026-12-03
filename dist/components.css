@@ -936,6 +936,94 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 @media (max-width: 40rem) { .isa-pagination__word { display: none; } }
 @media (prefers-reduced-motion: reduce) { .isa-pagination__item { transition: none; } }
 
+/* Picker: multiselect and menu select. Docs: docs/components/picker.md. Needs isa.js or the React components.
+   A button that looks like a select opens a panel with real checkboxes (pick several) or radios (pick one,
+   options may have icons). Inputs stay native, so forms, keyboards and screen readers work as usual. */
+.isa-picker { position: relative; display: block; }
+.isa-picker__button {
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--isa-space-2);
+  width: 100%;
+  min-height: var(--isa-size-touch-target);
+  margin: 0;
+  padding: var(--isa-space-2) var(--isa-space-10) var(--isa-space-2) var(--isa-space-3);
+  border: var(--isa-border-width-thin) solid var(--isa-color-field-border);
+  border-radius: var(--isa-radius-md);
+  background-color: var(--isa-color-field-bg);
+  color: var(--isa-color-field-fg);
+  font-family: var(--isa-font-family-body);
+  font-size: var(--isa-font-size-md); /* 16px, like the other fields */
+  line-height: var(--isa-font-line-height-normal);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--isa-duration-fast);
+}
+.isa-picker__button:hover { border-color: var(--isa-color-field-border-hover); }
+.isa-picker__button:focus-visible {
+  outline: var(--isa-size-focus-ring-width) solid var(--isa-focus-color, var(--isa-color-border-focus));
+  outline-offset: var(--isa-size-focus-ring-offset);
+}
+.isa-picker__button:disabled {
+  border-color: transparent;
+  background-color: var(--isa-color-field-bg-disabled);
+  color: var(--isa-color-field-fg-disabled);
+  cursor: not-allowed;
+}
+/* Same arrow as the select; it turns over while the panel is open. */
+.isa-picker__button::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--isa-size-touch-target) / 2);
+  right: var(--isa-space-4);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.isa-picker__button[aria-expanded="true"]::after { transform: translateY(-30%) rotate(225deg); }
+/* Invalid: same thicker red border as the other fields, always with an .isa-error message. */
+.isa-picker--invalid > .isa-picker__button {
+  border-color: var(--isa-color-field-border-invalid) !important;
+  box-shadow: inset 0 0 0 1px var(--isa-color-field-border-invalid) !important;
+}
+/* The summary of the choice: one line, cut with an ellipsis when long. */
+.isa-picker__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.isa-picker__value--placeholder { color: var(--isa-color-field-placeholder); }
+/* An option's icon shown in the button. The value stays plain text flow so the ellipsis works. */
+.isa-picker__value > .isa-picker__icon { margin-right: var(--isa-space-2); vertical-align: -0.25em; }
+.isa-picker__button:disabled .isa-picker__value--placeholder { color: inherit; }
+
+.isa-picker__panel {
+  position: absolute;
+  top: calc(100% + var(--isa-space-1));
+  right: 0;
+  left: 0;
+  z-index: var(--isa-z-dropdown);
+  box-sizing: border-box;
+  max-height: var(--isa-size-dropdown-max);
+  padding: var(--isa-space-1) var(--isa-space-3);
+  overflow-y: auto;
+  border: var(--isa-border-width-thin) solid var(--isa-color-border-strong);
+  border-radius: var(--isa-radius-md);
+  background-color: var(--isa-color-surface-raised);
+  box-shadow: var(--isa-shadow-md);
+}
+.isa-picker__panel[hidden] { display: none; }
+.isa-picker__options { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Options are .isa-check rows (44px, whole row tappable); an icon may sit before the text. */
+.isa-picker__option { align-items: center; }
+.isa-picker__option > span { display: inline-flex; align-items: center; gap: var(--isa-space-2); }
+.isa-picker__icon { display: inline-flex; flex-shrink: 0; width: 1.25em; height: 1.25em; }
+.isa-picker__icon > svg,
+.isa-picker__icon > img { width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) { .isa-picker__button { transition: none; } }
+
 /* Spinner. Docs: docs/components/spinner.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-spinner {
   box-sizing: border-box;

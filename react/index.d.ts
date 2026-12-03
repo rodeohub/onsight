@@ -97,6 +97,44 @@ export interface FieldsetProps extends React.FieldsetHTMLAttributes<HTMLFieldSet
 }
 export declare const Fieldset: React.ForwardRefExoticComponent<FieldsetProps & React.RefAttributes<HTMLFieldSetElement>>;
 
+export interface PickerOption {
+  value: string;
+  label: string;
+  /** Shown before the label, in the list and in the button. Decorative: the label must say it all. */
+  icon?: React.ReactNode;
+  disabled?: boolean;
+}
+interface PickerOwnProps {
+  /** Visible label. */
+  label: string;
+  options: PickerOption[];
+  /** Shown in the button when nothing is picked. Default: "None selected" (multiselect), "Choose" (menu). */
+  placeholder?: string;
+  help?: React.ReactNode;
+  error?: React.ReactNode;
+  optional?: boolean | string;
+  tooltip?: React.ReactNode;
+  tooltipLabel?: string;
+  /** Name of the checkboxes or radios, for forms. */
+  name?: string;
+  disabled?: boolean;
+}
+type PickerButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof PickerOwnProps | 'value' | 'onChange' | 'type'>;
+export interface MultiSelectFieldProps extends PickerOwnProps, PickerButtonProps {
+  /** Values of the picked options. */
+  value: string[];
+  onChange?: (value: string[]) => void;
+  /** Button text when several are picked, for translation. Default: "{n} selected". */
+  labels?: { count?: (n: number) => string };
+}
+export declare const MultiSelectField: React.ForwardRefExoticComponent<MultiSelectFieldProps & React.RefAttributes<HTMLButtonElement>>;
+export interface MenuSelectFieldProps extends PickerOwnProps, PickerButtonProps {
+  /** Value of the picked option, '' for none. */
+  value: string;
+  onChange?: (value: string, option: PickerOption) => void;
+}
+export declare const MenuSelectField: React.ForwardRefExoticComponent<MenuSelectFieldProps & React.RefAttributes<HTMLButtonElement>>;
+
 export interface TabItem {
   id: string;
   label: React.ReactNode;

@@ -5,19 +5,20 @@ import { createElement as h, forwardRef, Fragment, useId } from 'react';
 import { StatusIcon } from './icons.js';
 import { Tooltip } from './Tooltip.js';
 
-const cx = (...parts) => parts.filter(Boolean).join(' ');
+// labelContent, infoTooltip and messages are shared with Picker.js; index.js does not export them.
+export const cx = (...parts) => parts.filter(Boolean).join(' ');
 
-function labelContent(label, optional) {
+export function labelContent(label, optional) {
   return [h(Fragment, { key: 'l' }, label), optional ? h('span', { key: 'o', className: 'isa-label__optional' }, typeof optional === 'string' ? ` ${optional}` : ' (optional)') : null];
 }
 // An info button with a tooltip, placed beside the label: a <label> may hold only its own control.
 // Named "About <label>" when the label is plain text; pass tooltipLabel otherwise or to translate.
-function infoTooltip(tooltip, tooltipLabel, label) {
+export function infoTooltip(tooltip, tooltipLabel, label) {
   if (!tooltip) return null;
   const name = tooltipLabel ?? (typeof label === 'string' ? `About ${label}` : undefined);
   return h(Tooltip, { key: 't', content: tooltip, label: name });
 }
-function messages(id, help, error) {
+export function messages(id, help, error) {
   return {
     helpEl: help ? h('p', { className: 'isa-help', id: `${id}-help` }, help) : null,
     errorEl: error ? h('p', { className: 'isa-error', id: `${id}-error` }, h(StatusIcon, { name: 'danger' }), error) : null,

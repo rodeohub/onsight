@@ -2,6 +2,7 @@
 // Load it once as a module script (type="module") from dist/isa.js, or import { init } from "@slacklineinternational/onsight/isa.js".
 // Tabs:   <div class="isa-tabs" role="tablist"> with <button role="tab" aria-controls="panel-id">
 // Autocomplete: <div class="isa-autocomplete" data-isa-autocomplete> with an input (role="combobox") and a <ul role="listbox"> of options
+// Picker (multiselect, menu select): <div class="isa-picker" data-isa-picker> with a button (aria-controls) and a panel of checkboxes or radios
 // Table selection: <table class="isa-table" data-isa-select>: the header checkbox selects or clears all rows and shows a mixed state
 // Filters: <button class="isa-filters__toggle" aria-expanded="false"> opens the fields on phones
 // Theme: <button data-isa-theme-toggle aria-pressed="false"> switches light and dark and remembers the choice; setTheme('dark')
@@ -217,6 +218,69 @@ export function initFilters(root = document) {
   }
 }
 
+// Picker: a button opens a panel of native checkboxes (pick several) or radios (pick one).
+// Focus moves into the panel on open; Escape, Enter, Tab away or a click outside closes it and the button
+// shows the choice. Wrapper data: data-isa-placeholder (shown when nothing is picked) and data-isa-count
+// (several picked, "{n}" is the number; default "{n} selected").
+function pickerSummary(box) {
+  const value = box.querySelector('.isa-picker__value');
+  if (!value) return;
+  const picked = [...box.querySelectorAll('.isa-picker__panel input:checked')];
+  const labelOf = (input) => input.closest('label')?.querySelector('span');
+  value.classList.toggle('isa-picker__value--placeholder', picked.length === 0);
+  if (picked.length === 0) value.textContent = box.dataset.isaPlaceholder ?? '';
+  else if (picked.length === 1) value.replaceChildren(...[...(labelOf(picked[0])?.childNodes ?? [])].map((n) => n.cloneNode(true)));
+  else value.textContent = (box.dataset.isaCount ?? '{n} selected').replace('{n}', picked.length);
+}
+export function initPickers(root = document) {
+  for (const box of root.querySelectorAll('[data-isa-picker]')) {
+    if (box.dataset.isaReady) continue;
+    box.dataset.isaReady = 'true';
+    const button = box.querySelector('.isa-picker__button');
+    const panel = button && document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) continue;
+    const inputs = () => [...panel.querySelectorAll('input:not(:disabled)')];
+    // A press outside closes the panel. The press on the field's own <label> counts as inside: the label
+    // forwards a click to the button, which would open the panel again.
+    const outside = (e) => { if (!box.contains(e.target) && !e.target.closest?.(`label[for="${button.id}"]`)) close(false); };
+    const close = (focusButton) => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside);
+      if (focusButton) button.focus();
+    };
+    const open = () => {
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      document.addEventListener('pointerdown', outside);
+      (inputs().find((i) => i.checked) ?? inputs()[0])?.focus();
+    };
+    button.addEventListener('click', () => (panel.hidden ? open() : close(false)));
+    button.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && panel.hidden) { e.preventDefault(); open(); } });
+    // Escape anywhere in the picker (also on the button, when no option can take focus); Enter inside the panel.
+    box.addEventListener('keydown', (e) => {
+      if (panel.hidden) return;
+      if (e.key === 'Escape' || (e.key === 'Enter' && panel.contains(e.target))) { e.preventDefault(); close(true); }
+    });
+    panel.addEventListener('change', () => pickerSummary(box));
+    // A press in the panel keeps focus where it is (labels are not focusable, and Safari and Firefox on macOS
+    // do not focus a clicked box); the click still checks it, and then focus goes to that box.
+    panel.addEventListener('pointerdown', (e) => e.preventDefault());
+    // A pick with the pointer closes a menu (radios); arrow keys move through radios without closing.
+    panel.addEventListener('click', (e) => {
+      if (!e.target.matches('input')) return;
+      if (e.detail > 0 && e.target.type === 'radio') close(true);
+      else e.target.focus();
+    });
+    // Tab away closes. Only when focus lands somewhere: a click that focuses nothing (relatedTarget null) is
+    // handled by the outside press, so a click inside the panel or on the button does not close it here.
+    box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(false); });
+    box.closest('form')?.addEventListener('reset', () => setTimeout(() => pickerSummary(box)));
+    pickerSummary(box);
+  }
+}
+
 // Table row selection. Only on tables marked data-isa-select (React tables manage their own state).
 // The header box checks or clears every enabled row box, firing a change event on each one it changes,
 // and shows a mixed state when only some rows are checked.
@@ -281,7 +345,7 @@ export function initTheme(root = document) {
   syncThemeToggles();
 }
 
-export function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initTableSelection(root); initTheme(root); }
+export function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initPickers(root); initTableSelection(root); initTheme(root); }
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
