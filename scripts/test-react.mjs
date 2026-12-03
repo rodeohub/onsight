@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup as render } from 'react-dom/server';
 import { initials } from '../react/Avatar.js';
-import { Button, Badge, Alert, TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, Filters, Page, Main, PageTitle, Hero, ThemeToggle, pageList } from '../react/index.js';
+import { Button, Badge, Alert, TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset, Tabs, Dialog, Card, CardGrid, Table, Spinner, Tooltip, Drawer, Avatar, Header, Nav, Footer, SkipLink, Pagination, Breadcrumbs, EmptyState, ToastProvider, useToast, Autocomplete, MultiSelectField, MenuSelectField, Filters, Page, Main, PageTitle, Hero, ThemeToggle, pageList } from '../react/index.js';
 
 const eq = (el, html) => assert.equal(render(el), html);
 
@@ -170,5 +170,26 @@ eq(h(Page, null, h(Main, { narrow: true }, h(PageTitle, { title: 'Results' }, 'L
   const labelled = render(h(Table, { caption: 'R', columns: [{ key: 'n', header: 'N' }], rows: [{ n: 1 }], rowKey: (r) => r.n, selectable: true, onSelectionChange() {}, rowLabel: () => 'Team 1', labels: { selectAll: 'Alle', selectRow: (n) => `${n} auswählen` } }));
   assert.ok(labelled.includes('Alle') && labelled.includes('Team 1 auswählen'));
   lacks(h(Table, { caption: 'R', columns: cols, rows: rs }), 'isa-table__select');
+}
+// Pickers: a button named by label + value, a hidden panel with native inputs.
+{
+  const opts = [{ value: 'w', label: 'World' }, { value: 'c', label: 'Continental' }, { value: 'n', label: 'National' }];
+  const m = render(h(MultiSelectField, { label: 'Show', id: 's', options: opts, value: ['w', 'n'], name: 'show', help: 'Pick any' }));
+  assert.ok(m.includes('<label class="isa-label" id="s-label" for="s">Show</label>'));
+  assert.ok(m.includes('aria-expanded="false" aria-controls="s-panel" aria-labelledby="s-label s-value" aria-describedby="s-help"'));
+  assert.ok(m.includes('<span id="s-value" class="isa-picker__value">2 selected</span>'));
+  assert.ok(m.includes('<div class="isa-picker__panel" id="s-panel" hidden="">'));
+  assert.ok(m.includes('<legend class="isa-visually-hidden">Show</legend>'));
+  assert.ok(m.includes('<input type="checkbox" name="show" checked="" value="w"/>'));
+  assert.ok(m.includes('<input type="checkbox" name="show" value="c"/>'));
+  const none = render(h(MultiSelectField, { label: 'Show', id: 's', options: opts, value: [], placeholder: 'All' }));
+  assert.ok(none.includes('class="isa-picker__value isa-picker__value--placeholder">All</span>'));
+  const one = render(h(MultiSelectField, { label: 'Show', id: 's', options: opts, value: ['c'], labels: { count: (n) => `${n} gewählt` } }));
+  assert.ok(one.includes('<span id="s-value" class="isa-picker__value">Continental</span>') && !one.includes('gewählt'));
+  assert.ok(render(h(MultiSelectField, { label: 'Show', options: opts, value: ['c', 'w'], labels: { count: (n) => `${n} gewählt` } })).includes('2 gewählt'));
+  const err = render(h(MenuSelectField, { label: 'Size', id: 'z', options: opts, value: 'c', error: 'Pick one' }));
+  assert.ok(err.includes('class="isa-picker isa-picker--invalid"') && err.includes('aria-describedby="z-error"'));
+  assert.ok(err.includes('<input type="radio" name="z-options" checked="" value="c"/>'), 'radios share a name so arrow keys stay in the group');
+  lacks(h(MenuSelectField, { label: 'Size', options: opts, value: '' }), 'placeholder=');
 }
 console.log('React components: all checks passed.');

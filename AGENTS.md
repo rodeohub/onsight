@@ -11,7 +11,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 3. **Fonts:** Barlow Condensed for headings 20px and up, Barlow for everything else. Body text at least 16px on phones.
 4. **Mobile first.** Every screen must work at 360px wide. Many ISA users are on phones.
 5. **Native HTML first:** real `<button>`, `<a href>`, `<label>` + `<input>`. No clickable divs. Every page starts with a skip link and has one `<main id="main">` (use the page layout: `docs/components/page.md`).
-6. **Reuse before you create.** Check `docs/components/` for an existing component or pattern. Use the `isa-*` classes (or the React components) for buttons, badges, alerts, form fields, tabs, dialogs, cards, tables, spinners, tooltips, drawers, avatars, the page header and footer, pagination, breadcrumbs, empty states, toasts, autocomplete, filters and the page layout instead of styling your own. New patterns need a human decision; note them in your PR.
+6. **Reuse before you create.** Check `docs/components/` for an existing component or pattern. Use the `isa-*` classes (or the React components) for buttons, badges, alerts, form fields, tabs, dialogs, cards, tables, spinners, tooltips, drawers, avatars, the page header and footer, pagination, breadcrumbs, empty states, toasts, autocomplete, multiselect and menu select, filters and the page layout instead of styling your own. New patterns need a human decision; note them in your PR.
 7. **Brand red and green 500 are for logos, large display text and decoration**, not small text or small buttons on white. Logos come from `assets/logos/` unchanged: never redraw or recolor one; use the white variant on green and dark surfaces, and keep the minimum sizes and clear space in `assets/logos/README.md`.
 8. **Light and dark themes.** Roles change with the theme (`data-theme` on `<html>`), so never hard-code colors and check your UI in both. Things that float (menus, popovers) use `surface.raised`. See `docs/foundations/theming.md`.
 9. **Before you say you are done** in a project: run `npx onsight-audit <your src folder>` (zero errors: no hard-coded colors; fix the warnings for raw spacing, radius and font sizes where you can; each finding says what to use instead) and check your UI at 360px, in light and dark.
@@ -25,7 +25,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 | Spacing, radius, breakpoints, layout | `docs/foundations/layout.md` |
 | Accessibility rules | `docs/foundations/accessibility.md` |
 | Themes and dark mode architecture | `docs/foundations/theming.md` |
-| Components: Button, Badge, Alert, form fields, Tabs, Dialog, Card, Table, Spinner, Tooltip, Drawer, Avatar, Header/Nav/Footer, Pagination, Breadcrumbs, Empty state, Toast, Autocomplete, Filters, Page layout (list, how to add more) | `docs/components/README.md` |
+| Components: Button, Badge, Alert, form fields, Tabs, Dialog, Card, Table, Spinner, Tooltip, Drawer, Avatar, Header/Nav/Footer, Pagination, Breadcrumbs, Empty state, Toast, Autocomplete, Multiselect and menu select, Filters, Page layout (list, how to add more) | `docs/components/README.md` |
 | A full example page to model new pages on | `examples/sporthub-rankings.html` |
 | Component styles and live examples | `components/*.css`, `components/*.examples.html` |
 | Storybook (component states, accessibility tests; online at https://rodeohub.github.io/onsight/storybook/): `npm run storybook`, `npm run test:stories` | `stories/`, `.storybook/` |
@@ -38,7 +38,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 
 ## Using it in a project
 - Tailwind v4: `@import "@slacklineinternational/onsight/fonts.css"; @import "@slacklineinternational/onsight/tailwind.css"; @import "@slacklineinternational/onsight/components.css" layer(components);` Put your own element styles (`p`, `input`) in `@layer base`: CSS outside any layer overrides the components.
-- Plain HTML: load `dist/fonts.css`, `dist/tokens.css`, `dist/components.css` and, for tabs, dialogs, drawers, tooltips, toasts, autocomplete, filters and the theme switch, `dist/isa.js` as a module script; then use `var(--isa-color-text-default)` etc.
+- Plain HTML: load `dist/fonts.css`, `dist/tokens.css`, `dist/components.css` and, for tabs, dialogs, drawers, tooltips, toasts, autocomplete, multiselect and menu select, table row selection, filters and the theme switch, `dist/isa.js` as a module script; then use `var(--isa-color-text-default)` etc.
 - Install: `npm install @slacklineinternational/onsight`, then `npx onsight-init` in the project root. It adds a short Onsight section to the project's `AGENTS.md` (and links it from `CLAUDE.md`) so every agent session starts with these rules; run it again after upgrading. (or a tagged version straight from GitHub: `npm install github:rodeohub/onsight#v0.19.0`; the repo will move to the `slacklineinternational` GitHub account). Check `CHANGELOG.md` before upgrading.
 
 ## Changing the system (in this repo)

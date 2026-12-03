@@ -16,6 +16,8 @@ The parts of a form: label, help text, error text, text input, text area, select
 | One choice from 5 or more options | Select |
 | One choice from 2 to 4 options | Radios in a fieldset |
 | Several choices | Checkboxes in a fieldset |
+| Several choices, little room (a filter) | [Multiselect](picker.md) |
+| One choice whose options need icons | [Menu select](picker.md) |
 | A single yes/no (consent) | One checkbox |
 | Uploading files (photos, documents) | File input |
 
