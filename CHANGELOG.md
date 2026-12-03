@@ -2,16 +2,16 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
-## Unreleased
-- Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`.
-- Fix: hidden tooltips no longer take up space, so they cannot make a narrow page scroll sideways. Tooltips now fade in and disappear without a fade.
+## 0.20.0 (2026-12-03)
 - New: Multiselect and menu select. `MultiSelectField` (pick several, checkboxes) and `MenuSelectField` (pick one, radios, options may have an `icon`) in React; in HTML, `isa-picker` with `data-isa-picker` and `isa.js`. A button that looks like a select opens a panel of native inputs. Docs: `docs/components/picker.md`.
-- Dev only: stories for MultiSelectField and MenuSelectField, with keyboard and pointer tests.
-- Dev only: Storybook stories for Table (sorting and row selection with interaction tests) and FileField.
+- New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
 - New: file input. `FileField` in React (same props as `TextField`, plus `accept` and `multiple`); in HTML, `<input type="file" class="isa-input">`. The browser's "Choose file" button looks like a small neutral button.
 - New: selectable rows in `Table`: `selectable`, `selectedRows`, `onSelectionChange` (row keys from `rowKey`), `rowLabel` and `labels`. A checkbox column with a select-all box that shows a mixed state; selected rows are highlighted. In HTML, `isa-table__select` cells, and `data-isa-select` on the table for select-all through `isa.js`.
-- New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
+- Fix: hidden tooltips no longer take up space, so they cannot make a narrow page scroll sideways. Tooltips now fade in and disappear without a fade.
 - Docs: how to lay out a table footer (count, Rows per page, Pagination) on one centered line, in `pagination.md` and the rankings example page.
+- Dev only: stories for MultiSelectField and MenuSelectField, with keyboard and pointer tests.
+- Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`.
+- Dev only: Storybook stories for Table (sorting and row selection with interaction tests) and FileField.
 
 ## 0.19.0 (2026-12-02)
 - New: `Table` columns take `width`, such as `'12rem'` or `'30%'`.
