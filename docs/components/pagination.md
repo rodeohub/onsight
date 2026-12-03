@@ -52,5 +52,15 @@ Default, hover, current page (outlined, bold), disabled (Previous on the first p
 <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
 ```
 
+A table footer with the count, the page size and the pages on one line. Put them in a flex row with `align-items: center`, and use the inline Select so its label does not sit above it: a label on top pushes the select down and the row loses its center line. The row wraps on phones.
+```jsx
+<div className="flex flex-wrap items-center justify-between gap-4">
+  <p className="m-0">Showing {from} to {to} of {total} athletes</p>
+  <SelectField label="Rows per page" inline value={pageSize} onChange={...}>...</SelectField>
+  <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
+</div>
+```
+Without Tailwind: `display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--isa-space-4)`. A full example is in `examples/sporthub-rankings.html`.
+
 ## 9. Related
 Table: [table.md](table.md). Changes from the Sport Hub version: a component of its own, no longer inside the table; counts from 1 (TanStack's `pageIndex` starts at 0, so pass `pageIndex + 1`); first and last page are always shown with gaps, replacing the `<<` and `>>` buttons; Previous and Next have words and proper names (were `<` and `>`); 44px controls; the "Show N entries" selector and the "Showing x to y" text are left to the project.

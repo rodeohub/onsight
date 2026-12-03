@@ -4,6 +4,8 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Dev only, no behavior change for projects: browser tests for `isa.js` (`npm run test:behavior`, also in CI); the two test scripts ship in `scripts/`. Known issue found by them: tooltips near the screen edge can cause sideways scroll below 362px.
+- New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".
+- Docs: how to lay out a table footer (count, Rows per page, Pagination) on one centered line, in `pagination.md` and the rankings example page.
 
 ## 0.19.0 (2026-12-02)
 - New: `Table` columns take `width`, such as `'12rem'` or `'30%'`.

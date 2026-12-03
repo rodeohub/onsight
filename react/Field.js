@@ -3,11 +3,19 @@
 // Plain controlled or uncontrolled inputs: works with any form library (spread its field props).
 import { createElement as h, forwardRef, Fragment, useId } from 'react';
 import { StatusIcon } from './icons.js';
+import { Tooltip } from './Tooltip.js';
 
 const cx = (...parts) => parts.filter(Boolean).join(' ');
 
 function labelContent(label, optional) {
-  return [label, optional ? h('span', { key: 'o', className: 'isa-label__optional' }, typeof optional === 'string' ? ` ${optional}` : ' (optional)') : null];
+  return [h(Fragment, { key: 'l' }, label), optional ? h('span', { key: 'o', className: 'isa-label__optional' }, typeof optional === 'string' ? ` ${optional}` : ' (optional)') : null];
+}
+// An info button with a tooltip, placed beside the label: a <label> may hold only its own control.
+// Named "About <label>" when the label is plain text; pass tooltipLabel otherwise or to translate.
+function infoTooltip(tooltip, tooltipLabel, label) {
+  if (!tooltip) return null;
+  const name = tooltipLabel ?? (typeof label === 'string' ? `About ${label}` : undefined);
+  return h(Tooltip, { key: 't', content: tooltip, label: name });
 }
 function messages(id, help, error) {
   return {
@@ -18,7 +26,7 @@ function messages(id, help, error) {
 }
 
 function makeField(displayName, renderControl) {
-  const Component = forwardRef(function Field({ label, help, error, optional, inline, id, className, 'aria-describedby': describedByProp, ...rest }, ref) {
+  const Component = forwardRef(function Field({ label, help, error, optional, inline, tooltip, tooltipLabel, id, className, 'aria-describedby': describedByProp, ...rest }, ref) {
     const autoId = useId();
     const fieldId = id ?? autoId;
     const { helpEl, errorEl, describedBy } = messages(fieldId, help, error);
@@ -32,7 +40,9 @@ function makeField(displayName, renderControl) {
     return h(
       'div',
       { className: cx('isa-field', inline && 'isa-field--inline', className) },
-      h('label', { className: 'isa-label', htmlFor: fieldId }, labelContent(label, optional)),
+      tooltip
+        ? h('div', { className: 'isa-label-row' }, h('label', { className: 'isa-label', htmlFor: fieldId }, labelContent(label, optional)), infoTooltip(tooltip, tooltipLabel, label))
+        : h('label', { className: 'isa-label', htmlFor: fieldId }, labelContent(label, optional)),
       helpEl,
       renderControl(controlProps),
       errorEl,
@@ -73,14 +83,17 @@ function makeCheck(displayName, type) {
 export const Checkbox = makeCheck('Checkbox', 'checkbox');
 export const Radio = makeCheck('Radio', 'radio');
 
-export const Fieldset = forwardRef(function Fieldset({ legend, help, error, optional, id, className, children, ...rest }, ref) {
+export const Fieldset = forwardRef(function Fieldset({ legend, help, error, optional, tooltip, tooltipLabel, id, className, children, ...rest }, ref) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   const { helpEl, errorEl, describedBy } = messages(fieldId, help, error);
   return h(
     'fieldset',
-    { ...rest, ref, id: fieldId, className: cx('isa-fieldset', className), 'aria-describedby': describedBy },
-    h('legend', { className: 'isa-label' }, labelContent(legend, optional)),
+    // With a tooltip the button sits inside the legend, so the group is named by the legend text alone.
+    { ...rest, ref, id: fieldId, className: cx('isa-fieldset', className), 'aria-describedby': describedBy, 'aria-labelledby': tooltip ? `${fieldId}-legend` : rest['aria-labelledby'] },
+    tooltip
+      ? h('legend', { className: 'isa-label isa-label-row' }, h('span', { id: `${fieldId}-legend` }, labelContent(legend, optional)), infoTooltip(tooltip, tooltipLabel, legend))
+      : h('legend', { className: 'isa-label' }, labelContent(legend, optional)),
     helpEl,
     children,
     errorEl,
