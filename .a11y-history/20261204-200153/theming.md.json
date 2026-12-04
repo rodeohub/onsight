@@ -1,0 +1,20 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["docs/foundations/theming.md"],
+  "findings": [
+    {"rule":"MD-PLAIN-003","wcag":"n/a","severity":"minor","confidence":"high","location":"docs/foundations/theming.md:34","summary":"Instructional guidance uses passive voice in “have not been checked.”","fix":"Use active voice: “If you have not checked a project in dark mode, leave out `data-theme` so it stays light.”","evidence":"Projects that have not been checked in dark mode leave `data-theme` out and stay light."}
+  ],
+  "passed": [
+    "Domain 1: Descriptive links",
+    "Domain 2: Image alt text",
+    "Domain 3: Heading hierarchy",
+    "Domain 4: Table accessibility",
+    "Domain 5: Emoji (remove-decorative)",
+    "Domain 6: Mermaid and ASCII diagrams",
+    "Domain 7: Dash normalization",
+    "Domain 8: Anchor link validation"
+  ],
+  "notes": [
+    "Markdownlint reported 22 formatting violations, mainly line length and blank-line spacing; these were not accessibility findings."
+  ]
+}

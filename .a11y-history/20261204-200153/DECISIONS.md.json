@@ -1,0 +1,36 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["DECISIONS.md"],
+  "findings": [
+    {"rule":"HEAD-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:89","summary":"The Pending actions heading is not followed by a blank line.","fix":"Add a blank line between the heading and its list.","evidence":"## Pending actions"},
+    {"rule":"LIST-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:90","summary":"The Pending actions list is not separated from the preceding heading.","fix":"Add a blank line after the heading before the first list item.","evidence":"- **Verification trial..."},
+    {"rule":"HEAD-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:94","summary":"The Open questions heading is not followed by a blank line.","fix":"Add a blank line between the heading and its ordered list.","evidence":"## Open questions"},
+    {"rule":"LIST-001","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:95","summary":"The Open questions ordered list restarts at 3 and continues through 6.","fix":"Renumber the list consecutively from 1, or add it in a separate list context.","evidence":"3. Solid badges; 4. Custom address; 5. Visual regression; 6. Name clash"},
+    {"rule":"LIST-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:95","summary":"The Open questions list is not separated from the preceding heading.","fix":"Add a blank line after the heading before the first list item.","evidence":"3. **Solid badges..."},
+    {"rule":"HEAD-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:101","summary":"The Next steps heading is not followed by a blank line.","fix":"Add a blank line between the heading and its ordered list.","evidence":"## Next steps"},
+    {"rule":"LIST-002","wcag":"1.3.1 A","severity":"minor","location":"DECISIONS.md:102","summary":"The Next steps list is not separated from the preceding heading.","fix":"Add a blank line after the heading before the first list item.","evidence":"1. Dark mode follow-ups..."},
+    {"rule":"PLAIN-001","wcag":"n/a","severity":"moderate","location":"DECISIONS.md:52","summary":"A single sentence exceeds 40 words.","fix":"Split the sentence about dark-mode behavior into shorter sentences or bullets.","evidence":"Claude: opt-in per project..."},
+    {"rule":"PLAIN-001","wcag":"n/a","severity":"moderate","location":"DECISIONS.md:63","summary":"A repository-move checklist sentence exceeds 40 words.","fix":"Split the checklist into shorter sentences or a bulleted list.","evidence":"Checklist for the move..."},
+    {"rule":"PLAIN-002","wcag":"n/a","severity":"minor","location":"DECISIONS.md:39","summary":"DTCG is used in technical content without an explanation on first use.","fix":"Define DTCG on first use or replace it with plain language.","evidence":"DTCG-like JSON"},
+    {"rule":"PLAIN-002","wcag":"n/a","severity":"minor","location":"DECISIONS.md:66","summary":"LLM is used without an explanation on first use.","fix":"Spell out large language model at first use or replace LLM with that phrase.","evidence":"LLM Design Systems"}
+  ],
+  "passed": [
+    "Domain 1: Descriptive Links",
+    "Domain 2: Image Alt Text",
+    "Domain 3: Heading Hierarchy",
+    "Domain 4: Table Accessibility",
+    "Domain 5: Emoji",
+    "Domain 6: Mermaid and ASCII Diagrams",
+    "Domain 7: Em-Dash and En-Dash Normalization",
+    "Domain 8: Anchor Links",
+    "Domain 9: Plain Language and List Structure"
+  ],
+  "notes": [
+    "markdownlint-cli2 reported 95 findings, primarily MD013 line-length violations that are outside the stated scanner domain mappings.",
+    "Passed Domain 9 is not complete: it passed for paragraph and emoji-list checks, but the listed long-sentence, jargon, and list issues remain findings.",
+    "No H1, heading-level, image, emoji, Mermaid, ASCII, em-dash, en-dash, or internal-anchor findings were found.",
+    "The file uses decorative emphasis but contains no decorative emoji.",
+    "The inline <label> and <row> text appears inside Markdown code spans and was not treated as rendered inline HTML.",
+    "All link text now identifies its destination or purpose; no repeated ambiguous link text was found."
+  ]
+}

@@ -1,11 +1,13 @@
 # Color
 
-Source: `tokens/primitive/color.json` (values), `tokens/semantic/themes/light.json` (roles). Preview: `dist/preview.html`.
+Source: `tokens/primitive/color.json` (values), `tokens/semantic/modes/light.json` (roles). Preview: `dist/preview.html`.
 
 ## Rule
 Use roles, not palette values. `var(--isa-color-text-default)`, not `var(--isa-color-gray-700)` and never `#29292A`.
 
 ## Roles
+The table lists the available roles, what they are for, and where not to use them.
+
 | Role | Use for | Not for |
 | --- | --- | --- |
 | `text.default` | Body text, headings | |
@@ -21,7 +23,11 @@ Use roles, not palette values. `var(--isa-color-text-default)`, not `var(--isa-c
 | `action.primary-*` | The main action in a view (one per area) | Several equal actions |
 | `action.secondary-*` | Other actions | |
 | `action.danger-*` | Destructive actions (delete, withdraw); confirm first | |
-| `brand.red / green / gray` | Logos, large display text (24px+), illustrations, decoration | Small text, small buttons, icons that carry meaning |
+| `identity.red / green / gray` | Logos, large display text (24px+), illustrations, decoration | Small text, small buttons, icons that carry meaning |
+
+`surface.brand` remains the role for header bars and brand areas. The old
+`brand.red`, `brand.green`, and `brand.gray` names stay as deprecated aliases
+for one minor version; use `identity.*` instead.
 
 ## Status colors
 `status.success / danger / warning / info`, each a `-fg` + `-bg` pair, for alerts, toasts and inline messages. Always pair color with an icon or text ("Error: ..."), never color alone.
@@ -29,7 +35,17 @@ Use roles, not palette values. `var(--isa-color-text-default)`, not `var(--isa-c
 ## Category colors
 For badges and tags that sort content (disciplines, contest levels, roles). Separate from brand and status: a red category badge does not mean "error".
 
-Pairs: `category.<name>-fg` on `category.<name>-bg`, names: neutral, brand (ISA green, for ISA-specific badges such as "ISA verified"), red, green, blue, teal, orange, yellow, pink, violet, purple. All pass AA. The category red and green are deliberately different from the ISA red and green used for errors and success.
+Pairs: `category.<name>-fg` on `category.<name>-bg`, names: neutral, isa
+(ISA green, for ISA-specific badges such as "ISA verified"), red, green, blue,
+teal, orange, yellow, pink, violet, purple. All pass AA. The category red and
+green are deliberately different from the ISA red and green used for errors
+and success.
+
+The old `category.brand-fg` and `category.brand-bg` names remain as deprecated
+aliases for one minor version. Use `category.isa-fg` and `category.isa-bg`.
+
+Category-hue primitives use `tint` and `shade`. Their old `.light` and `.dark`
+keys remain deprecated aliases for one minor version.
 
 Which category gets which color is decided per project (for SportHub, in the SportHub code), not here.
 
@@ -53,7 +69,16 @@ Read the chain from primitive to concept to role to local component token, with 
 
 The full examples are `--isa-color-green-600` for a primitive, `action.primary-bg` for a role, and `--isa-table-color-header-bg` for a local component variable. Projects use semantic roles, not primitives. Component decisions stay local; for example, `--isa-table-color-header-bg` aliases `surface.subtle`.
 
-Shared concepts in `tokens/semantic/concepts/light.json` and `dark.json` are internal aliases for stable cross-role intent. They point directly to primitives and change by mode. Semantic roles point to concepts or primitives, never to another role. Concepts are loaded before roles for their mode and are not exposed as Tailwind classes. Projects must use public roles such as `text.default`, `surface.subtle`, or `action.primary-bg`; `onsight-audit` rejects internal concept variables.
+Shared concepts in `tokens/semantic/concepts/light.json` and `dark.json` are
+internal aliases for stable cross-role intent. They point directly to
+primitives and change by mode. Semantic roles point to concepts or primitives,
+never to another role. Concepts are loaded before roles for their mode and
+are not exposed as Tailwind classes. Projects must use public roles such as
+`text.default`, `surface.subtle`, or `action.primary-bg`; `onsight-audit`
+rejects internal concept variables.
+
+`text.*` names are color roles. Typography uses `text-style.*` tokens and
+`type-*` classes. The shared word does not mean these are the same token family.
 
 ### Name order
 
@@ -68,7 +93,10 @@ This name means:
 - `bg`: property;
 - `hover`: state.
 
-Other real names may omit parts that do not apply. Theme and mode names such as `light`, `dark`, `default-theme`, or `compact-mode` never belong in semantic role names. Modes swap the values behind the same role. Preserving public role names and the existing CSS and Tailwind API is part of every rename or promotion.
+Other real names may omit parts that do not apply. Mode names such as `light`,
+`dark`, `default-mode`, or `compact-mode` never belong in semantic role names.
+Modes swap the values behind the same role. Preserving public role names and
+the existing CSS and Tailwind API is part of every rename or promotion.
 
 ### Concept groups
 
@@ -124,5 +152,8 @@ For example, `--isa-table-color-header-bg` and `--isa-table-color-row-hover-bg` 
 
 The naming rules follow Nathan Curtis's [Naming Tokens in Design Systems](https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676).
 
-## Raised surfaces and themes
-`surface.raised` is for things that float above the page: dialogs, drawers, menus, elevated cards. In light it equals `surface.default`; in dark it is one step lighter, because shadows hardly show. All roles have a light and a dark value: see [theming.md](theming.md).
+## Raised surfaces and modes
+`surface.raised` is for things that float above the page: dialogs, drawers,
+menus, and elevated cards. In light mode it equals `surface.default`; in dark
+mode it is one step lighter, because shadows hardly show. Roles keep the same
+names in every mode; see [theming.md](theming.md).

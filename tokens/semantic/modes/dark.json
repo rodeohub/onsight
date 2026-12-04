@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic color roles for the dark theme. Same keys as light.json. Dark gray surfaces, light text, lighter greens and reds for text and borders. Status and category pairs are the light pairs swapped (light text on the dark hue).",
+  "$description": "Semantic color roles for the dark mode. Same keys as light.json. Dark gray surfaces, light text, lighter greens and reds for text and borders. Status and category pairs are the light pairs swapped (light text on the dark hue).",
   "color": {
     "$type": "color",
     "text": {
@@ -211,13 +211,30 @@
     },
     "brand": {
       "red": {
-        "$value": "{color.red.500}"
+        "$value": "{color.red.500}",
+        "$description": "Deprecated alias for identity.red."
       },
       "green": {
-        "$value": "{color.green.500}"
+        "$value": "{color.green.500}",
+        "$description": "Deprecated alias for identity.green."
       },
       "gray": {
-        "$value": "{color.gray.300}"
+        "$value": "{color.gray.300}",
+        "$description": "Deprecated alias for identity.gray."
+      }
+    },
+    "identity": {
+      "red": {
+        "$value": "{color.red.500}",
+        "$description": "Logos, large display text (24px+), decoration. Not for small text on white."
+      },
+      "green": {
+        "$value": "{color.green.500}",
+        "$description": "Logos, large display text (24px+), decoration. Not for small text on white."
+      },
+      "gray": {
+        "$value": "{color.gray.300}",
+        "$description": "Logos and decoration."
       }
     },
     "status": {
@@ -234,16 +251,16 @@
         "$value": "{color.red.800}"
       },
       "warning-fg": {
-        "$value": "{color.category-hue.orange.light}"
+        "$value": "{color.category-hue.orange.tint}"
       },
       "warning-bg": {
-        "$value": "{color.category-hue.orange.dark}"
+        "$value": "{color.category-hue.orange.shade}"
       },
       "info-fg": {
-        "$value": "{color.category-hue.blue.light}"
+        "$value": "{color.category-hue.blue.tint}"
       },
       "info-bg": {
-        "$value": "{color.category-hue.blue.dark}"
+        "$value": "{color.category-hue.blue.shade}"
       }
     },
     "category": {
@@ -255,64 +272,74 @@
         "$value": "{color.gray.600}"
       },
       "green-fg": {
-        "$value": "{color.category-hue.green.light}"
+        "$value": "{color.category-hue.green.tint}"
       },
       "green-bg": {
-        "$value": "{color.category-hue.green.dark}"
+        "$value": "{color.category-hue.green.shade}"
       },
       "red-fg": {
-        "$value": "{color.category-hue.red.light}"
+        "$value": "{color.category-hue.red.tint}"
       },
       "red-bg": {
-        "$value": "{color.category-hue.red.dark}"
+        "$value": "{color.category-hue.red.shade}"
       },
       "brand-fg": {
-        "$value": "{color.green.100}"
+        "$value": "{color.green.100}",
+        "$description": "Deprecated alias for category.isa-fg."
       },
       "brand-bg": {
-        "$value": "{color.green.800}"
+        "$value": "{color.green.800}",
+        "$description": "Deprecated alias for category.isa-bg."
+      },
+      "isa-fg": {
+        "$value": "{color.green.100}",
+        "$description": "ISA-specific category badges such as ISA verified."
+      },
+      "isa-bg": {
+        "$value": "{color.green.800}",
+        "$description": "ISA-specific category badges such as ISA verified."
       },
       "blue-fg": {
-        "$value": "{color.category-hue.blue.light}"
+        "$value": "{color.category-hue.blue.tint}"
       },
       "blue-bg": {
-        "$value": "{color.category-hue.blue.dark}"
+        "$value": "{color.category-hue.blue.shade}"
       },
       "teal-fg": {
-        "$value": "{color.category-hue.teal.light}"
+        "$value": "{color.category-hue.teal.tint}"
       },
       "teal-bg": {
-        "$value": "{color.category-hue.teal.dark}"
+        "$value": "{color.category-hue.teal.shade}"
       },
       "orange-fg": {
-        "$value": "{color.category-hue.orange.light}"
+        "$value": "{color.category-hue.orange.tint}"
       },
       "orange-bg": {
-        "$value": "{color.category-hue.orange.dark}"
+        "$value": "{color.category-hue.orange.shade}"
       },
       "yellow-fg": {
-        "$value": "{color.category-hue.yellow.light}"
+        "$value": "{color.category-hue.yellow.tint}"
       },
       "yellow-bg": {
-        "$value": "{color.category-hue.yellow.dark}"
+        "$value": "{color.category-hue.yellow.shade}"
       },
       "pink-fg": {
-        "$value": "{color.category-hue.pink.light}"
+        "$value": "{color.category-hue.pink.tint}"
       },
       "pink-bg": {
-        "$value": "{color.category-hue.pink.dark}"
+        "$value": "{color.category-hue.pink.shade}"
       },
       "violet-fg": {
-        "$value": "{color.category-hue.violet.light}"
+        "$value": "{color.category-hue.violet.tint}"
       },
       "violet-bg": {
-        "$value": "{color.category-hue.violet.dark}"
+        "$value": "{color.category-hue.violet.shade}"
       },
       "purple-fg": {
-        "$value": "{color.category-hue.purple.light}"
+        "$value": "{color.category-hue.purple.tint}"
       },
       "purple-bg": {
-        "$value": "{color.category-hue.purple.dark}"
+        "$value": "{color.category-hue.purple.shade}"
       }
     }
   }

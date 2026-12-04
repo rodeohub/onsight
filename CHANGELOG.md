@@ -5,6 +5,13 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 ## 0.24.0 (2026-12-04)
 - New: alpha primitives for overlay and shadow colors. `overlay.backdrop` and `shadow.md`/`shadow.lg` now reference alpha primitives with the same resolved values.
 
+## 0.25.0 (2026-12-04)
+- Changed: category-hue primitives use `tint` and `shade`; semantic color roles live in `tokens/semantic/modes/`. Existing `light`/`dark` primitive keys remain deprecated aliases.
+- Changed: logo and decoration colors use `identity.*`; ISA badge roles use `category.isa-fg` and `category.isa-bg`. Old role names remain deprecated for one minor version, preserve resolved values, and warn through `onsight-audit`. `surface.brand` is unchanged.
+- Compatibility: the breaking `data-mode`, storage-key, and JavaScript/React API rename is deferred to a future major. This release keeps `data-theme`, `isa-theme`, `setTheme`, `useTheme`, and `ThemeToggle`.
+- Docs: color terminology now uses modes. The color-role family remains `text.*`; typography remains `text-style.*`.
+- Dev only: `test:audit` verifies legacy token values and deprecation warnings.
+
 ## 0.23.0 (2026-12-04)
 - New: `dist/tokens.json` now includes `type`, optional `description`, optional `reference`, and resolved `light` and `dark` values for every token emitted in `dist/tokens.css`. The existing flat `value` remains the resolved light value for backward compatibility for one minor version.
 - Dev only: the build verifies that every CSS token has a matching JSON entry.
@@ -14,7 +21,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 - Docs: component locals are documented in each component and shared layout/color docs no longer list the moved names.
 
 ## 0.21.0 (2026-12-04)
-- New: shared internal color concepts for light and dark themes. Semantic roles now point to concepts or primitives, never directly to other roles. Public role names, CSS variables, Tailwind classes and resolved values are unchanged.
+- New: shared internal color concepts for light and dark modes. Semantic roles now point to concepts or primitives, never directly to other roles. Public role names, CSS variables, Tailwind classes and resolved values are unchanged.
 - Dev only: the build loads each mode's concepts before its roles and rejects role-to-role references. `onsight-audit` rejects internal concept variables in projects. Concepts are not exposed in Tailwind.
 
 ## 0.20.0 (2026-12-03)
@@ -82,7 +89,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 ## 0.14.0 (2026-11-15)
 - The design system has a name: **Onsight**. Display name only; the package name, the repository and the `isa-` prefixes do not change.
 - Preview page: the ISA wide logo at the top; the color roles are grouped (text, surfaces, borders and focus, buttons and actions, form fields, selected and small parts, status, categories, brand) with jump links.
-- The preview page is online: https://rodeohub.github.io/onsight/ (GitHub Pages, from `main`). `index.html` at the root forwards to `dist/preview.html`.
+- The [preview page](https://rodeohub.github.io/onsight/) is online on GitHub Pages, from `main`. `index.html` at the root forwards to `dist/preview.html`.
 
 ## 0.13.2 (2026-11-14)
 - Logo rules in `assets/logos/README.md` and on the preview page: minimum sizes, clear space, which shape and variant to use, what not to do. Based on the ISA CD Manual.
@@ -95,13 +102,13 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 - **Logos** added in `assets/logos/`: ISA (default, wide, minimal), Education, Safety and the certification marks (instructor, judge, rigger), as SVG in color, black, grey and white. Not covered by the MIT License. Which variant to use where: `assets/logos/README.md`.
 
 ## 0.12.1 (2026-11-14)
-- Dark mode: header and footer are deep green (`surface.brand` = green 900 in the dark theme).
+- Dark mode: header and footer are deep green (`surface.brand` = green 900 in dark mode).
 
 ## 0.12.0 (2026-11-14)
-- **Dark mode.** New theme `tokens/semantic/themes/dark.json`; every contrast pair is checked in both themes. Set `data-theme="dark"` on `<html>`, or `data-theme="system"` to follow the device. Pages without `data-theme` stay light.
-- Theme switch: `data-isa-theme-toggle` buttons (handled by `dist/isa.js`, choice remembered), `setTheme` and `isDark`, React `ThemeToggle` and `useTheme`. New class `isa-header__button` for icon buttons in the header.
+- **Dark mode.** The semantic mode file is `tokens/semantic/modes/dark.json`; every contrast pair is checked in both modes. Set `data-theme="dark"` on `<html>`, or `data-theme="system"` to follow the device. Pages without `data-theme` stay light.
+- Mode switch: `data-isa-theme-toggle` buttons (handled by `dist/isa.js`, choice remembered), `setTheme` and `isDark`, React `ThemeToggle` and `useTheme`. These theme-named APIs remain unchanged in this minor. New class `isa-header__button` for icon buttons in the header.
 - New role `surface.raised` for dialogs, drawers, the autocomplete list and elevated cards (same as the page in light, one step lighter in dark).
-- Fix: themes are now written after the light theme in `dist/tokens.css`, so they can override it.
+- Fix: mode values are now written after light-mode values in `dist/tokens.css`, so they can override them.
 
 ## 0.11.0 (2026-11-14)
 - **Footer** is now green like the header (`surface.brand`, white text and links, white focus ring). It was light gray. No markup change.

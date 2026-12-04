@@ -1,0 +1,52 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["AGENTS.md"],
+  "findings": [
+    {"rule":"MD-022-BLANKS-AROUND-HEADINGS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:5","summary":"The Task tracking heading does not have a blank line below it.","fix":"Insert a blank line between the heading and its following paragraph."},
+    {"rule":"MD-022-BLANKS-AROUND-HEADINGS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:8","summary":"The Rules heading does not have a blank line below it.","fix":"Insert a blank line between the heading and the numbered list."},
+    {"rule":"MD-032-BLANKS-AROUND-LISTS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:9","summary":"The numbered list is not separated from the preceding heading.","fix":"Add blank lines around the list."},
+    {"rule":"MD-022-BLANKS-AROUND-HEADINGS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:42","summary":"The Using it in a project heading does not have a blank line below it.","fix":"Insert a blank line between the heading and the following list."},
+    {"rule":"MD-032-BLANKS-AROUND-LISTS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:43","summary":"The project usage list is not separated from surrounding content.","fix":"Add blank lines around the list."},
+    {"rule":"MD-022-BLANKS-AROUND-HEADINGS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:47","summary":"The Changing the system heading does not have a blank line below it.","fix":"Insert a blank line between the heading and the numbered list."},
+    {"rule":"MD-032-BLANKS-AROUND-LISTS","wcag":"1.3.1 A","severity":"moderate","location":"AGENTS.md:48","summary":"The changing-the-system numbered list is not separated from the preceding heading.","fix":"Add blank lines around the list."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:3","summary":"The opening paragraph has 567 characters and no line wrapping.","fix":"Wrap this paragraph at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:6","summary":"The Task tracking paragraph has 384 characters on one line.","fix":"Wrap the paragraph at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:9","summary":"The semantic-token rule has 420 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:10","summary":"The WCAG rule has 402 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:14","summary":"The reuse rule has 487 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:15","summary":"The brand rule has 316 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:17","summary":"The completion rule has 283 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:31","summary":"The components table row has 293 characters on one line.","fix":"Wrap the table row if the repository Markdown formatter supports readable source wrapping."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:45","summary":"The install instruction has 470 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:52","summary":"The release instruction has 367 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"MD-013-LINE-LENGTH","wcag":"n/a","severity":"minor","location":"AGENTS.md:54","summary":"The React instruction has 388 characters on one line.","fix":"Wrap the list item at roughly 80 characters."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:3","summary":"The opening paragraph contains sentences exceeding 40 words.","fix":"Split the paragraph into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:6","summary":"The Task tracking paragraph contains sentences exceeding 40 words.","fix":"Split the paragraph into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:9","summary":"The semantic-token rule contains sentences exceeding 40 words.","fix":"Split the rule into shorter sentences or separate list items."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:10","summary":"The WCAG rule contains sentences exceeding 40 words.","fix":"Split the rule into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:14","summary":"The reuse rule contains sentences exceeding 40 words.","fix":"Split the rule into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:15","summary":"The brand rule contains sentences exceeding 40 words.","fix":"Split the rule into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:17","summary":"The completion rule contains sentences exceeding 40 words.","fix":"Split the rule into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:45","summary":"The install instruction contains sentences exceeding 40 words.","fix":"Split the instruction into shorter sentences or separate list items."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:52","summary":"The release instruction contains sentences exceeding 40 words.","fix":"Split the instruction into shorter sentences."},
+    {"rule":"PLAIN-001-LONG-SENTENCE","wcag":"n/a","severity":"minor","location":"AGENTS.md:54","summary":"The React instruction contains sentences exceeding 40 words.","fix":"Split the instruction into shorter sentences."},
+    {"rule":"PLAIN-002-JARGON","wcag":"n/a","severity":"moderate","location":"AGENTS.md:48","summary":"DTCG is used without explaining the term on first use.","fix":"Define DTCG on first use, for example as the Design Token Community Group format."}
+  ],
+  "passed": [
+    "Domain 1: Descriptive Links. All remaining link text is descriptive: Storybook and preview page.",
+    "Domain 2: Alt Text. No Markdown images or alt text patterns are present.",
+    "Domain 3: Heading Hierarchy. The file has one H1 and no skipped heading levels.",
+    "Domain 4: Table Accessibility. The table has a preceding description and populated header cells.",
+    "Domain 5: Emoji. No emoji are present.",
+    "Domain 6: Mermaid and ASCII Diagrams. No Mermaid or ASCII diagrams are present.",
+    "Domain 7: Em-Dash and En-Dash Normalization. No em dashes, en dashes, or prose double hyphens are present.",
+    "Domain 8: Anchor Links. No internal or cross-file anchor links are present.",
+    "Domain 9: Emoji bullets and passive instructional phrases are not present."
+  ],
+  "notes": [
+    "The complete markdownlint run reports 31 violations, including additional long-line instances not each repeated as separate findings.",
+    "A Markdown table format prevents source wrapping on table rows without necessarily preserving the exact Markdownlint line-length finding as runtime content.",
+    "No Markdown scan configuration was present, so remove-decorative emoji mode and default dash and anchor settings were used.",
+    "No edits were made."
+  ]
+}

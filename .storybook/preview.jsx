@@ -1,4 +1,4 @@
-// Onsight Storybook: loads the built CSS and adds a light/dark switch in the toolbar.
+// Onsight Storybook: loads the built CSS and adds a light/dark mode switch.
 import '../dist/fonts.css';
 import '../dist/tokens.css';
 import '../dist/components.css';
@@ -6,10 +6,10 @@ import '../dist/components.css';
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
   globalTypes: {
-    theme: {
-      description: 'Onsight theme',
+    mode: {
+      description: 'Onsight color mode',
       toolbar: {
-        title: 'Theme',
+        title: 'Mode',
         icon: 'circlehollow',
         items: [
           { value: 'light', title: 'Light' },
@@ -19,11 +19,11 @@ const preview = {
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { mode: 'light' },
   decorators: [
     (Story, context) => {
-      // Roles change with data-theme on <html> (docs/foundations/theming.md).
-      document.documentElement.dataset.theme = context.globals.theme;
+      // The current compatibility selector is data-theme on <html>.
+      document.documentElement.dataset.theme = context.globals.mode;
       return (
         <div style={{ background: 'var(--isa-color-surface-default)', color: 'var(--isa-color-text-default)', padding: '1.5rem', minHeight: '100%', fontFamily: 'var(--isa-font-family-body)' }}>
           <Story />

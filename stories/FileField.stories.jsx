@@ -28,4 +28,4 @@ export const ChosenFile = {
     await expect(input.files).toHaveLength(1);
   },
 };
-export const DarkMode = { args: { help: 'A JPG or PNG, up to 5 MB.', error: 'The file is larger than 5 MB.' }, globals: { theme: 'dark' } };
+export const DarkMode = { args: { help: 'A JPG or PNG, up to 5 MB.', error: 'The file is larger than 5 MB.' }, globals: { mode: 'dark' } };

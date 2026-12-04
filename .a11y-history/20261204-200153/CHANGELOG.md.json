@@ -1,0 +1,21 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["CHANGELOG.md"],
+  "findings": [
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","confidence":"high","location":"CHANGELOG.md:5, 8, 15, 19, 23, 27, 38, 53, 60, 63, 66, 70, 73, 78, 82, 89, 94, 97, 101, 104, 107, 113, 116, 120, 125, 130, 135, 140, 145, 151, 155, 162, 172","summary":"Markdownlint reports missing blank lines after 33 release headings; the heading levels themselves are valid.","fix":"Add a blank line after each listed release heading to separate it from the following content.","evidence":"## 0.24.0 (2026-12-04)\n- New: alpha primitives..."},
+    {"rule":"PLAIN-001","wcag":"3.1.5 AAA","severity":"minor","confidence":"high","location":"CHANGELOG.md:98","summary":"The preview-page description is a 42-word sentence fragment that is harder to scan.","fix":"Split the description into shorter sentences or a concise list of the preview-page features.","evidence":"Preview page (`dist/preview.html`): table of contents (side bar on wide screens, a \"Contents\" box on phones), a \"Back to top\" button, and new sections before the components: Principles, Brand colors (with scales and category colors), Logos, Typography, Spacing and shape."}
+  ],
+  "passed": [
+    "Domain 1: no ambiguous link text or bare URLs found; the preview-page link is descriptive.",
+    "Domain 2: no missing, generic, filename-only, or single-character image alt text found.",
+    "Domain 3: one H1 followed by valid H2 headings, with no skipped levels; see MD022 finding about source spacing.",
+    "Domain 4: no Markdown tables found.",
+    "Domain 5: no emoji found.",
+    "Domain 6: no Mermaid or ASCII diagrams found.",
+    "Domain 7: no prose em dashes, en dashes, or double-hyphen dash patterns found.",
+    "Domain 8: no anchor links requiring validation found."
+  ],
+  "notes": [
+    "The remaining long-sentence finding is in a changelog entry; other checked plain-language patterns were not found."
+  ]
+}

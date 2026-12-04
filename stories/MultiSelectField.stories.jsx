@@ -78,4 +78,4 @@ export const PointerUse = {
     await expect(button).toHaveAttribute('aria-expanded', 'false');
   },
 };
-export const DarkMode = { args: { initialValue: ['world'] }, globals: { theme: 'dark' }, play: async ({ canvasElement }) => { await userEvent.click(parts(canvasElement).button); } };
+export const DarkMode = { args: { initialValue: ['world'] }, globals: { mode: 'dark' }, play: async ({ canvasElement }) => { await userEvent.click(parts(canvasElement).button); } };

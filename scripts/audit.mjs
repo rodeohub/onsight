@@ -51,8 +51,8 @@ function colorHint(match, line) {
   if (/shadow/i.test(line)) return 'a shadow token: var(--isa-shadow-md), var(--isa-shadow-lg)';
   return 'a text role: var(--isa-color-text-default), var(--isa-color-text-muted), var(--isa-color-text-link)';
 }
-const primitiveHint = (m) => /red/.test(m) ? 'a danger role, e.g. --isa-color-text-danger, --isa-color-action-danger-bg, or --isa-color-brand-red for logos and decoration'
-  : /green/.test(m) ? 'an action or brand role, e.g. --isa-color-action-primary-bg, --isa-color-surface-brand, or --isa-color-brand-green for decoration'
+const primitiveHint = (m) => /red/.test(m) ? 'a danger role, e.g. --isa-color-text-danger or --isa-color-action-danger-bg; use --isa-color-identity-red for decoration'
+  : /green/.test(m) ? 'an action role such as --isa-color-action-primary-bg, a surface role such as --isa-color-surface-brand, or --isa-color-identity-green for decoration'
   : 'a text, surface or border role, e.g. --isa-color-text-muted, --isa-color-surface-subtle, --isa-color-border-default';
 
 const twColors = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black';
@@ -60,12 +60,34 @@ const twPrefixes = 'bg|text|border|border-[trblxyse]|ring|ring-offset|outline|fi
 const named = 'white|black|red|green|blue|yellow|orange|purple|pink|gray|grey|teal|navy|maroon|olive|lime|aqua|fuchsia|silver|crimson|gold|indigo|violet|brown|cyan|magenta|tomato|coral|salmon';
 const spaceProps = 'padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left|padding-[a-z-]+|margin-[a-z-]+|inset-[a-z-]+';
 const raw = '-?\\d*\\.?\\d+(?:px|rem|em)';
+const deprecatedColorNames = '(?:brand-(?:red|green|gray)|category-brand-(?:fg|bg)|category-hue-(?:red|green|blue|teal|orange|yellow|pink|violet|purple)-(?:light|dark))';
+const deprecatedColorUtilityNames = '(?:brand-(?:red|green|gray)|category-brand-(?:fg|bg))';
+const deprecatedColorTokenHint = (match) => {
+  const name = match.slice('--isa-color-'.length);
+  const identity = /^brand-(red|green|gray)$/.exec(name);
+  if (identity) return `--isa-color-identity-${identity[1]}; this alias is deprecated for one minor version`;
+  const category = /^category-brand-(fg|bg)$/.exec(name);
+  if (category) return `--isa-color-category-isa-${category[1]}; this alias is deprecated for one minor version`;
+  const hue = /^category-hue-([a-z]+)-(light|dark)$/.exec(name);
+  if (hue) return `--isa-color-category-hue-${hue[1]}-${hue[2] === 'light' ? 'tint' : 'shade'}; this alias is deprecated for one minor version`;
+  return 'the replacement semantic token; this alias is deprecated for one minor version';
+};
+const deprecatedColorUtilityHint = (match) => {
+  const prefix = /^(bg|text|border|fill|stroke|ring|outline|decoration)-/.exec(match)?.[1];
+  const identity = /^(?:bg|text|border|fill|stroke|ring|outline|decoration)-brand-(red|green|gray)$/.exec(match);
+  if (identity) return `${prefix}-identity-${identity[1]}; this utility is deprecated for one minor version`;
+  const category = /^(?:bg|text|border|fill|stroke|ring|outline|decoration)-category-brand-(fg|bg)$/.exec(match);
+  if (category) return `${prefix}-category-isa-${category[1]}; this utility is deprecated for one minor version`;
+  return 'the replacement semantic utility; this utility is deprecated for one minor version';
+};
 
 const checks = [
   { level: 'error', name: 'hex color', re: /(?<![\w&#-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?![\w-])/g, only: (line) => !/href=|id=|url\(\s*['"]?#|&#/.test(line), hint: colorHint },
   { level: 'error', name: 'color function', re: /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*[\d.%]/g, hint: colorHint },
   { level: 'error', name: 'Tailwind palette class', re: new RegExp(`(?<![\\w-])(?:[\\w-]+:)*(?:${twPrefixes})-(?:${twColors})(?:-\\d{2,3})?(?:\\/\\d+)?(?![\\w-])`, 'g'), hint: colorHint },
-  { level: 'error', name: 'primitive ISA token', re: /--isa-color-(?:red|green|gray|white|black|category-hue)\b[\w-]*/g, only: (line, file) => !file.endsWith('tokens.css'), hint: primitiveHint },
+  { level: 'warning', name: 'deprecated color token', re: new RegExp(`--isa-color-${deprecatedColorNames}\\b`, 'g'), hint: deprecatedColorTokenHint },
+  { level: 'warning', name: 'deprecated color utility', re: new RegExp(`(?<![\\w-])(?:bg|text|border|fill|stroke|ring|outline|decoration)-${deprecatedColorUtilityNames}(?![\\w-])`, 'g'), hint: deprecatedColorUtilityHint },
+  { level: 'error', name: 'primitive ISA token', re: /--isa-color-(?:red|green|gray|white|black|category-hue)\b[\w-]*/g, only: (line, file) => !file.endsWith('tokens.css') && !/--isa-color-category-hue-[a-z]+-(?:light|dark)\b/.test(line), hint: primitiveHint },
   { level: 'error', name: 'concept ISA token', re: /(?:--isa-color-core-[\w-]*|color\.core\.[\w.-]*)/g, only: (line, file) => !file.endsWith('tokens.css') && !file.includes('/components/'), hint: () => 'a semantic role, e.g. --isa-color-text-default or --isa-color-action-primary-bg' },
   { level: 'warning', name: 'deprecated component global token', re: /--isa-(?:color-(?:tooltip|spinner|table)-[\w-]*|size-(?:avatar-(?:sm|md|lg|xl)|spinner-(?:sm|md|lg)|dialog-max|drawer-max|toast-max|tooltip-max|empty-max|card-min|dropdown-max|filter-(?:min|max)|hero-(?:min|max)))/g, only: (line, file) => !file.endsWith('tokens.css'), hint: () => 'the component-local variable in component CSS; this deprecated global remains for one minor version' },
   { level: 'error', name: 'named CSS color', re: new RegExp(`(?:color|background(?:-color)?|border(?:-[a-z]+)?-color|fill|stroke|outline-color)\\s*:\\s*['"]?(?:${named})['"]?\\s*[;,}]`, 'gi'), hint: colorHint },

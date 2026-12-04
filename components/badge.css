@@ -28,7 +28,7 @@
 .isa-badge--outline { background-color: transparent; border-color: currentColor; }
 
 /* Category colors */
-.isa-badge--brand { --_bg: var(--isa-color-category-brand-bg); --_fg: var(--isa-color-category-brand-fg); }
+.isa-badge--brand { --_bg: var(--isa-color-category-isa-bg); --_fg: var(--isa-color-category-isa-fg); }
 .isa-badge--red { --_bg: var(--isa-color-category-red-bg); --_fg: var(--isa-color-category-red-fg); }
 .isa-badge--green { --_bg: var(--isa-color-category-green-bg); --_fg: var(--isa-color-category-green-fg); }
 .isa-badge--blue { --_bg: var(--isa-color-category-blue-bg); --_fg: var(--isa-color-category-blue-fg); }

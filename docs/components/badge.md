@@ -15,12 +15,20 @@ Which category gets which color is each project's choice. Keep one mapping per p
 Container, label (uppercase, 12px bold), optional icon before the label.
 
 ## 4. Tokens used
-`category.<name>-fg` / `-bg` (neutral, brand, red, green, blue, teal, orange, yellow, pink, violet, purple), `status.<name>-fg` / `-bg` (success, danger, warning, info), `radius.sm`, `space.1`, `space.2`, `font.size.xs`.
+`category.<name>-fg` / `-bg` (neutral, isa, red, green, blue, teal, orange,
+yellow, pink, violet, purple), `status.<name>-fg` / `-bg` (success, danger,
+warning, info), `radius.sm`, `space.1`, `space.2`, `font.size.xs`.
+
+The existing `brand` badge option remains supported. Its token roles are
+`category.isa-fg` and `category.isa-bg`; the old `category.brand-*` roles are
+deprecated aliases for one minor version.
 
 ## 5. API
 HTML: `<span class="isa-badge isa-badge--<color>">`. Add `isa-badge--outline` for the border-only style.
 
 React: `import { Badge } from "@slacklineinternational/onsight/react"`.
+
+The table lists each prop, its accepted values, and its default.
 
 | Prop | Type | Default |
 | --- | --- | --- |

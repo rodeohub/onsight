@@ -98,4 +98,4 @@ export const SelectableStickyOnPhone = {
   decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
 };
 export const SelectableEmpty = { args: { rows: [] }, render: (args) => <Selectable {...args} /> };
-export const DarkMode = { args: { columns: wide, initial: ['a2'] }, globals: { theme: 'dark' }, render: (args) => <Selectable {...args} /> };
+export const DarkMode = { args: { columns: wide, initial: ['a2'] }, globals: { mode: 'dark' }, render: (args) => <Selectable {...args} /> };

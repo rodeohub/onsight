@@ -33,16 +33,61 @@
       "black-70": { "$value": "#000000B3" }
     },
     "category-hue": {
-      "$description": "Category badge hues (Claude, 2026-11-14). Light background and dark foreground per hue. Red and green are deliberately different from the ISA red and green used for status (danger, success) so badges are not read as errors or success. Each pair passes AA (see npm run check).",
-      "red":    { "light": { "$value": "#FDE8EA" }, "dark": { "$value": "#A3123A" } },
-      "green":  { "light": { "$value": "#EAF5DF" }, "dark": { "$value": "#2F6512" } },
-      "blue":   { "light": { "$value": "#E8F0FE" }, "dark": { "$value": "#1849A9" } },
-      "teal":   { "light": { "$value": "#E0F4F8" }, "dark": { "$value": "#0B5363" } },
-      "orange": { "light": { "$value": "#FDEEE2" }, "dark": { "$value": "#93370D" } },
-      "yellow": { "light": { "$value": "#FDF5D3" }, "dark": { "$value": "#6B4F00" } },
-      "pink":   { "light": { "$value": "#FCE8F6" }, "dark": { "$value": "#9C1A78" } },
-      "violet": { "light": { "$value": "#ECEBFE" }, "dark": { "$value": "#4338CA" } },
-      "purple": { "light": { "$value": "#F3E8FF" }, "dark": { "$value": "#6B21A8" } }
+      "$description": "Category badge hues (Claude, 2026-11-14). Each hue has a tint for the background and a shade for the foreground. Red and green are deliberately different from the ISA red and green used for status (danger, success) so badges are not read as errors or success. Each pair passes AA (see npm run check).",
+      "red": {
+        "tint": { "$value": "#FDE8EA" },
+        "shade": { "$value": "#A3123A" },
+        "light": { "$value": "{color.category-hue.red.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.red.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "green": {
+        "tint": { "$value": "#EAF5DF" },
+        "shade": { "$value": "#2F6512" },
+        "light": { "$value": "{color.category-hue.green.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.green.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "blue": {
+        "tint": { "$value": "#E8F0FE" },
+        "shade": { "$value": "#1849A9" },
+        "light": { "$value": "{color.category-hue.blue.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.blue.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "teal": {
+        "tint": { "$value": "#E0F4F8" },
+        "shade": { "$value": "#0B5363" },
+        "light": { "$value": "{color.category-hue.teal.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.teal.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "orange": {
+        "tint": { "$value": "#FDEEE2" },
+        "shade": { "$value": "#93370D" },
+        "light": { "$value": "{color.category-hue.orange.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.orange.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "yellow": {
+        "tint": { "$value": "#FDF5D3" },
+        "shade": { "$value": "#6B4F00" },
+        "light": { "$value": "{color.category-hue.yellow.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.yellow.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "pink": {
+        "tint": { "$value": "#FCE8F6" },
+        "shade": { "$value": "#9C1A78" },
+        "light": { "$value": "{color.category-hue.pink.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.pink.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "violet": {
+        "tint": { "$value": "#ECEBFE" },
+        "shade": { "$value": "#4338CA" },
+        "light": { "$value": "{color.category-hue.violet.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.violet.shade}", "$description": "Deprecated alias for shade." }
+      },
+      "purple": {
+        "tint": { "$value": "#F3E8FF" },
+        "shade": { "$value": "#6B21A8" },
+        "light": { "$value": "{color.category-hue.purple.tint}", "$description": "Deprecated alias for tint." },
+        "dark": { "$value": "{color.category-hue.purple.shade}", "$description": "Deprecated alias for shade." }
+      }
     }
   }
 }

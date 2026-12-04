@@ -1,0 +1,30 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["docs/foundations/color.md"],
+  "findings": [
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:5","summary":"The H2 heading `## Rule` is not surrounded by blank lines.","fix":"Add a blank line before `## Rule`."},
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:8","summary":"The H2 heading `## Roles` is not surrounded by blank lines.","fix":"Add a blank line before `## Roles`."},
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:32","summary":"The H2 heading `## Status colors` is not surrounded by blank lines.","fix":"Add a blank line before `## Status colors`."},
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:35","summary":"The H2 heading `## Category colors` is not surrounded by blank lines.","fix":"Add a blank line before `## Category colors`."},
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:54","summary":"The H2 heading `## Tailwind class names` is not surrounded by blank lines.","fix":"Add a blank line before `## Tailwind class names`."},
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/foundations/color.md:155","summary":"The H2 heading `## Raised surfaces and modes` is not surrounded by blank lines.","fix":"Add a blank line before `## Raised surfaces and modes`."}
+  ],
+  "passed": [
+    "Domain 1: Descriptive Links",
+    "Domain 2: Image Alt Text",
+    "Domain 3: Heading Hierarchy",
+    "Domain 4: Table Accessibility",
+    "Domain 5: Emoji",
+    "Domain 6: Mermaid and ASCII Diagrams",
+    "Domain 7: Em-Dash and En-Dash Normalization",
+    "Domain 8: Anchor Links",
+    "Domain 9: Plain Language and List Structure"
+  ],
+  "notes": [
+    "Markdownlint reports 34 issues: 6 MD022 heading-spacing violations and 28 MD013 line-length violations.",
+    "The 28 MD013 line-length violations are not assigned to an accessibility finding domain.",
+    "The file contains no emoji, because the remove-decorative preference was applied.",
+    "The roles table now has an immediate preceding description and does not have the previous table-formatting issue.",
+    "No heading, sentence, paragraph, passive-voice, diagram, image-alt, or broken-anchor accessibility issue was found."
+  ]
+}
