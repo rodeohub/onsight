@@ -60,7 +60,7 @@ export function cssValue(v) {
 }
 
 export function refOrValue(tokens, value) {
-  // Keep aliases as var() so themes and overrides cascade.
+  // Keep aliases as var() so modes and overrides cascade.
   if (typeof value === 'string') {
     const m = value.match(/^\{([^}]+)\}$/);
     if (m) {

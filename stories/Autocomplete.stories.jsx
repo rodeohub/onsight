@@ -97,4 +97,4 @@ export const CustomValue = {
   },
 };
 
-export const DarkMode = { globals: { theme: 'dark' }, play: open };
+export const DarkMode = { globals: { mode: 'dark' }, play: open };

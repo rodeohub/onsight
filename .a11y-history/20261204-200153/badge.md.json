@@ -1,0 +1,31 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["docs/components/badge.md"],
+  "findings": [
+    {"rule":"MD022","wcag":"1.3.1 A","severity":"minor","location":"docs/components/badge.md:3","summary":"Nine H2 headings are not surrounded by the required blank lines.","fix":"Add a blank line before and after every H2 heading.","evidence":"Headings at lines 3, 9, 14, 17, 26, 38, 41, 48, and 59."},
+    {"rule":"MD032","wcag":"1.3.1 A","severity":"minor","location":"docs/components/badge.md:4","summary":"The metadata list is not surrounded by blank lines.","fix":"Add blank lines before and after the metadata list.","evidence":"The list begins immediately after the Metadata heading."},
+    {"rule":"MD032","wcag":"1.3.1 A","severity":"minor","location":"docs/components/badge.md:41","summary":"The Accessibility list is not surrounded by blank lines.","fix":"Add blank lines before and after the Accessibility list.","evidence":"The list begins immediately after the Accessibility heading."},
+    {"rule":"MD013","wcag":"n/a","severity":"minor","location":"docs/components/badge.md:6","summary":"The document has lines longer than 80 characters.","fix":"Wrap prose and list items to a maximum of 80 characters where practical.","evidence":"Lines 6, 10, 12, 27, 42, 43, 44, 45, and 60 exceed 80 characters."},
+    {"rule":"MD031","wcag":"n/a","severity":"minor","location":"docs/components/badge.md:48","summary":"The first code fence is not separated from the preceding heading.","fix":"Add a blank line before the HTML fence and between adjacent fenced blocks.","evidence":"The HTML fence begins on line 49 immediately after the Example heading area."},
+    {"rule":"MD031","wcag":"n/a","severity":"minor","location":"docs/components/badge.md:53","summary":"The HTML fence and JSX fence are not separated by a blank line.","fix":"Add a blank line after the closing HTML fence and before the closing JSX fence block.","evidence":"The JSX fence starts on line 54 immediately after the HTML fence closes."},
+    {"rule":"PLAIN-001","wcag":"n/a","severity":"minor","location":"docs/components/badge.md:60","summary":"The Related paragraph contains a sentence exceeding 40 words.","fix":"Split the sentence into shorter sentences or bullets.","evidence":"The Sport Hub wrappers sentence contains 56 words."},
+    {"rule":"PLAIN-002","wcag":"n/a","severity":"minor","location":"docs/components/badge.md:44","summary":"The abbreviation AA is not expanded on first use in the document.","fix":"Write out WCAG AA or explain that AA means the WCAG 2.2 AA contrast requirement on first use.","evidence":"`outline` is checked for AA"}
+  ],
+  "passed": [
+    "Domain 1: Descriptive Links",
+    "Domain 2: Image alt text",
+    "Domain 3: Heading hierarchy",
+    "Domain 4: Table accessibility",
+    "Domain 5: Emoji",
+    "Domain 6: Mermaid and ASCII diagrams",
+    "Domain 7: Em-dash and en-dash normalization",
+    "Domain 8: Anchor links",
+    "Domain 9: Plain language and list structure"
+  ],
+  "notes": [
+    "Markdownlint reported 23 remaining issues; findings are consolidated where identical violations recur.",
+    "The API table now has a preceding description on line 31.",
+    "No emoji, images, Mermaid blocks, ASCII diagrams, em dashes, en dashes, or internal anchors were found.",
+    "The heading hierarchy is valid: there is one H1 and no skipped heading levels."
+  ]
+}

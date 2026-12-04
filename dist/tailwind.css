@@ -69,6 +69,9 @@
   --color-brand-red: var(--isa-color-brand-red);
   --color-brand-green: var(--isa-color-brand-green);
   --color-brand-gray: var(--isa-color-brand-gray);
+  --color-identity-red: var(--isa-color-identity-red);
+  --color-identity-green: var(--isa-color-identity-green);
+  --color-identity-gray: var(--isa-color-identity-gray);
   --color-status-success-fg: var(--isa-color-status-success-fg);
   --color-status-success-bg: var(--isa-color-status-success-bg);
   --color-status-danger-fg: var(--isa-color-status-danger-fg);
@@ -85,6 +88,8 @@
   --color-category-red-bg: var(--isa-color-category-red-bg);
   --color-category-brand-fg: var(--isa-color-category-brand-fg);
   --color-category-brand-bg: var(--isa-color-category-brand-bg);
+  --color-category-isa-fg: var(--isa-color-category-isa-fg);
+  --color-category-isa-bg: var(--isa-color-category-isa-bg);
   --color-category-blue-fg: var(--isa-color-category-blue-fg);
   --color-category-blue-bg: var(--isa-color-category-blue-bg);
   --color-category-teal-fg: var(--isa-color-category-teal-fg);

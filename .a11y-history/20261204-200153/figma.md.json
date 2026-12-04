@@ -1,0 +1,23 @@
+{
+  "skill": "markdown-scanner",
+  "scope": ["docs/figma.md"],
+  "findings": [
+    {"rule":"MD022","wcag":"n/a","severity":"minor","location":"docs/figma.md:7","summary":"The heading is not followed by a blank line before the list.","fix":"Add a blank line after the heading before the list.","evidence":"## What is in it\n- **Variables**"},
+    {"rule":"MD022","wcag":"n/a","severity":"minor","location":"docs/figma.md:21","summary":"The heading is not followed by a blank line before the list.","fix":"Add a blank line after the heading before the list.","evidence":"## What is not in it\n- Hover, active, focus and loading states"},
+    {"rule":"MD022","wcag":"n/a","severity":"minor","location":"docs/figma.md:27","summary":"The heading is not followed by a blank line before the paragraph.","fix":"Add a blank line after the heading before the paragraph.","evidence":"## Refreshing after a release\nAsk Claude"}
+  ],
+  "passed": [
+    "Domain 1: Descriptive links",
+    "Domain 2: Image alt text",
+    "Domain 3: Heading level sequence (one H1, no skipped levels)",
+    "Domain 4: Table accessibility",
+    "Domain 5: Emoji (remove-decorative preference)",
+    "Domain 6: Mermaid and ASCII diagrams",
+    "Domain 7: Em-dash and en-dash normalization",
+    "Domain 8: Anchor link validation",
+    "Domain 9: Plain language and list structure"
+  ],
+  "notes": [
+    "Markdownlint reports 10 MD013 line-length and 2 MD032 list-spacing violations; these rules are not mapped to accessibility domains in the scanner instructions."
+  ]
+}
