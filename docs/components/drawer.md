@@ -15,7 +15,7 @@ Not for: confirmations or short forms that need an answer (use a Dialog), or con
 Dimmed backdrop; panel with a header (title and close button) and a scrolling body. 320px wide, never wider than the screen minus 48px so the page stays visible behind it.
 
 ## 4. Tokens used
-`surface.default`, `text.default`, `border.default`, `overlay.backdrop`, `shadow.lg`, `size.drawer-max`, `space.*`.
+`surface.default`, `text.default`, `border.default`, `overlay.backdrop`, `shadow.lg`, `space.*`. Component local: `--isa-drawer-size-max`.
 
 ## 5. API
 HTML: a native `<dialog class="isa-drawer" id="..." aria-labelledby="title-id">` with `isa-drawer__header` (an `<h2 class="isa-drawer__title">` and a close button) and `isa-drawer__body`. `isa-drawer--start` opens on the left. Open and close exactly like a Dialog: `data-isa-dialog-open="id"`, `data-isa-dialog-close`, or `showModal()` and `close()`.

@@ -1,5 +1,6 @@
 /* Empty state. Docs: docs/components/empty.md. */
 .isa-empty {
+  --isa-empty-size-max: 28rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -23,7 +24,7 @@
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-empty__text { max-width: var(--isa-size-empty-max); margin: 0; color: var(--isa-color-text-muted); }
+.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; color: var(--isa-color-text-muted); }
 .isa-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--isa-space-3); margin-top: var(--isa-space-2); }
 /* Inside a table area or card: no frame of its own. */
 .isa-empty--plain { border: 0; background: none; }

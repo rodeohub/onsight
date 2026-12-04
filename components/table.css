@@ -1,7 +1,11 @@
 /* Table. Docs: docs/components/table.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-table-wrap {
+  --isa-table-color-header-bg: var(--isa-color-surface-subtle);
+  --isa-table-color-header-fg: var(--isa-color-text-muted);
+  --isa-table-color-row-hover-bg: var(--isa-color-surface-subtle);
+  --isa-table-color-border: var(--isa-color-border-default);
   max-width: 100%;
-  border: var(--isa-border-width-thin) solid var(--isa-color-table-border);
+  border: var(--isa-border-width-thin) solid var(--isa-table-color-border);
   border-radius: var(--isa-radius-lg);
   background-color: var(--isa-color-surface-default);
   overflow-x: auto; /* wide tables scroll sideways on phones */
@@ -29,20 +33,20 @@
 .isa-table th,
 .isa-table td {
   padding: var(--isa-space-3) var(--isa-space-4);
-  border-bottom: var(--isa-border-width-thin) solid var(--isa-color-table-border);
+  border-bottom: var(--isa-border-width-thin) solid var(--isa-table-color-border);
   text-align: left;
   vertical-align: middle;
 }
 .isa-table tbody tr:last-child > * { border-bottom: 0; }
 .isa-table thead th {
-  background-color: var(--isa-color-table-header-bg);
-  color: var(--isa-color-table-header-fg);
+  background-color: var(--isa-table-color-header-bg);
+  color: var(--isa-table-color-header-fg);
   font-size: var(--isa-font-size-sm);
   font-weight: var(--isa-font-weight-semibold);
   white-space: nowrap;
 }
 .isa-table tbody th { font-weight: var(--isa-font-weight-semibold); }
-.isa-table tbody tr:hover > * { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table tbody tr:hover > * { background-color: var(--isa-table-color-row-hover-bg); }
 .isa-table a { color: var(--isa-color-text-link); }
 .isa-table a:hover { color: var(--isa-color-text-link-hover); }
 .isa-table .isa-table__num { text-align: right; }
@@ -106,8 +110,8 @@
   z-index: var(--isa-z-sticky);
   background-color: var(--isa-color-surface-default);
 }
-.isa-table--sticky-first thead tr > :first-child { background-color: var(--isa-color-table-header-bg); }
-.isa-table--sticky-first tbody tr:hover > :first-child { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table--sticky-first thead tr > :first-child { background-color: var(--isa-table-color-header-bg); }
+.isa-table--sticky-first tbody tr:hover > :first-child { background-color: var(--isa-table-color-row-hover-bg); }
 /* With a checkbox column, the column after it (the one that names the row) stays in view too. */
 .isa-table--sticky-first tr > .isa-table__select:first-child + * {
   position: sticky;
@@ -115,6 +119,6 @@
   z-index: var(--isa-z-sticky);
   background-color: var(--isa-color-surface-default);
 }
-.isa-table--sticky-first thead tr > .isa-table__select:first-child + * { background-color: var(--isa-color-table-header-bg); }
-.isa-table--sticky-first tbody tr:hover > .isa-table__select:first-child + * { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table--sticky-first thead tr > .isa-table__select:first-child + * { background-color: var(--isa-table-color-header-bg); }
+.isa-table--sticky-first tbody tr:hover > .isa-table__select:first-child + * { background-color: var(--isa-table-color-row-hover-bg); }
 .isa-table--sticky-first tbody tr:has(> .isa-table__select input:checked) > .isa-table__select:first-child + * { background-color: var(--isa-color-selected-bg); }

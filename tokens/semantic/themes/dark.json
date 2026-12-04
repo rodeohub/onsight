@@ -4,23 +4,23 @@
     "$type": "color",
     "text": {
       "default": {
-        "$value": "{color.gray.50}",
+        "$value": "{color.core.neutral-fg}",
         "$description": "Body and headings."
       },
       "muted": {
-        "$value": "{color.gray.300}"
+        "$value": "{color.core.neutral-fg-muted}"
       },
       "inverse": {
-        "$value": "{color.white}"
+        "$value": "{color.core.on-strong-fg}"
       },
       "link": {
-        "$value": "{color.green.300}"
+        "$value": "{color.core.accent-fg}"
       },
       "link-hover": {
         "$value": "{color.green.200}"
       },
       "danger": {
-        "$value": "{color.red.300}"
+        "$value": "{color.core.danger-fg}"
       },
       "success": {
         "$value": "{color.green.300}"
@@ -28,13 +28,13 @@
     },
     "surface": {
       "default": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.core.neutral-bg}"
       },
       "subtle": {
-        "$value": "{color.gray.800}"
+        "$value": "{color.core.neutral-bg-subtle}"
       },
       "muted": {
-        "$value": "{color.gray.700}"
+        "$value": "{color.core.neutral-bg-muted}"
       },
       "raised": { "$value": "{color.gray.800}" },
       "inverse": {
@@ -55,19 +55,19 @@
     },
     "border": {
       "default": {
-        "$value": "{color.gray.600}"
+        "$value": "{color.core.neutral-border}"
       },
       "strong": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.core.neutral-border-strong}"
       },
       "focus": {
         "$value": "{color.green.400}"
       },
       "focus-inverse": {
-        "$value": "{color.white}"
+        "$value": "{color.core.on-strong-fg}"
       },
       "danger": {
-        "$value": "{color.red.400}"
+        "$value": "{color.core.danger-border}"
       }
     },
     "action": {
@@ -81,10 +81,10 @@
         "$value": "{color.green.800}"
       },
       "primary-fg": {
-        "$value": "{color.white}"
+        "$value": "{color.core.on-strong-fg}"
       },
       "secondary-bg": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.core.neutral-bg}"
       },
       "secondary-bg-hover": {
         "$value": "{color.green.900}"
@@ -93,7 +93,7 @@
         "$value": "{color.green.800}"
       },
       "secondary-fg": {
-        "$value": "{color.green.300}"
+        "$value": "{color.core.accent-fg}"
       },
       "secondary-border": {
         "$value": "{color.green.400}"
@@ -108,7 +108,7 @@
         "$value": "{color.red.800}"
       },
       "danger-secondary-bg": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.core.neutral-bg}"
       },
       "danger-secondary-bg-hover": {
         "$value": "{color.red.900}"
@@ -117,10 +117,10 @@
         "$value": "{color.red.800}"
       },
       "danger-secondary-fg": {
-        "$value": "{color.red.300}"
+        "$value": "{color.core.danger-fg}"
       },
       "danger-secondary-border": {
-        "$value": "{color.red.400}"
+        "$value": "{color.core.danger-border}"
       },
       "neutral-bg": {
         "$value": "{color.gray.800}",
@@ -133,107 +133,77 @@
         "$value": "{color.gray.600}"
       },
       "neutral-fg": {
-        "$value": "{color.gray.50}"
+        "$value": "{color.core.neutral-fg}"
       },
       "neutral-border": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.core.neutral-border-strong}"
       },
       "ghost-fg": {
-        "$value": "{color.gray.50}",
+        "$value": "{color.core.neutral-fg}",
         "$description": "Ghost button: no background until hovered. Light surfaces only."
       },
       "ghost-bg-hover": {
-        "$value": "{color.gray.700}"
+        "$value": "{color.core.neutral-bg-muted}"
       },
       "ghost-bg-active": {
         "$value": "{color.gray.600}"
       },
       "danger-fg": {
-        "$value": "{color.white}"
+        "$value": "{color.core.on-strong-fg}"
       },
       "disabled-bg": {
-        "$value": "{color.gray.700}"
+        "$value": "{color.core.neutral-bg-muted}"
       },
       "disabled-fg": {
-        "$value": "{color.gray.400}"
-      }
-    },
-    "table": {
-      "header-bg": {
-        "$value": "{color.gray.800}"
-      },
-      "header-fg": {
-        "$value": "{color.gray.300}"
-      },
-      "row-hover-bg": {
-        "$value": "{color.gray.800}"
-      },
-      "border": {
-        "$value": "{color.gray.600}"
-      }
-    },
-    "tooltip": {
-      "bg": {
-        "$value": "{color.gray.100}"
-      },
-      "fg": {
-        "$value": "{color.gray.800}"
-      }
-    },
-    "spinner": {
-      "fg": {
-        "$value": "{color.green.400}"
-      },
-      "track": {
-        "$value": "{color.gray.600}"
+        "$value": "{color.core.disabled-fg}"
       }
     },
     "selected": {
       "$description": "The chosen item in a set: the current tab, a selected filter or row.",
       "fg": {
-        "$value": "{color.green.300}"
+        "$value": "{color.core.accent-fg}"
       },
       "bg": {
         "$value": "{color.green.900}"
       },
       "border": {
-        "$value": "{color.green.300}"
+        "$value": "{color.core.accent-fg}"
       }
     },
     "overlay": {
       "backdrop": {
-        "$value": "#000000B3",
+        "$value": "{color.alpha.black-70}",
         "$description": "Dimmed layer behind a dialog (black at 70%)."
       }
     },
     "field": {
       "$description": "Form controls: text inputs, text areas, selects, checkboxes, radios.",
       "bg": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.core.neutral-bg}"
       },
       "bg-readonly": {
-        "$value": "{color.gray.800}"
+        "$value": "{color.core.neutral-bg-subtle}"
       },
       "bg-disabled": {
-        "$value": "{color.gray.700}"
+        "$value": "{color.core.neutral-bg-muted}"
       },
       "fg": {
-        "$value": "{color.gray.50}"
+        "$value": "{color.core.neutral-fg}"
       },
       "fg-disabled": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.core.disabled-fg}"
       },
       "placeholder": {
-        "$value": "{color.gray.300}"
+        "$value": "{color.core.neutral-fg-muted}"
       },
       "border": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.core.neutral-border-strong}"
       },
       "border-hover": {
         "$value": "{color.gray.300}"
       },
       "border-invalid": {
-        "$value": "{color.red.400}"
+        "$value": "{color.core.danger-border}"
       },
       "accent": {
         "$value": "{color.green.400}"
@@ -279,7 +249,7 @@
     "category": {
       "$description": "Category colors for badges and tags (disciplines, contest levels, roles). Separate from brand and status colors. Each has fg and bg; use them as a pair.",
       "neutral-fg": {
-        "$value": "{color.gray.50}"
+        "$value": "{color.core.neutral-fg}"
       },
       "neutral-bg": {
         "$value": "{color.gray.600}"

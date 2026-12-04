@@ -15,7 +15,7 @@ Not for: errors (use an Alert), loading (use a Spinner), or a whole page that wa
 Optional icon, title, one or two sentences, and at most two actions. By default it has a dashed frame; `isa-empty--plain` removes the frame for use inside a card or the table area.
 
 ## 4. Tokens used
-`text.default`, `text.muted`, `surface.subtle`, `border.strong`, `radius.lg`, `size.empty-max`, `font.size.2xl`.
+`text.default`, `text.muted`, `surface.subtle`, `border.strong`, `radius.lg`, `font.size.2xl`. Component local: `--isa-empty-size-max`.
 
 ## 5. API
 HTML: `<div class="isa-empty">` with an optional `<svg aria-hidden="true">`, a heading with `isa-empty__title`, `<p class="isa-empty__text">` and `<div class="isa-empty__actions">` holding buttons.

@@ -1,0 +1,23 @@
+{
+  "$description": "Internal shared concepts for the dark theme. Projects and Tailwind must use semantic roles, not these concepts.",
+  "color": {
+    "$type": "color",
+    "core": {
+      "neutral-fg": { "$value": "{color.gray.50}" },
+      "neutral-fg-muted": { "$value": "{color.gray.300}" },
+      "neutral-bg": { "$value": "{color.gray.900}" },
+      "neutral-bg-subtle": { "$value": "{color.gray.800}" },
+      "neutral-bg-muted": { "$value": "{color.gray.700}" },
+      "neutral-border": { "$value": "{color.gray.600}" },
+      "neutral-border-strong": { "$value": "{color.gray.400}" },
+      "disabled-fg": { "$value": "{color.gray.400}" },
+      "on-strong-fg": { "$value": "{color.white}" },
+      "accent-fg": { "$value": "{color.green.300}" },
+      "danger-fg": { "$value": "{color.red.300}" },
+      "danger-border": { "$value": "{color.red.400}" },
+      "tooltip-bg": { "$value": "{color.gray.100}" },
+      "tooltip-fg": { "$value": "{color.gray.800}" },
+      "spinner-fg": { "$value": "{color.green.400}" }
+    }
+  }
+}

@@ -15,7 +15,7 @@ It is layout only: it holds ordinary form fields and does not filter anything it
 A "Filters" button (phones only), the fields in a row that wraps (stacked on phones), and a Reset button at the end. Below it, a line that says how many results are shown.
 
 ## 4. Tokens used
-`space.4`, `size.filter-min`, `size.filter-max`, and the tokens of the fields and buttons inside.
+`space.4` and the tokens of the fields and buttons inside. Component locals: `--isa-filter-size-min`, `--isa-filter-size-max`.
 
 ## 5. API
 HTML: `<div class="isa-filters">` with `<button class="isa-button isa-button--neutral isa-filters__toggle" aria-expanded="false" aria-controls="ID">` and `<div class="isa-filters__fields" id="ID" role="group" aria-label="Filter athletes">` holding `isa-field` blocks and a ghost Reset button. `dist/isa.js` makes the toggle work.

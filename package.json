@@ -1,6 +1,6 @@
 {
   "name": "@slacklineinternational/onsight",
-  "version": "0.20.0",
+  "version": "0.24.0",
   "description": "Onsight, the official design system of the International Slackline Association (ISA): tokens, docs and components for people and AI agents.",
   "keywords": [
     "design-system",

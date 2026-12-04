@@ -61,13 +61,14 @@
 .isa-picker__button:disabled .isa-picker__value--placeholder { color: inherit; }
 
 .isa-picker__panel {
+  --isa-picker-size-max: 16rem;
   position: absolute;
   top: calc(100% + var(--isa-space-1));
   right: 0;
   left: 0;
   z-index: var(--isa-z-dropdown);
   box-sizing: border-box;
-  max-height: var(--isa-size-dropdown-max);
+  max-height: var(--isa-picker-size-max);
   padding: var(--isa-space-1) var(--isa-space-3);
   overflow-y: auto;
   border: var(--isa-border-width-thin) solid var(--isa-color-border-strong);

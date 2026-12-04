@@ -1,6 +1,12 @@
 /* Tooltip. Docs: docs/components/tooltip.md. Extracted from the Slackline Sport Hub and adapted.
    Shown by CSS on hover and keyboard focus; isa.js (or the React Tooltip) adds closing with Escape. */
-.isa-tooltip { position: relative; display: inline-flex; }
+.isa-tooltip {
+  --isa-tooltip-size-max: 16rem;
+  --isa-tooltip-color-bg: var(--isa-color-core-tooltip-bg);
+  --isa-tooltip-color-fg: var(--isa-color-core-tooltip-fg);
+  position: relative;
+  display: inline-flex;
+}
 .isa-tooltip__content {
   position: absolute;
   bottom: calc(100% + var(--isa-space-2));
@@ -8,11 +14,11 @@
   z-index: var(--isa-z-tooltip);
   box-sizing: border-box;
   width: max-content;
-  max-width: min(var(--isa-size-tooltip-max), 80vw);
+  max-width: min(var(--isa-tooltip-size-max), 80vw);
   padding: var(--isa-space-2) var(--isa-space-3);
   border-radius: var(--isa-radius-sm);
-  background-color: var(--isa-color-tooltip-bg);
-  color: var(--isa-color-tooltip-fg);
+  background-color: var(--isa-tooltip-color-bg);
+  color: var(--isa-tooltip-color-fg);
   box-shadow: var(--isa-shadow-md);
   font-family: var(--isa-font-family-body);
   font-size: var(--isa-font-size-sm);

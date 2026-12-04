@@ -20,7 +20,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 | Need | File |
 | --- | --- |
 | Why things are the way they are, open questions | `DECISIONS.md` |
-| Color roles, brand colors, category and status colors | `docs/foundations/color.md` |
+| Color roles, token naming, brand colors, category and status colors | `docs/foundations/color.md` |
 | Fonts and text styles | `docs/foundations/typography.md` |
 | Spacing, radius, breakpoints, layout | `docs/foundations/layout.md` |
 | Accessibility rules | `docs/foundations/accessibility.md` |
@@ -34,7 +34,7 @@ Work is tracked in Linear: team ISA (key `ISA`), project "Onsight Design System"
 | Figma library (a mirror of this repo) | `docs/figma.md` |
 | Logos (SVG): variants, minimum sizes, clear space, rules | `assets/logos/README.md` |
 | Token sources (edit these) | `tokens/` |
-| Built outputs (never edit by hand) | `dist/tokens.css`, `dist/tailwind.css`, `dist/tokens.json`, `dist/fonts.css`, `dist/components.css`, `dist/isa.js`, `dist/preview.html` (all decisions and components on one page; online at https://rodeohub.github.io/onsight/) |
+| Built outputs (never edit by hand) | `dist/tokens.css`, `dist/tailwind.css`, `dist/tokens.json`, `dist/fonts.css`, `dist/components.css`, `dist/isa.js`, `dist/preview.html` (all decisions and components on one page; online at https://rodeohub.github.io/onsight/). `dist/tokens.json` includes `type`, `description`, `reference`, `value`, `light` and `dark`; `value` is the light compatibility value. |
 
 ## Using it in a project
 - Tailwind v4: `@import "@slacklineinternational/onsight/fonts.css"; @import "@slacklineinternational/onsight/tailwind.css"; @import "@slacklineinternational/onsight/components.css" layer(components);` Put your own element styles (`p`, `input`) in `@layer base`: CSS outside any layer overrides the components.

@@ -15,7 +15,7 @@ Not for: fewer than about 8 options (use a Select or radios), free text with no 
 A form field (label, optional help and error text, input) with a suggestion list that opens under the input. The typed part of each suggestion is bold and underlined. When nothing matches, a "No matches" line shows in place of the list.
 
 ## 4. Tokens used
-The `field.*` roles of the input, plus `surface.default`, `border.strong`, `text.default`, `text.muted`, `selected.bg`, `selected.border`, `shadow.md`, `z.dropdown`, `size.dropdown-max`, `size.touch-target`.
+The `field.*` roles of the input, plus `surface.default`, `border.strong`, `text.default`, `text.muted`, `selected.bg`, `selected.border`, `shadow.md`, `z.dropdown`, `size.touch-target`. Component local: `--isa-autocomplete-size-max`.
 
 ## 5. API
 HTML (needs `dist/isa.js`): inside an `isa-field`, `<div class="isa-autocomplete" data-isa-autocomplete>` holding

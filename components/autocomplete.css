@@ -1,6 +1,10 @@
 /* Autocomplete: a text input that suggests matching options. Docs: docs/components/autocomplete.md.
    Extracted from the Slackline Sport Hub and adapted. Needs isa.js or the React Autocomplete. */
-.isa-autocomplete { position: relative; display: block; }
+.isa-autocomplete {
+  --isa-autocomplete-size-max: 16rem;
+  position: relative;
+  display: block;
+}
 .isa-autocomplete__list,
 .isa-autocomplete__empty {
   position: absolute;
@@ -9,7 +13,7 @@
   left: 0;
   z-index: var(--isa-z-dropdown);
   box-sizing: border-box;
-  max-height: var(--isa-size-dropdown-max);
+  max-height: var(--isa-autocomplete-size-max);
   margin: 0;
   padding: var(--isa-space-1);
   overflow-y: auto;

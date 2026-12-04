@@ -25,6 +25,13 @@
       "600": { "$value": "#3E3E3F" }, "700": { "$value": "#29292A" }, "800": { "$value": "#1F1F20" },
       "900": { "$value": "#151515" }
     },
+    "alpha": {
+      "$description": "Alpha-adjusted primitive colors for overlays and shadows.",
+      "gray900-12": { "$value": "#1515151f" },
+      "gray900-20": { "$value": "#15151533" },
+      "gray900-60": { "$value": "#15151599" },
+      "black-70": { "$value": "#000000B3" }
+    },
     "category-hue": {
       "$description": "Category badge hues (Claude, 2026-11-14). Light background and dark foreground per hue. Red and green are deliberately different from the ISA red and green used for status (danger, success) so badges are not read as errors or success. Each pair passes AA (see npm run check).",
       "red":    { "light": { "$value": "#FDE8EA" }, "dark": { "$value": "#A3123A" } },

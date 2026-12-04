@@ -15,7 +15,7 @@ Not for: anything the person must read or act on (use an Alert in the page or a 
 Status icon, optional bold title, message, close button. Toasts stack at the bottom of the screen: full width on phones, bottom right from 640px.
 
 ## 4. Tokens used
-`status.<info|success|warning|danger>.bg` and `.fg`, `shadow.lg`, `radius.md`, `z.toast`, `size.toast-max`, `size.control-sm`, `size.touch-target`.
+`status.<info|success|warning|danger>.bg` and `.fg`, `shadow.lg`, `radius.md`, `z.toast`, `size.control-sm`, `size.touch-target`. Component local: `--isa-toast-size-max`.
 
 ## 5. API
 Plain HTML, with `dist/isa.js` loaded:

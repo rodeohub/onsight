@@ -41,6 +41,13 @@ export function resolve(tokens, value, seen = new Set()) {
       if (!tokens[ref]) throw new Error(`Unknown token reference: {${ref}}`);
       return resolve(tokens, tokens[ref].value, new Set([...seen, ref]));
     }
+    if (value.includes('{')) {
+      return value.replace(/\{([^}]+)\}/g, (_, ref) => {
+        if (seen.has(ref)) throw new Error(`Circular reference: ${ref}`);
+        if (!tokens[ref]) throw new Error(`Unknown token reference: {${ref}}`);
+        return resolve(tokens, tokens[ref].value, new Set([...seen, ref]));
+      });
+    }
   }
   return value;
 }
@@ -60,6 +67,7 @@ export function refOrValue(tokens, value) {
       if (!tokens[m[1]]) throw new Error(`Unknown token reference: {${m[1]}}`);
       return `var(${cssName(m[1])})`;
     }
+    if (value.includes('{')) return cssValue(resolve(tokens, value));
   }
   return cssValue(value);
 }

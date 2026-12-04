@@ -1,8 +1,9 @@
 /* Drawer. Docs: docs/components/drawer.md. Extracted from the Slackline Sport Hub and adapted.
    A native <dialog> that slides in from the side: same focus trap, Escape and focus return as Dialog. */
 .isa-drawer {
+  --isa-drawer-size-max: 20rem;
   box-sizing: border-box;
-  width: min(var(--isa-size-drawer-max), calc(100vw - var(--isa-space-12)));
+  width: min(var(--isa-drawer-size-max), calc(100vw - var(--isa-space-12)));
   max-width: none;
   height: 100dvh;
   max-height: none;

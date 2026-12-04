@@ -1,6 +1,10 @@
 /* Avatar. Docs: docs/components/avatar.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-avatar {
-  --isa-avatar-size: var(--isa-size-avatar-md);
+  --isa-avatar-size-sm: 2rem;
+  --isa-avatar-size-md: 3rem;
+  --isa-avatar-size-lg: 5rem;
+  --isa-avatar-size-xl: 7.5rem;
+  --isa-avatar-size: var(--isa-avatar-size-md);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -21,8 +25,8 @@
   user-select: none;
 }
 .isa-avatar > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.isa-avatar--small { --isa-avatar-size: var(--isa-size-avatar-sm); }
-.isa-avatar--large { --isa-avatar-size: var(--isa-size-avatar-lg); }
-.isa-avatar--xlarge { --isa-avatar-size: var(--isa-size-avatar-xl); }
+.isa-avatar--small { --isa-avatar-size: var(--isa-avatar-size-sm); }
+.isa-avatar--large { --isa-avatar-size: var(--isa-avatar-size-lg); }
+.isa-avatar--xlarge { --isa-avatar-size: var(--isa-avatar-size-xl); }
 .isa-avatar--square { border-radius: var(--isa-radius-lg); }
 .isa-avatar--small.isa-avatar--square { border-radius: var(--isa-radius-sm); }

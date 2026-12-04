@@ -67,8 +67,9 @@
 
 /* Card grid: as many columns as fit, one column on phones. */
 .isa-card-grid {
+  --isa-card-size-min: 17.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--isa-size-card-min)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--isa-card-size-min)), 1fr));
   gap: var(--isa-space-4);
   margin: 0;
   padding: 0;

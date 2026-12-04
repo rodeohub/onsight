@@ -51,7 +51,11 @@
 
 /* Autocomplete: a text input that suggests matching options. Docs: docs/components/autocomplete.md.
    Extracted from the Slackline Sport Hub and adapted. Needs isa.js or the React Autocomplete. */
-.isa-autocomplete { position: relative; display: block; }
+.isa-autocomplete {
+  --isa-autocomplete-size-max: 16rem;
+  position: relative;
+  display: block;
+}
 .isa-autocomplete__list,
 .isa-autocomplete__empty {
   position: absolute;
@@ -60,7 +64,7 @@
   left: 0;
   z-index: var(--isa-z-dropdown);
   box-sizing: border-box;
-  max-height: var(--isa-size-dropdown-max);
+  max-height: var(--isa-autocomplete-size-max);
   margin: 0;
   padding: var(--isa-space-1);
   overflow-y: auto;
@@ -96,7 +100,11 @@
 
 /* Avatar. Docs: docs/components/avatar.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-avatar {
-  --isa-avatar-size: var(--isa-size-avatar-md);
+  --isa-avatar-size-sm: 2rem;
+  --isa-avatar-size-md: 3rem;
+  --isa-avatar-size-lg: 5rem;
+  --isa-avatar-size-xl: 7.5rem;
+  --isa-avatar-size: var(--isa-avatar-size-md);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -117,9 +125,9 @@
   user-select: none;
 }
 .isa-avatar > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.isa-avatar--small { --isa-avatar-size: var(--isa-size-avatar-sm); }
-.isa-avatar--large { --isa-avatar-size: var(--isa-size-avatar-lg); }
-.isa-avatar--xlarge { --isa-avatar-size: var(--isa-size-avatar-xl); }
+.isa-avatar--small { --isa-avatar-size: var(--isa-avatar-size-sm); }
+.isa-avatar--large { --isa-avatar-size: var(--isa-avatar-size-lg); }
+.isa-avatar--xlarge { --isa-avatar-size: var(--isa-avatar-size-xl); }
 .isa-avatar--square { border-radius: var(--isa-radius-lg); }
 .isa-avatar--small.isa-avatar--square { border-radius: var(--isa-radius-sm); }
 
@@ -389,8 +397,9 @@
 
 /* Card grid: as many columns as fit, one column on phones. */
 .isa-card-grid {
+  --isa-card-size-min: 17.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--isa-size-card-min)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--isa-card-size-min)), 1fr));
   gap: var(--isa-space-4);
   margin: 0;
   padding: 0;
@@ -405,9 +414,10 @@
    Built on the native <dialog> element: opened with showModal() it traps focus, closes on Escape
    and returns focus to the button that opened it. */
 .isa-dialog {
+  --isa-dialog-size-max: 37rem;
   box-sizing: border-box;
   width: calc(100% - var(--isa-space-4) * 2);
-  max-width: var(--isa-size-dialog-max);
+  max-width: var(--isa-dialog-size-max);
   height: fit-content;
   max-height: calc(100dvh - var(--isa-space-4) * 2);
   margin: auto; /* a CSS reset (Tailwind) removes the browser's own, which pins the dialog to the top */
@@ -466,8 +476,9 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
 /* Drawer. Docs: docs/components/drawer.md. Extracted from the Slackline Sport Hub and adapted.
    A native <dialog> that slides in from the side: same focus trap, Escape and focus return as Dialog. */
 .isa-drawer {
+  --isa-drawer-size-max: 20rem;
   box-sizing: border-box;
-  width: min(var(--isa-size-drawer-max), calc(100vw - var(--isa-space-12)));
+  width: min(var(--isa-drawer-size-max), calc(100vw - var(--isa-space-12)));
   max-width: none;
   height: 100dvh;
   max-height: none;
@@ -505,6 +516,7 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
 
 /* Empty state. Docs: docs/components/empty.md. */
 .isa-empty {
+  --isa-empty-size-max: 28rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -528,7 +540,7 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-empty__text { max-width: var(--isa-size-empty-max); margin: 0; color: var(--isa-color-text-muted); }
+.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; color: var(--isa-color-text-muted); }
 .isa-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--isa-space-3); margin-top: var(--isa-space-2); }
 /* Inside a table area or card: no frame of its own. */
 .isa-empty--plain { border: 0; background: none; }
@@ -710,7 +722,15 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 
 /* Filters: the row of search and filter fields above a table or list. Docs: docs/components/filters.md.
    Extracted from the Slackline Sport Hub table filters and adapted. */
-.isa-filters { display: flex; flex-direction: column; align-items: flex-start; gap: var(--isa-space-4); font-family: var(--isa-font-family-body); }
+.isa-filters {
+  --isa-filter-size-min: 10rem;
+  --isa-filter-size-max: 16rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--isa-space-4);
+  font-family: var(--isa-font-family-body);
+}
 .isa-filters__fields { display: flex; flex-direction: column; gap: var(--isa-space-4); width: 100%; }
 .isa-filters__fields > .isa-field { width: 100%; }
 /* Phones: the fields are folded away until the toggle is pressed. */
@@ -720,7 +740,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   .isa-filters__toggle { display: none; }
   .isa-filters__fields,
   .isa-filters__toggle[aria-expanded="false"] + .isa-filters__fields { display: flex; flex-flow: row wrap; align-items: flex-end; }
-  .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-size-filter-min); width: auto; max-width: var(--isa-size-filter-max); }
+  .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-filter-size-min); width: auto; max-width: var(--isa-filter-size-max); }
 }
 
 /* Header, navigation, footer and skip link. Docs: docs/components/navigation.md.
@@ -871,7 +891,17 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 /* Page layout: the frame every page shares. Docs: docs/components/page.md.
    Extracted from the Slackline Sport Hub PageLayout and adapted.
    <div class="isa-page"> header, <main id="main" class="isa-main">, footer </div> */
-.isa-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background-color: var(--isa-color-surface-default); color: var(--isa-color-text-default); font-family: var(--isa-font-family-body); }
+.isa-page {
+  --isa-page-size-hero-min: 12.5rem;
+  --isa-page-size-hero-max: 32.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--isa-color-surface-default);
+  color: var(--isa-color-text-default);
+  font-family: var(--isa-font-family-body);
+}
 /* Content width: centered, with side padding that grows from phones up. */
 .isa-container,
 .isa-main { box-sizing: border-box; width: 100%; max-width: var(--isa-size-content-max); margin-inline: auto; padding-inline: var(--isa-space-4); }
@@ -886,7 +916,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 @media (min-width: 48rem) { .isa-page-title h1 { font-size: var(--isa-font-size-5xl); } }
 /* Hero image: wide picture under the title. The caption sits below it, never on top. */
 .isa-hero { margin: 0; }
-.isa-hero img { display: block; width: 100%; height: 40vw; min-height: var(--isa-size-hero-min); max-height: var(--isa-size-hero-max); border-radius: var(--isa-radius-lg); background-color: var(--isa-color-surface-muted); object-fit: cover; }
+.isa-hero img { display: block; width: 100%; height: 40vw; min-height: var(--isa-page-size-hero-min); max-height: var(--isa-page-size-hero-max); border-radius: var(--isa-radius-lg); background-color: var(--isa-color-surface-muted); object-fit: cover; }
 .isa-hero--contain img { object-fit: contain; }
 .isa-hero figcaption { margin-top: var(--isa-space-2); color: var(--isa-color-text-muted); font-size: var(--isa-font-size-sm); line-height: var(--isa-font-line-height-normal); }
 
@@ -999,13 +1029,14 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-picker__button:disabled .isa-picker__value--placeholder { color: inherit; }
 
 .isa-picker__panel {
+  --isa-picker-size-max: 16rem;
   position: absolute;
   top: calc(100% + var(--isa-space-1));
   right: 0;
   left: 0;
   z-index: var(--isa-z-dropdown);
   box-sizing: border-box;
-  max-height: var(--isa-size-dropdown-max);
+  max-height: var(--isa-picker-size-max);
   padding: var(--isa-space-1) var(--isa-space-3);
   overflow-y: auto;
   border: var(--isa-border-width-thin) solid var(--isa-color-border-strong);
@@ -1026,19 +1057,24 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 
 /* Spinner. Docs: docs/components/spinner.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-spinner {
+  --isa-spinner-size-sm: 1rem;
+  --isa-spinner-size-md: 1.5rem;
+  --isa-spinner-size-lg: 2.5rem;
+  --isa-spinner-color-fg: var(--isa-color-core-spinner-fg);
+  --isa-spinner-color-track: var(--isa-color-border-default);
   box-sizing: border-box;
   display: inline-block;
   flex-shrink: 0;
-  width: var(--isa-size-spinner-md);
-  height: var(--isa-size-spinner-md);
-  border: 3px solid var(--isa-color-spinner-track);
-  border-top-color: var(--isa-color-spinner-fg);
+  width: var(--isa-spinner-size-md);
+  height: var(--isa-spinner-size-md);
+  border: 3px solid var(--isa-spinner-color-track);
+  border-top-color: var(--isa-spinner-color-fg);
   border-radius: var(--isa-radius-full);
   vertical-align: middle;
   animation: isa-spin 0.8s linear infinite;
 }
-.isa-spinner--small { width: var(--isa-size-spinner-sm); height: var(--isa-size-spinner-sm); border-width: 2px; }
-.isa-spinner--large { width: var(--isa-size-spinner-lg); height: var(--isa-size-spinner-lg); border-width: 4px; }
+.isa-spinner--small { width: var(--isa-spinner-size-sm); height: var(--isa-spinner-size-sm); border-width: 2px; }
+.isa-spinner--large { width: var(--isa-spinner-size-lg); height: var(--isa-spinner-size-lg); border-width: 4px; }
 /* On colored or dark backgrounds: follows the text color. */
 .isa-spinner--inherit { border-color: transparent; border-top-color: currentColor; border-right-color: currentColor; }
 /* Spinner with visible text, centered in its area. */
@@ -1056,8 +1092,12 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 
 /* Table. Docs: docs/components/table.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-table-wrap {
+  --isa-table-color-header-bg: var(--isa-color-surface-subtle);
+  --isa-table-color-header-fg: var(--isa-color-text-muted);
+  --isa-table-color-row-hover-bg: var(--isa-color-surface-subtle);
+  --isa-table-color-border: var(--isa-color-border-default);
   max-width: 100%;
-  border: var(--isa-border-width-thin) solid var(--isa-color-table-border);
+  border: var(--isa-border-width-thin) solid var(--isa-table-color-border);
   border-radius: var(--isa-radius-lg);
   background-color: var(--isa-color-surface-default);
   overflow-x: auto; /* wide tables scroll sideways on phones */
@@ -1085,20 +1125,20 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-table th,
 .isa-table td {
   padding: var(--isa-space-3) var(--isa-space-4);
-  border-bottom: var(--isa-border-width-thin) solid var(--isa-color-table-border);
+  border-bottom: var(--isa-border-width-thin) solid var(--isa-table-color-border);
   text-align: left;
   vertical-align: middle;
 }
 .isa-table tbody tr:last-child > * { border-bottom: 0; }
 .isa-table thead th {
-  background-color: var(--isa-color-table-header-bg);
-  color: var(--isa-color-table-header-fg);
+  background-color: var(--isa-table-color-header-bg);
+  color: var(--isa-table-color-header-fg);
   font-size: var(--isa-font-size-sm);
   font-weight: var(--isa-font-weight-semibold);
   white-space: nowrap;
 }
 .isa-table tbody th { font-weight: var(--isa-font-weight-semibold); }
-.isa-table tbody tr:hover > * { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table tbody tr:hover > * { background-color: var(--isa-table-color-row-hover-bg); }
 .isa-table a { color: var(--isa-color-text-link); }
 .isa-table a:hover { color: var(--isa-color-text-link-hover); }
 .isa-table .isa-table__num { text-align: right; }
@@ -1162,8 +1202,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   z-index: var(--isa-z-sticky);
   background-color: var(--isa-color-surface-default);
 }
-.isa-table--sticky-first thead tr > :first-child { background-color: var(--isa-color-table-header-bg); }
-.isa-table--sticky-first tbody tr:hover > :first-child { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table--sticky-first thead tr > :first-child { background-color: var(--isa-table-color-header-bg); }
+.isa-table--sticky-first tbody tr:hover > :first-child { background-color: var(--isa-table-color-row-hover-bg); }
 /* With a checkbox column, the column after it (the one that names the row) stays in view too. */
 .isa-table--sticky-first tr > .isa-table__select:first-child + * {
   position: sticky;
@@ -1171,8 +1211,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   z-index: var(--isa-z-sticky);
   background-color: var(--isa-color-surface-default);
 }
-.isa-table--sticky-first thead tr > .isa-table__select:first-child + * { background-color: var(--isa-color-table-header-bg); }
-.isa-table--sticky-first tbody tr:hover > .isa-table__select:first-child + * { background-color: var(--isa-color-table-row-hover-bg); }
+.isa-table--sticky-first thead tr > .isa-table__select:first-child + * { background-color: var(--isa-table-color-header-bg); }
+.isa-table--sticky-first tbody tr:hover > .isa-table__select:first-child + * { background-color: var(--isa-table-color-row-hover-bg); }
 .isa-table--sticky-first tbody tr:has(> .isa-table__select input:checked) > .isa-table__select:first-child + * { background-color: var(--isa-color-selected-bg); }
 
 /* Tabs. Docs: docs/components/tabs.md. Extracted from the Slackline Sport Hub and adapted. */
@@ -1249,6 +1289,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 
 /* Toast. Docs: docs/components/toast.md. Shown by isa.js (showToast) or the React ToastProvider. */
 .isa-toast-region {
+  --isa-toast-size-max: 24rem;
   position: fixed;
   right: var(--isa-space-4);
   bottom: var(--isa-space-4);
@@ -1268,7 +1309,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   align-items: flex-start;
   gap: var(--isa-space-3);
   width: 100%;
-  max-width: var(--isa-size-toast-max);
+  max-width: var(--isa-toast-size-max);
   padding: var(--isa-space-3) var(--isa-space-2) var(--isa-space-3) var(--isa-space-4);
   border: var(--isa-border-width-thin) solid var(--_fg);
   border-radius: var(--isa-radius-md);
@@ -1307,11 +1348,17 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-toast__close svg { width: 1.25rem; height: 1.25rem; }
 .isa-toast__close:focus-visible { outline: var(--isa-size-focus-ring-width) solid currentColor; outline-offset: 0; }
 /* From breakpoint.sm (40rem): bottom right corner. */
-@media (min-width: 40rem) { .isa-toast-region { left: auto; align-items: flex-end; width: var(--isa-size-toast-max); } }
+@media (min-width: 40rem) { .isa-toast-region { left: auto; align-items: flex-end; width: var(--isa-toast-size-max); } }
 
 /* Tooltip. Docs: docs/components/tooltip.md. Extracted from the Slackline Sport Hub and adapted.
    Shown by CSS on hover and keyboard focus; isa.js (or the React Tooltip) adds closing with Escape. */
-.isa-tooltip { position: relative; display: inline-flex; }
+.isa-tooltip {
+  --isa-tooltip-size-max: 16rem;
+  --isa-tooltip-color-bg: var(--isa-color-core-tooltip-bg);
+  --isa-tooltip-color-fg: var(--isa-color-core-tooltip-fg);
+  position: relative;
+  display: inline-flex;
+}
 .isa-tooltip__content {
   position: absolute;
   bottom: calc(100% + var(--isa-space-2));
@@ -1319,11 +1366,11 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   z-index: var(--isa-z-tooltip);
   box-sizing: border-box;
   width: max-content;
-  max-width: min(var(--isa-size-tooltip-max), 80vw);
+  max-width: min(var(--isa-tooltip-size-max), 80vw);
   padding: var(--isa-space-2) var(--isa-space-3);
   border-radius: var(--isa-radius-sm);
-  background-color: var(--isa-color-tooltip-bg);
-  color: var(--isa-color-tooltip-fg);
+  background-color: var(--isa-tooltip-color-bg);
+  color: var(--isa-tooltip-color-fg);
   box-shadow: var(--isa-shadow-md);
   font-family: var(--isa-font-family-body);
   font-size: var(--isa-font-size-sm);

@@ -17,7 +17,7 @@ Not for: layout, or a list where each item is a small story (use Cards). Paging 
 Scrolling wrapper with a border, caption, header row, body rows. Optional: sort buttons in headers, right-aligned number columns, a row header cell that names each row, a checkbox column for selecting rows.
 
 ## 4. Tokens used
-`table.header-bg`, `table.header-fg`, `table.row-hover-bg`, `table.border`, `selected.bg`, `field.accent`, `text.default`, `text.link`, `surface.default`, `radius.lg`, `space.2` to `space.4`, `z.sticky`.
+Component locals: `--isa-table-color-header-bg`, `--isa-table-color-header-fg`, `--isa-table-color-row-hover-bg`, `--isa-table-color-border`. Shared: `selected.bg`, `field.accent`, `text.default`, `text.link`, `surface.default`, `radius.lg`, `space.2` to `space.4`, `z.sticky`.
 
 ## 5. API
 HTML:

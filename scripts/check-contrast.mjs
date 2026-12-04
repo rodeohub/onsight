@@ -3,11 +3,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { readJsonTree, load, resolve, contrast } from './lib.mjs';
 
 const { pairs } = JSON.parse(readFileSync('tokens/contrast-pairs.json', 'utf8'));
-const base = load([...readJsonTree('tokens/primitive'), ...readJsonTree('tokens/semantic').filter((f) => !f.includes('/themes/'))]);
+const base = load([...readJsonTree('tokens/primitive'), ...readJsonTree('tokens/semantic').filter((f) => !f.includes('/themes/') && !f.includes('/concepts/'))]);
 let failed = 0;
 for (const theme of readdirSync('tokens/semantic/themes').filter((f) => f.endsWith('.json'))) {
-  const all = { ...base, ...load([`tokens/semantic/themes/${theme}`]) };
-  console.log(`\nTheme: ${theme.replace('.json', '')}`);
+  const name = theme.replace('.json', '');
+  const concepts = load([`tokens/semantic/concepts/${theme}`]);
+  const all = { ...base, ...concepts, ...load([`tokens/semantic/themes/${theme}`]) };
+  console.log(`\nTheme: ${name}`);
   for (const [fg, bg, min] of pairs) {
     const r = contrast(resolve(all, all[fg].value), resolve(all, all[bg].value));
     const ok = r >= min;

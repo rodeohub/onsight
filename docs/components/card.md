@@ -15,7 +15,7 @@ Not for: page layout sections (use plain sections), rows of comparable data (use
 Optional media (image, 16:9), body with title, optional meta line, free content, and an optional footer for badges or one small button.
 
 ## 4. Tokens used
-`surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`, `size.card-min`.
+`surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`. Component local: `--isa-card-size-min`.
 
 ## 5. API
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
