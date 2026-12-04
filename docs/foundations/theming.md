@@ -4,8 +4,11 @@ The system has two themes: light (default) and dark (added in v0.12.0, Roberto 2
 
 ## How it works
 1. **Primitive tokens** (`tokens/primitive/`): raw values, the same in every theme.
-2. **Semantic roles** (`tokens/semantic/themes/light.json`, `dark.json`): what each value is for. Both files have the same keys.
-3. **Projects and components** use roles only. A hard-coded color or a primitive token will be wrong in one of the themes: `npx onsight-audit` finds them.
+2. **Shared concepts** (`tokens/semantic/concepts/light.json`, `dark.json`): internal mode-aware aliases for stable intent. They point directly to primitives.
+3. **Semantic roles** (`tokens/semantic/themes/light.json`, `dark.json`): what each value is for. Both files have the same keys and each role points to a primitive or shared concept, never another role.
+4. **Projects and components** use roles only. A hard-coded color, primitive token or internal concept variable will be wrong in one of the themes: `npx onsight-audit` finds them.
+
+The build loads the concept file for each mode before that mode's role file. Concepts and roles are emitted in mode-specific CSS; concepts are not in `:root` as shared semantic data and are not exposed in `dist/tailwind.css`.
 
 `npm run check` tests every pair in `tokens/contrast-pairs.json` in both themes (WCAG AA).
 

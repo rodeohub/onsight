@@ -2,9 +2,10 @@
    Built on the native <dialog> element: opened with showModal() it traps focus, closes on Escape
    and returns focus to the button that opened it. */
 .isa-dialog {
+  --isa-dialog-size-max: 37rem;
   box-sizing: border-box;
   width: calc(100% - var(--isa-space-4) * 2);
-  max-width: var(--isa-size-dialog-max);
+  max-width: var(--isa-dialog-size-max);
   height: fit-content;
   max-height: calc(100dvh - var(--isa-space-4) * 2);
   margin: auto; /* a CSS reset (Tailwind) removes the browser's own, which pins the dialog to the top */

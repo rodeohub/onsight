@@ -15,7 +15,7 @@ Use it sparingly. Not for: long forms or anything with several steps (use a page
 Dimmed backdrop, panel with a header (title and close button), body (scrolls if long), and an optional footer with the actions.
 
 ## 4. Tokens used
-`surface.default`, `text.default`, `overlay.backdrop`, `shadow.lg`, `radius.lg`, `size.dialog-max`, `space.*`, plus the Button tokens.
+`surface.default`, `text.default`, `overlay.backdrop`, `shadow.lg`, `radius.lg`, `space.*`, plus the Button tokens. Component local: `--isa-dialog-size-max`.
 
 ## 5. API
 HTML: a native `<dialog class="isa-dialog" id="..." aria-labelledby="title-id">` containing `isa-dialog__header` (with `<h2 class="isa-dialog__title">` and a close button), `isa-dialog__body`, and optionally `isa-dialog__footer`.

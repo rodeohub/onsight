@@ -1,18 +1,23 @@
 /* Spinner. Docs: docs/components/spinner.md. Extracted from the Slackline Sport Hub and adapted. */
 .isa-spinner {
+  --isa-spinner-size-sm: 1rem;
+  --isa-spinner-size-md: 1.5rem;
+  --isa-spinner-size-lg: 2.5rem;
+  --isa-spinner-color-fg: var(--isa-color-core-spinner-fg);
+  --isa-spinner-color-track: var(--isa-color-border-default);
   box-sizing: border-box;
   display: inline-block;
   flex-shrink: 0;
-  width: var(--isa-size-spinner-md);
-  height: var(--isa-size-spinner-md);
-  border: 3px solid var(--isa-color-spinner-track);
-  border-top-color: var(--isa-color-spinner-fg);
+  width: var(--isa-spinner-size-md);
+  height: var(--isa-spinner-size-md);
+  border: 3px solid var(--isa-spinner-color-track);
+  border-top-color: var(--isa-spinner-color-fg);
   border-radius: var(--isa-radius-full);
   vertical-align: middle;
   animation: isa-spin 0.8s linear infinite;
 }
-.isa-spinner--small { width: var(--isa-size-spinner-sm); height: var(--isa-size-spinner-sm); border-width: 2px; }
-.isa-spinner--large { width: var(--isa-size-spinner-lg); height: var(--isa-size-spinner-lg); border-width: 4px; }
+.isa-spinner--small { width: var(--isa-spinner-size-sm); height: var(--isa-spinner-size-sm); border-width: 2px; }
+.isa-spinner--large { width: var(--isa-spinner-size-lg); height: var(--isa-spinner-size-lg); border-width: 4px; }
 /* On colored or dark backgrounds: follows the text color. */
 .isa-spinner--inherit { border-color: transparent; border-top-color: currentColor; border-right-color: currentColor; }
 /* Spinner with visible text, centered in its area. */

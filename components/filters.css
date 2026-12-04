@@ -1,6 +1,14 @@
 /* Filters: the row of search and filter fields above a table or list. Docs: docs/components/filters.md.
    Extracted from the Slackline Sport Hub table filters and adapted. */
-.isa-filters { display: flex; flex-direction: column; align-items: flex-start; gap: var(--isa-space-4); font-family: var(--isa-font-family-body); }
+.isa-filters {
+  --isa-filter-size-min: 10rem;
+  --isa-filter-size-max: 16rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--isa-space-4);
+  font-family: var(--isa-font-family-body);
+}
 .isa-filters__fields { display: flex; flex-direction: column; gap: var(--isa-space-4); width: 100%; }
 .isa-filters__fields > .isa-field { width: 100%; }
 /* Phones: the fields are folded away until the toggle is pressed. */
@@ -10,5 +18,5 @@
   .isa-filters__toggle { display: none; }
   .isa-filters__fields,
   .isa-filters__toggle[aria-expanded="false"] + .isa-filters__fields { display: flex; flex-flow: row wrap; align-items: flex-end; }
-  .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-size-filter-min); width: auto; max-width: var(--isa-size-filter-max); }
+  .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-filter-size-min); width: auto; max-width: var(--isa-filter-size-max); }
 }

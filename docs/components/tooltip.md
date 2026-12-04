@@ -15,7 +15,7 @@ Use it rarely. Anything people need in order to complete a task belongs in visib
 Wrapper, trigger (a button or link), dark bubble with one or two short sentences.
 
 ## 4. Tokens used
-`tooltip.bg`, `tooltip.fg`, `shadow.md`, `radius.sm`, `size.tooltip-max`, `z.tooltip`, `space.2`, `space.3`.
+`shadow.md`, `radius.sm`, `z.tooltip`, `space.2`, `space.3`. Component locals: `--isa-tooltip-size-max`, `--isa-tooltip-color-bg`, `--isa-tooltip-color-fg`.
 
 ## 5. API
 HTML: `<span class="isa-tooltip">` containing the trigger with `aria-describedby="tip-id"` and `<span class="isa-tooltip__content" role="tooltip" id="tip-id">`. Modifiers: `isa-tooltip--bottom`, `isa-tooltip--start`, `isa-tooltip--end`. Showing on hover and focus is pure CSS; `dist/isa.js` adds closing with Escape and keeps the bubble inside the screen.

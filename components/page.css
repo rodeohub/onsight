@@ -1,7 +1,17 @@
 /* Page layout: the frame every page shares. Docs: docs/components/page.md.
    Extracted from the Slackline Sport Hub PageLayout and adapted.
    <div class="isa-page"> header, <main id="main" class="isa-main">, footer </div> */
-.isa-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background-color: var(--isa-color-surface-default); color: var(--isa-color-text-default); font-family: var(--isa-font-family-body); }
+.isa-page {
+  --isa-page-size-hero-min: 12.5rem;
+  --isa-page-size-hero-max: 32.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--isa-color-surface-default);
+  color: var(--isa-color-text-default);
+  font-family: var(--isa-font-family-body);
+}
 /* Content width: centered, with side padding that grows from phones up. */
 .isa-container,
 .isa-main { box-sizing: border-box; width: 100%; max-width: var(--isa-size-content-max); margin-inline: auto; padding-inline: var(--isa-space-4); }
@@ -16,6 +26,6 @@
 @media (min-width: 48rem) { .isa-page-title h1 { font-size: var(--isa-font-size-5xl); } }
 /* Hero image: wide picture under the title. The caption sits below it, never on top. */
 .isa-hero { margin: 0; }
-.isa-hero img { display: block; width: 100%; height: 40vw; min-height: var(--isa-size-hero-min); max-height: var(--isa-size-hero-max); border-radius: var(--isa-radius-lg); background-color: var(--isa-color-surface-muted); object-fit: cover; }
+.isa-hero img { display: block; width: 100%; height: 40vw; min-height: var(--isa-page-size-hero-min); max-height: var(--isa-page-size-hero-max); border-radius: var(--isa-radius-lg); background-color: var(--isa-color-surface-muted); object-fit: cover; }
 .isa-hero--contain img { object-fit: contain; }
 .isa-hero figcaption { margin-top: var(--isa-space-2); color: var(--isa-color-text-muted); font-size: var(--isa-font-size-sm); line-height: var(--isa-font-line-height-normal); }

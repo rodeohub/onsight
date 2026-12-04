@@ -2,6 +2,21 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
+## 0.24.0 (2026-12-04)
+- New: alpha primitives for overlay and shadow colors. `overlay.backdrop` and `shadow.md`/`shadow.lg` now reference alpha primitives with the same resolved values.
+
+## 0.23.0 (2026-12-04)
+- New: `dist/tokens.json` now includes `type`, optional `description`, optional `reference`, and resolved `light` and `dark` values for every token emitted in `dist/tokens.css`. The existing flat `value` remains the resolved light value for backward compatibility for one minor version.
+- Dev only: the build verifies that every CSS token has a matching JSON entry.
+
+## 0.22.0 (2026-12-04)
+- Changed: local-only tooltip, spinner and table color roles, plus component-only layout sizes, now use object-first variables in component CSS. Public visual values are preserved. Removed global names remain deprecated CSS aliases for this minor version and are warned by `onsight-audit`.
+- Docs: component locals are documented in each component and shared layout/color docs no longer list the moved names.
+
+## 0.21.0 (2026-12-04)
+- New: shared internal color concepts for light and dark themes. Semantic roles now point to concepts or primitives, never directly to other roles. Public role names, CSS variables, Tailwind classes and resolved values are unchanged.
+- Dev only: the build loads each mode's concepts before its roles and rejects role-to-role references. `onsight-audit` rejects internal concept variables in projects. Concepts are not exposed in Tailwind.
+
 ## 0.20.0 (2026-12-03)
 - New: Multiselect and menu select. `MultiSelectField` (pick several, checkboxes) and `MenuSelectField` (pick one, radios, options may have an `icon`) in React; in HTML, `isa-picker` with `data-isa-picker` and `isa.js`. A button that looks like a select opens a panel of native inputs. Docs: `docs/components/picker.md`.
 - New: a tooltip beside a field's label: `tooltip` (and `tooltipLabel`) on `TextField`, `TextArea`, `SelectField` and `Fieldset`; in HTML, class `isa-label-row` around the label and an info Tooltip. The info button is named "About <label>".

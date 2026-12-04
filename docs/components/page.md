@@ -17,7 +17,7 @@ The frame every page shares: skip link, header, one main area with a fixed maxim
 - `isa-hero`: a wide picture with an optional caption below it.
 
 ## 4. Tokens used
-`surface.default`, `surface.muted`, `text.default`, `text.muted`, `size.content-max`, `size.content-narrow`, `size.hero-min`, `size.hero-max`, `space.4` to `space.12`, `radius.lg`, `font.size.4xl` and `5xl`.
+`surface.default`, `surface.muted`, `text.default`, `text.muted`, `size.content-max`, `size.content-narrow`, `space.4` to `space.12`, `radius.lg`, `font.size.4xl` and `5xl`. Component locals: `--isa-page-size-hero-min`, `--isa-page-size-hero-max`.
 
 ## 5. API
 HTML:

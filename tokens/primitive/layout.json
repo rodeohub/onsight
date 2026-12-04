@@ -18,25 +18,7 @@
     "focus-ring-width": { "$value": "2px" },
     "focus-ring-offset": { "$value": "2px" },
     "content-max": { "$value": "80rem" },
-    "content-narrow": { "$value": "45rem", "$description": "Width for text pages and forms (720px), about 75 characters per line." },
-    "hero-min": { "$value": "12.5rem" },
-    "hero-max": { "$value": "32.5rem" },
-    "dropdown-max": { "$value": "16rem", "$description": "Tallest suggestion list before it scrolls." },
-    "filter-min": { "$value": "10rem" },
-    "filter-max": { "$value": "16rem" },
-    "spinner-sm": { "$value": "1rem" },
-    "spinner-md": { "$value": "1.5rem" },
-    "spinner-lg": { "$value": "2.5rem" },
-    "tooltip-max": { "$value": "16rem" },
-    "card-min": { "$value": "17.5rem", "$description": "Narrowest card in a card grid (280px)." },
-    "drawer-max": { "$value": "20rem", "$description": "Drawer width (320px), never wider than the screen minus 48px." },
-    "avatar-sm": { "$value": "2rem" },
-    "avatar-md": { "$value": "3rem" },
-    "avatar-lg": { "$value": "5rem" },
-    "avatar-xl": { "$value": "7.5rem" },
-    "toast-max": { "$value": "24rem" },
-    "empty-max": { "$value": "28rem", "$description": "Text width of an empty state." },
-    "dialog-max": { "$value": "37rem", "$description": "Maximum dialog width (592px)." }
+    "content-narrow": { "$value": "45rem", "$description": "Width for text pages and forms (720px), about 75 characters per line." }
   },
   "breakpoint": {
     "$type": "dimension",
@@ -46,8 +28,8 @@
   "shadow": {
     "$type": "shadow",
     "$description": "Elevation. Simplified to CSS strings (gray 900 at low opacity).",
-    "md": { "$value": "0 2px 8px #1515151f" },
-    "lg": { "$value": "0 12px 32px #15151533" }
+    "md": { "$value": "0 2px 8px {color.alpha.gray900-12}" },
+    "lg": { "$value": "0 12px 32px {color.alpha.gray900-20}" }
   },
   "z": {
     "$type": "number",

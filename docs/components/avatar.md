@@ -22,7 +22,7 @@ Round for people, `square` for clubs and organizations. For another size set `--
 A circle (or rounded square) with an image, or with one or two initials on a gray background.
 
 ## 4. Tokens used
-`surface.muted`, `text.default`, `size.avatar-sm/md/lg/xl`, `radius.full`, `radius.lg`.
+`surface.muted`, `text.default`, `radius.full`, `radius.lg`. Component locals: `--isa-avatar-size-sm`, `--isa-avatar-size-md`, `--isa-avatar-size-lg`, `--isa-avatar-size-xl`.
 
 ## 5. API
 HTML: `<span class="isa-avatar"><img src="..." alt="Name"></span>`, or with initials `<span class="isa-avatar" role="img" aria-label="Name">LE</span>`. Modifiers: `isa-avatar--small`, `--large`, `--xlarge`, `--square`.

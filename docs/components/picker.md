@@ -19,7 +19,7 @@ Label, optional help text, the button (the choice, or a placeholder, and an arro
 The button shows: the placeholder when nothing is picked, the option (with its icon) when one is picked, "3 selected" when several are.
 
 ## 4. Tokens used
-The `field.*` roles of the button (bg, fg, placeholder, border, border-hover, border-invalid, accent, disabled), `surface.raised`, `border.strong`, `shadow.md`, `radius.md`, `z.dropdown`, `size.dropdown-max`, `size.touch-target`, `border.focus`.
+The `field.*` roles of the button (bg, fg, placeholder, border, border-hover, border-invalid, accent, disabled), `surface.raised`, `border.strong`, `shadow.md`, `radius.md`, `z.dropdown`, `size.touch-target`, `border.focus`. Component local: `--isa-picker-size-max`.
 
 ## 5. API
 HTML (needs `dist/isa.js`):

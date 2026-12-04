@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 
 const dir = mkdtempSync(join(process.cwd(), '.tw-test-'));
 try {
-  const classes = 'bg-action-primary-bg text-text-muted text-muted bg-subtle border border-strong p-4 rounded-md md:p-8 font-heading text-lg type-h1 type-body ease-standard bg-red-500 text-slate-700';
+  const classes = 'bg-action-primary-bg text-text-muted text-muted bg-subtle border border-strong bg-tooltip-bg text-tooltip-fg text-spinner-fg border-spinner-track bg-table-header-bg text-table-header-fg bg-table-row-hover-bg border-table-border p-4 rounded-md md:p-8 font-heading text-lg type-h1 type-body ease-standard bg-red-500 text-slate-700';
   writeFileSync(join(dir, 'sample.html'), `<div class="${classes}"></div>`);
   writeFileSync(join(dir, 'in.css'), `@import "tailwindcss" source(none);\n@import "${resolve('dist/tailwind.css')}";\n@source "./sample.html";\n`);
   execFileSync(resolve('node_modules/.bin/tailwindcss'), ['-i', join(dir, 'in.css'), '-o', join(dir, 'out.css')], { stdio: 'pipe' });
@@ -18,6 +18,14 @@ try {
   has('.text-muted', 'short text color name');
   has('.bg-subtle', 'short surface name');
   has('.border-strong', 'short border name');
+  has('.bg-tooltip-bg', 'deprecated tooltip color utility');
+  has('.text-tooltip-fg', 'deprecated tooltip text utility');
+  has('.text-spinner-fg', 'deprecated spinner color utility');
+  has('.border-spinner-track', 'deprecated spinner track utility');
+  has('.bg-table-header-bg', 'deprecated table background utility');
+  has('.text-table-header-fg', 'deprecated table text utility');
+  has('.bg-table-row-hover-bg', 'deprecated table hover utility');
+  has('.border-table-border', 'deprecated table border utility');
   has('.type-h1', 'text style utility');
   has('.type-body', 'text style utility');
   has('.ease-standard', 'easing');

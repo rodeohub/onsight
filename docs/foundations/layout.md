@@ -6,6 +6,8 @@
 - **Touch targets:** `size.touch-target` (44px) minimum height and width for anything tappable, with at least 8px between targets.
 - **Content width:** `size.content-max` (1280px), centered, with `space.4` side padding on phones and `space.8` from md. Use the page layout classes (`isa-main`, `isa-container`; `docs/components/page.md`). `size.content-narrow` (720px) for text pages and forms.
 - **Motion:** `duration.fast/normal/slow`; respect `prefers-reduced-motion`.
+- **Component sizes:** single-component dimensions stay near their components as object-first variables, such as `--isa-avatar-size-md`, `--isa-dialog-size-max` and `--isa-spinner-size-lg`. They are documented in the relevant component docs, not as shared `size.*` tokens.
+- **Alpha primitives:** overlay and shadow values use `color.alpha.*` primitives, including `gray900-12`, `gray900-20`, `gray900-60` and `black-70`. Projects should use `overlay.backdrop` and `shadow.*`, not alpha primitives directly.
 
 ## Borders, icons, opacity, easing
 - **Border width:** `border-width.thin` (1px) for borders and dividers, `border-width.thick` (2px) for emphasis.

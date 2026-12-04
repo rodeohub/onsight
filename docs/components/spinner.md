@@ -21,7 +21,7 @@ Not for: waits under a second (show nothing), or known progress (a progress bar,
 A ring with a brand-green arc. Sizes: small 16px, medium 24px, large 40px.
 
 ## 4. Tokens used
-`spinner.fg` (brand green), `spinner.track`, `size.spinner-sm/md/lg`, `text.muted` (loading text).
+Component locals: `--isa-spinner-size-sm`, `--isa-spinner-size-md`, `--isa-spinner-size-lg`, `--isa-spinner-color-fg`, `--isa-spinner-color-track`. Shared: `text.muted` (loading text).
 
 ## 5. API
 HTML: `<span class="isa-spinner" role="status"><span class="isa-visually-hidden">Loading</span></span>`. Modifiers: `isa-spinner--small`, `isa-spinner--large`, `isa-spinner--inherit` (uses the text color, for colored or dark backgrounds).
