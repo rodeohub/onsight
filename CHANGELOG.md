@@ -4,6 +4,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Fix: a Dialog placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode (ISA-122).
+- Fix: React `Fieldset` now merges a project's own `aria-describedby` with its help and error ids, as the other form fields do. Before, it replaced the project's value.
 
 ## 0.25.1 (2026-12-09)
 - Fix: a Drawer placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode.

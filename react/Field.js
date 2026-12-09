@@ -85,14 +85,14 @@ function makeCheck(displayName, type) {
 export const Checkbox = makeCheck('Checkbox', 'checkbox');
 export const Radio = makeCheck('Radio', 'radio');
 
-export const Fieldset = forwardRef(function Fieldset({ legend, help, error, optional, tooltip, tooltipLabel, id, className, children, ...rest }, ref) {
+export const Fieldset = forwardRef(function Fieldset({ legend, help, error, optional, tooltip, tooltipLabel, id, className, children, 'aria-describedby': describedByProp, ...rest }, ref) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   const { helpEl, errorEl, describedBy } = messages(fieldId, help, error);
   return h(
     'fieldset',
     // With a tooltip the button sits inside the legend, so the group is named by the legend text alone.
-    { ...rest, ref, id: fieldId, className: cx('isa-fieldset', className), 'aria-describedby': describedBy, 'aria-labelledby': tooltip ? `${fieldId}-legend` : rest['aria-labelledby'] },
+    { ...rest, ref, id: fieldId, className: cx('isa-fieldset', className), 'aria-describedby': cx(describedByProp, describedBy) || undefined, 'aria-labelledby': tooltip ? `${fieldId}-legend` : rest['aria-labelledby'] },
     tooltip
       ? h('legend', { className: 'isa-label isa-label-row' }, h('span', { id: `${fieldId}-legend` }, labelContent(legend, optional)), infoTooltip(tooltip, tooltipLabel, legend))
       : h('legend', { className: 'isa-label' }, labelContent(legend, optional)),
