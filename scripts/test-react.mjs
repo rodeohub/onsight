@@ -97,6 +97,8 @@ has(h(Drawer, { open: true, onClose() {}, title: 'Menu', side: 'start' }, 'Body'
 lacks(h(Drawer, { open: false, onClose() {}, title: 'Menu' }, 'Body'), 'Body');
 
 assert.equal(initials('Lena Maria Example'), 'LE'); assert.equal(initials('lena'), 'L'); assert.equal(initials(''), '');
+assert.equal(initials('ßen Öz'), 'SÖ'); assert.equal(initials('ß'), 'S'); assert.equal(initials('Juan de la Cruz'), 'JC');
+assert.equal(initials('𠮷田 太郎'), '𠮷太'); assert.equal(initials('😀 Lena'), '😀L'); assert.equal(initials('  '), '');
 eq(h(Avatar, { name: 'Lena Example' }), '<span class="isa-avatar" role="img" aria-label="Lena Example">LE</span>');
 eq(h(Avatar, { name: 'Lena Example', src: '/l.jpg', size: 'large', square: true }), '<span class="isa-avatar isa-avatar--large isa-avatar--square"><img loading="lazy" src="/l.jpg" alt="Lena Example"/></span>');
 eq(h(Avatar, { name: 'Lena Example', size: 'small', decorative: true }), '<span class="isa-avatar isa-avatar--small" aria-hidden="true">LE</span>');

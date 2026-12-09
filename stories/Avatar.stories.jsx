@@ -115,6 +115,23 @@ export const LongName = {
   },
 };
 
+// Initials are whole characters: "ß" uppercases to "SS" but gives one letter, and a character outside the BMP is not cut in half.
+export const UnicodeNames = {
+  render: () => (
+    <div style={row}>
+      <Avatar name="ßen Öz" size="large" />
+      <Avatar name="𠮷田 太郎" size="large" />
+      <Avatar name="😀 Lena" size="large" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('img', { name: 'ßen Öz' })).toHaveTextContent(/^SÖ$/);
+    await expect(canvas.getByRole('img', { name: '𠮷田 太郎' })).toHaveTextContent(/^𠮷太$/u);
+    await expect(canvas.getByRole('img', { name: '😀 Lena' })).toHaveTextContent(/^😀L$/u);
+  },
+};
+
 export const DarkMode = {
   globals: { mode: 'dark' },
   render: (args) => (
