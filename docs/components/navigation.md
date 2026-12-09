@@ -29,14 +29,16 @@ HTML: see `components/navigation.examples.html`.
 - `<a class="isa-skip-link" href="#main">Skip to content</a>` and `<main id="main" tabindex="-1">`. The `tabindex="-1"` lets the skip link move focus into main (React `Main` sets it).
 - `<header class="isa-header" data-isa-surface="brand">` with `isa-header__brand`, `<nav class="isa-header__nav" aria-label="Main">` holding `<ul class="isa-nav">`, `isa-header__actions`, and `<button class="isa-header__menu-button" aria-label="Menu" data-isa-dialog-open="menu-id">` that opens an `isa-drawer` containing the same links as `<ul class="isa-nav isa-nav--vertical">`. Put the drawer after the `<header>`, not inside it.
 - Links: `<a class="isa-nav__link" href="..." aria-current="page">` on the current page.
-- Icon buttons in the header (theme switch, search): `<button class="isa-header__button" aria-label="...">` inside `isa-header__actions`.
+- Icon buttons in the header (theme switch, search): `<button class="isa-header__button" aria-label="...">` inside `isa-header__actions`. They are 44px and never shrink.
+- Brand as the wide logo (`isa-wide-white.svg`): `<a class="isa-header__brand" href="/"><img src="..." alt="International Slackline Association, home"></a>`. Do not set the logo height: the header makes it 32px high below 640px and 40px from 640px, and adds the clear space (half the logo height: 16px and 20px) above, below and before it, and between it and the next item. The header is 64px high on phones and 80px from 640px with a logo; with a text brand it stays 64px. The brand link is at least 44px high.
+- A text action in the bar (sign in): it does not fit at 360px next to the logo, the theme switch and the menu button. Give it `isa-header__bar-action` (hidden below 768px) and put the same action in the drawer, in `<div class="isa-header__menu-actions">` after the links. The menu button then shows below 768px even when there are no links.
 - `<footer class="isa-footer">` with `<ul class="isa-footer__links">` and `<p class="isa-footer__note">`.
 
 React: `import { Header, Nav, Footer, SkipLink } from "@slacklineinternational/onsight/react"` (client components).
 
 | Component | Props |
 | --- | --- |
-| `Header` | `brand`, `brandHref`, `brandLabel`, `items` (`{ href, label, current }[]`), `linkAs`, `actions`, `navLabel`, `menuLabel`, `closeLabel` |
+| `Header` | `brand`, `brandHref`, `brandLabel`, `items` (`{ href, label, current }[]`), `linkAs`, `actions`, `menuActions` (text actions for the phone menu, under the links), `navLabel`, `menuLabel`, `closeLabel` |
 | `Nav` | `items`, `linkAs`, `vertical`, `aria-label` |
 | `Footer` | `links` (`{ href, label }[]`), `linkAs`, `note`, children (logo or extra content) |
 | `SkipLink` | `href` (default `#main`), children |
@@ -51,7 +53,7 @@ Links: default, hover, current page, focus. Menu: closed, open (Drawer).
 - The current page has `aria-current="page"` and is shown by more than color (bold and underline).
 - The switch between bar and menu is done in CSS, so it also works before scripts load and does not flicker.
 - The menu button has a name ("Menu"). The drawer closes when a link is followed, and returns focus to the menu button when closed.
-- If the brand is an image, give the brand link a name with `brandLabel` ("Sport Hub home").
+- If the brand is an image, give the brand link a name with `brandLabel` ("Sport Hub home"), or an `alt` on the image that names the link.
 - Focus rings are white inside the header (`data-isa-surface="brand"`). The menu drawer is outside the header, so it keeps the normal focus ring.
 
 ## 8. Example

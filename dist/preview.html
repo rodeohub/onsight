@@ -545,6 +545,40 @@ td.ondark{background:#151515}
     </nav>
   </div>
 </dialog>
+<h3>Header with the wide logo, a text action and the theme switch (360px: logo, theme switch and menu button; the text action moves into the menu)</h3>
+<!-- The logo is 32px high on phones and 40px from 640px; the header adds the clear space (half the logo height). Do not set the logo height yourself.
+     The text action carries isa-header__bar-action (hidden below 768px); the same action sits in the menu. -->
+<header class="isa-header" data-isa-surface="brand">
+  <a class="isa-header__brand" href="#"><img src="../assets/logos/isa-wide/isa-wide-white.svg" alt="International Slackline Association, home"></a>
+  <nav class="isa-header__nav" aria-label="Primary navigation (logo header)">
+    <ul class="isa-nav">
+      <li><a class="isa-nav__link" href="#" aria-current="page">Rankings</a></li>
+      <li><a class="isa-nav__link" href="#">Competitions</a></li>
+    </ul>
+  </nav>
+  <div class="isa-header__actions">
+    <button type="button" class="isa-button isa-button--secondary isa-button--small isa-header__bar-action">Sign in</button>
+    <button type="button" class="isa-header__button" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button type="button" class="isa-header__menu-button" aria-label="Site menu" data-isa-dialog-open="ex-menu-logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<dialog class="isa-drawer" id="ex-menu-logo" aria-labelledby="ex-menu-logo-title">
+  <div class="isa-drawer__header">
+    <h2 class="isa-drawer__title" id="ex-menu-logo-title">Menu</h2>
+    <button type="button" class="isa-button isa-button--ghost isa-button--icon" aria-label="Close" data-isa-dialog-close><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="isa-drawer__body">
+    <nav aria-label="Mobile navigation (logo header)">
+      <ul class="isa-nav isa-nav--vertical">
+        <li><a class="isa-nav__link" href="#" aria-current="page">Rankings</a></li>
+        <li><a class="isa-nav__link" href="#">Competitions</a></li>
+      </ul>
+    </nav>
+    <div class="isa-header__menu-actions">
+      <button type="button" class="isa-button isa-button--secondary">Sign in</button>
+    </div>
+  </div>
+</dialog>
 <h3>Navigation list on a light surface</h3>
 <nav aria-label="Section">
   <ul class="isa-nav">

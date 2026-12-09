@@ -69,8 +69,18 @@
   color: var(--isa-color-text-inverse);
   font-family: var(--isa-font-family-body);
 }
-.isa-header__brand { display: flex; align-items: center; margin-right: auto; color: inherit; text-decoration: none; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-2xl); font-weight: var(--isa-font-weight-bold); line-height: 1; }
-.isa-header__brand :is(img, svg) { display: block; height: var(--isa-space-10); width: auto; }
+/* The brand link is the touch target: 44px tall. The wide logo is 32px high on phones and 40px from 40rem (assets/logos/README.md: 32px minimum, clear space is half the logo height). */
+.isa-header { --isa-header-logo-height: var(--isa-space-8); }
+.isa-header__brand { display: flex; align-items: center; min-height: var(--isa-size-touch-target); margin-right: auto; color: inherit; text-decoration: none; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-2xl); font-weight: var(--isa-font-weight-bold); line-height: 1; }
+.isa-header__brand :is(img, svg) { display: block; height: var(--isa-header-logo-height); width: auto; }
+/* With a logo: clear space (half the logo height) above, below and at the start, and between the logo and the next item. */
+.isa-header:has(.isa-header__brand :is(img, svg)) {
+  --isa-header-logo-clear: calc(var(--isa-header-logo-height) / 2);
+  gap: var(--isa-header-logo-clear);
+  /* The 44px link is taller than the logo: its spare height counts as clear space too. */
+  padding-block: calc(var(--isa-header-logo-clear) - (var(--isa-size-touch-target) - var(--isa-header-logo-height)) / 2);
+  padding-inline-start: max(var(--isa-space-4), var(--isa-header-logo-clear));
+}
 .isa-header__brand:focus-visible,
 .isa-header__button:focus-visible,
 .isa-header__menu-button:focus-visible {
@@ -79,7 +89,7 @@
   border-radius: var(--isa-radius-sm);
 }
 .isa-header__nav { display: none; }
-.isa-header__actions { display: flex; align-items: center; gap: var(--isa-space-2); }
+.isa-header__actions { display: flex; flex-shrink: 0; align-items: center; gap: var(--isa-space-2); }
 .isa-header .isa-header__nav .isa-nav__link { color: var(--isa-color-text-inverse); }
 .isa-header .isa-header__nav .isa-nav__link:hover,
 .isa-header .isa-header__nav .isa-nav__link[aria-current="page"] { background-color: var(--isa-color-surface-brand-strong); color: var(--isa-color-text-inverse); }
@@ -90,8 +100,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: var(--isa-size-touch-target);
+  min-width: var(--isa-size-touch-target);
   height: var(--isa-size-touch-target);
+  min-height: var(--isa-size-touch-target);
   padding: 0;
   border: 0;
   border-radius: var(--isa-radius-md);
@@ -106,9 +119,23 @@
 /* Pressed (the theme switch when dark is on): a white ring, 3:1 or more against the header, so it differs from hover. */
 .isa-header__button[aria-pressed="true"] { background-color: var(--isa-color-surface-brand-strong); box-shadow: inset 0 0 0 var(--isa-border-width-thick) var(--isa-color-text-inverse); }
 .isa-header__button:disabled { background: none; box-shadow: none; color: var(--isa-color-action-disabled-fg); cursor: not-allowed; }
+/* Below 48rem a text action (a button with a label) does not fit next to the logo, the theme switch and the menu button at 360px: it is hidden in the bar, so put the same action in the menu (isa-header__menu-actions). */
+@media (max-width: 47.99rem) {
+  .isa-header .isa-header__bar-action { display: none; }
+}
+.isa-header__menu-actions { display: flex; flex-direction: column; gap: var(--isa-space-3); margin-top: var(--isa-space-4); }
+/* Very narrow phones (320px): the logo, the theme switch and the menu button need the space of the gap. */
+@media (max-width: 22.5rem) {
+  .isa-header:has(.isa-header__brand :is(img, svg)) { gap: var(--isa-space-2); }
+}
+/* From breakpoint.md (40rem): the wide logo is 40px high, its clear space 20px. */
+@media (min-width: 40rem) {
+  .isa-header { --isa-header-logo-height: var(--isa-space-10); }
+}
 /* From breakpoint.md (48rem): links in the bar, no menu button. */
 @media (min-width: 48rem) {
   .isa-header { padding-inline: var(--isa-space-6); }
+  .isa-header:has(.isa-header__brand :is(img, svg)) { padding-inline-start: max(var(--isa-space-6), var(--isa-header-logo-clear)); }
   .isa-header__nav { display: block; }
   .isa-header__menu-button { display: none; }
 }

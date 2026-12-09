@@ -113,6 +113,10 @@ eq(h(Avatar, { name: 'Lena Example', size: 'small', decorative: true }), '<span 
 const items = [{ href: '/', label: 'Home' }, { href: '/rankings', label: 'Rankings', current: true }];
 eq(h(Nav, { items, 'aria-label': 'Main' }), '<nav aria-label="Main"><ul class="isa-nav"><li><a class="isa-nav__link" href="/">Home</a></li><li><a class="isa-nav__link" href="/rankings" aria-current="page">Rankings</a></li></ul></nav>');
 const header = render(h(Header, { brand: 'Sport Hub', items, actions: h(Button, { variant: 'secondary', size: 'small' }, 'Sign in') }));
+const menuHeader = render(h(Header, { brand: 'Sport Hub', items, menuActions: h(Button, { variant: 'secondary' }, 'Sign in') }));
+assert.ok(menuHeader.includes('aria-label="Menu"'), 'Header: menu button with menuActions');
+const actionOnly = render(h(Header, { brand: 'Sport Hub', menuActions: h(Button, null, 'Sign in') }));
+assert.ok(actionOnly.includes('class="isa-header__menu-button"'), 'Header: menuActions alone still gets a menu button');
 for (const part of ['<header class="isa-header" data-isa-surface="brand">', '<a class="isa-header__brand" href="/">Sport Hub</a>', '<nav aria-label="Main" class="isa-header__nav">', 'class="isa-header__menu-button" aria-label="Menu" aria-haspopup="dialog"', '<dialog class="isa-drawer"', 'Sign in</button>']) assert.ok(header.includes(part), `Header: missing ${part} in ${header}`);
 eq(h(Footer, { links: [{ href: '/faq', label: 'FAQ' }], note: 'ISA' }), '<footer class="isa-footer"><nav aria-label="Footer"><ul class="isa-footer__links"><li><a href="/faq">FAQ</a></li></ul></nav><p class="isa-footer__note">ISA</p></footer>');
 eq(h(SkipLink, null), '<a class="isa-skip-link" href="#main">Skip to content</a>');

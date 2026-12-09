@@ -27,9 +27,10 @@ export function Nav({ items, linkAs = 'a', vertical = false, onItemClick, classN
 }
 
 // Brand bar with the main navigation. Below 768px the links move into a drawer behind a menu button.
-export function Header({ brand, brandHref = '/', brandLabel, items = [], linkAs = 'a', actions, navLabel = 'Main', menuLabel = 'Menu', closeLabel = 'Close', className, ...rest }) {
+export function Header({ brand, brandHref = '/', brandLabel, items = [], linkAs = 'a', actions, menuActions, navLabel = 'Main', menuLabel = 'Menu', closeLabel = 'Close', className, ...rest }) {
   const [open, setOpen] = useState(false);
   const hasNav = items.length > 0;
+  const hasMenu = hasNav || Boolean(menuActions);
   // The drawer is a sibling of the header, not a child: inside the brand surface it would get the white focus ring.
   return h(
     Fragment,
@@ -43,11 +44,16 @@ export function Header({ brand, brandHref = '/', brandLabel, items = [], linkAs 
         'div',
         { className: 'isa-header__actions' },
         actions,
-        hasNav ? h('button', { type: 'button', className: 'isa-header__menu-button', 'aria-label': menuLabel, 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }, menuIcon) : null,
+        hasMenu ? h('button', { type: 'button', className: 'isa-header__menu-button', 'aria-label': menuLabel, 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }, menuIcon) : null,
       ),
     ),
-    hasNav
-      ? h(Drawer, { open, onClose: () => setOpen(false), title: menuLabel, closeLabel }, h(Nav, { items, linkAs, vertical: true, 'aria-label': navLabel, onItemClick: () => setOpen(false) }))
+    hasMenu
+      ? h(
+          Drawer,
+          { open, onClose: () => setOpen(false), title: menuLabel, closeLabel },
+          hasNav ? h(Nav, { items, linkAs, vertical: true, 'aria-label': navLabel, onItemClick: () => setOpen(false) }) : null,
+          menuActions ? h('div', { className: 'isa-header__menu-actions' }, menuActions) : null,
+        )
       : null,
   );
 }
