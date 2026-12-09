@@ -33,6 +33,8 @@ React: `import { Drawer } from "@slacklineinternational/onsight/react"` (a clien
 ## 6. States
 Closed, open.
 
+Long words: a word or URL without spaces in the title or body wraps (`overflow-wrap: anywhere`), so the close button stays inside the panel at 44px.
+
 ## 7. Accessibility
 Same as Dialog: focus stays inside, Escape closes, the page behind is inert and does not scroll, focus returns to the opener. The title names the drawer. Close the drawer when a navigation link inside it is followed.
 

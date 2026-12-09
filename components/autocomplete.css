@@ -36,6 +36,7 @@
   padding: var(--isa-space-2) var(--isa-space-3);
   border-radius: var(--isa-radius-sm);
   color: var(--isa-color-text-default);
+  overflow-wrap: anywhere;
 }
 .isa-autocomplete__option { cursor: pointer; }
 .isa-autocomplete__option[hidden] { display: none; }

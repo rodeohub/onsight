@@ -156,3 +156,18 @@ export const ClosedWithEscape = {
 };
 
 export const DarkMode = { globals: { mode: 'dark' }, play: show };
+
+// ISA-108: a word or URL without spaces wraps inside the bubble, which stays on screen.
+export const LongWord = {
+  args: { content: 'Reference: SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345' },
+  parameters: { headroom: '12rem' },
+  play: async ({ canvasElement, args }) => {
+    const { bubble } = await tabToTooltip(canvasElement, args.label);
+    const page = document.documentElement;
+    await expect(bubble.getBoundingClientRect().left).toBeGreaterThanOrEqual(0);
+    await expect(bubble.getBoundingClientRect().right).toBeLessThanOrEqual(page.clientWidth);
+    await expect(bubble.scrollWidth).toBeLessThanOrEqual(bubble.clientWidth);
+    await expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+  },
+};
+export const LongWordDarkMode = { ...LongWord, globals: { mode: 'dark' } };

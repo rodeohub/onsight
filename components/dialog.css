@@ -33,8 +33,11 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
   gap: var(--isa-space-3);
   padding: var(--isa-space-4) var(--isa-space-4) 0 var(--isa-space-6);
 }
+.isa-dialog__header > .isa-button { flex-shrink: 0; } /* the close button keeps its 44px, whatever the title does */
 .isa-dialog__title {
   flex: 1;
+  min-width: 0; /* a flex item is as wide as its longest word unless told otherwise */
+  overflow-wrap: anywhere; /* long words and URLs wrap instead of pushing the close button out */
   margin: 0;
   padding-top: var(--isa-space-2);
   color: var(--isa-color-text-default);
@@ -48,6 +51,7 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
   min-height: 0;
   padding: var(--isa-space-4) var(--isa-space-6) var(--isa-space-6);
   overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 .isa-dialog__body > :first-child { margin-top: 0; }
 .isa-dialog__body > :last-child { margin-bottom: 0; }

@@ -1,7 +1,7 @@
 /* Breadcrumbs. Docs: docs/components/breadcrumbs.md. */
 .isa-breadcrumbs { font-family: var(--isa-font-family-body); font-size: var(--isa-font-size-sm); line-height: var(--isa-font-line-height-snug); }
 .isa-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
-.isa-breadcrumbs li { display: inline-flex; align-items: center; min-height: var(--isa-size-touch-target); color: var(--isa-color-text-default); }
+.isa-breadcrumbs li { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; min-height: var(--isa-size-touch-target); color: var(--isa-color-text-default); }
 /* Separator: a small chevron drawn with borders, hidden from screen readers by being CSS only. */
 .isa-breadcrumbs li + li::before {
   content: "";

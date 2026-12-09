@@ -42,6 +42,8 @@ Stack: the region is at most 40% of the screen high and scrolls (`overflow-y: au
 
 Focus after close: closing with the close button moves focus to the close button of the next toast, or the previous one if it was the last. With no toast left, focus returns to the page element that had focus before it entered the toasts, if it is still in the page; otherwise focus is left where the browser puts it. A toast that leaves by its timer never had focus, so nothing moves.
 
+Long words: a word or URL without spaces wraps inside the toast border.
+
 ## 7. Accessibility
 - The toasts live in one region with `aria-live="polite"`, so screen readers read each message when it appears without moving focus. Errors use `role="alert"` and are read at once.
 - Errors stay until closed. Other toasts stay at least 6 seconds and pause on hover and focus (WCAG 2.2.1 Timing Adjustable). Longer messages need a longer `duration`.

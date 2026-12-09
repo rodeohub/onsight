@@ -62,7 +62,6 @@ export const WithTitle = {
   args: { initial: [{ ...success, title: 'Saved' }, danger] },
   play: shows(2),
 };
-// Known issue: the reference without spaces spills out of the toast at 360px.
 export const LongText = {
   args: {
     initial: [{
@@ -71,7 +70,12 @@ export const LongText = {
       message: 'Complete your athlete profile, upload your insurance document and confirm your disciplines before the deadline, otherwise your place goes to the next person on the waiting list. Reference: EXAMPLEREFERENCEWITHOUTSPACES0000000001.',
     }],
   },
-  play: shows(1),
+  play: async (context) => {
+    await shows(1)(context);
+    const toast = parts(context.canvasElement).toasts()[0];
+    await expect(toast.querySelector('.isa-toast__body').scrollWidth).toBeLessThanOrEqual(toast.querySelector('.isa-toast__body').clientWidth);
+    await expect(toast.scrollWidth).toBeLessThanOrEqual(toast.clientWidth);
+  },
 };
 export const Stacked = {
   args: { initial: all },
@@ -218,3 +222,19 @@ export const FocusAfterClose = {
 };
 
 export const DarkMode = { args: { initial: all }, globals: { mode: 'dark' }, play: shows(4) };
+
+// ISA-108: a word or URL without spaces wraps inside the border.
+const longWord = 'SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345';
+const longWordPlay = async (context) => {
+  await shows(1)(context);
+  const toast = parts(context.canvasElement).toasts()[0];
+  const body = toast.querySelector('.isa-toast__body');
+  await expect(body.scrollWidth).toBeLessThanOrEqual(body.clientWidth);
+  await expect(toast.scrollWidth).toBeLessThanOrEqual(toast.clientWidth);
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+};
+export const LongWord = {
+  args: { initial: [{ variant: 'danger', title: longWord, message: `https://example.com/${longWord}` }] },
+  play: longWordPlay,
+};
+export const LongWordDarkMode = { ...LongWord, globals: { mode: 'dark' } };

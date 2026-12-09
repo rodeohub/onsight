@@ -37,6 +37,8 @@ The content is only rendered while the dialog is open.
 ## 6. States
 Closed, open. On phones (below 640px) the footer buttons are full width, main action on top.
 
+Long words: a word or URL without spaces in the title or body wraps (`overflow-wrap: anywhere`), so the close button stays inside the panel at 44px.
+
 ## 7. Accessibility
 - The native `<dialog>` keeps focus inside, closes on Escape, makes the page behind inert and returns focus to the button that opened it.
 - The title names the dialog (`aria-labelledby`). Write it as the question or task ("Withdraw from Swiss Highline Open?").
