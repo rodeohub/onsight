@@ -79,6 +79,17 @@
     <label class="isa-check"><input type="checkbox"> <span>Speed Highline</span></label>
     <label class="isa-check"><input type="checkbox" disabled> <span>Rigging (not offered at this event)</span></label>
   </fieldset>
+  <!-- Disabled fieldset: the legend dims like the options; the info button in the first legend stays enabled. -->
+  <fieldset class="isa-fieldset" disabled aria-labelledby="ex-dis-legend">
+    <legend class="isa-label isa-label-row"><span id="ex-dis-legend">Disciplines</span>
+      <span class="isa-tooltip">
+        <button type="button" class="isa-button isa-button--ghost isa-button--icon isa-button--small" aria-label="About disciplines" aria-describedby="ex-dis-tip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+        <span class="isa-tooltip__content" role="tooltip" id="ex-dis-tip">Each discipline has its own ranking.</span>
+      </span>
+    </legend>
+    <label class="isa-check"><input type="checkbox" checked> <span>Speed Highline</span></label>
+    <label class="isa-check"><input type="checkbox"> <span>Trickline</span></label>
+  </fieldset>
   <!-- Fieldset with a tooltip: the legend is the row, and aria-labelledby names the group by the legend text only. -->
   <fieldset class="isa-fieldset" aria-labelledby="ex-format-legend">
     <legend class="isa-label isa-label-row"><span id="ex-format-legend">Format</span>

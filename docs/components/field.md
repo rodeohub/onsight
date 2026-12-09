@@ -42,7 +42,7 @@ HTML classes:
 | `isa-select` | `<span>` wrapped around a native `<select>` |
 | `isa-check` | `<label>` wrapped around a checkbox or radio and its text |
 | `isa-fieldset` | `<fieldset>` with a `<legend class="isa-label">` |
-| `isa-label-row` | a `<div>` around the label and an info [Tooltip](tooltip.md), so the button sits beside the label (a `<label>` may hold only its control). In a fieldset, put the class on the `<legend>` itself, wrap the legend text in a `<span id>` and name the fieldset with `aria-labelledby` pointing to that span |
+| `isa-label-row` | a `<div>` around the label and an info [Tooltip](tooltip.md), so the button sits beside the label (a `<label>` may hold only its control). In a fieldset, put the class on the `<legend>` itself, wrap the legend text in a `<span id>` and name the fieldset with `aria-labelledby` pointing to that span. The button follows the last word of the legend, also when it wraps. On a `<fieldset disabled>` the legend dims like the options, and the info button keeps working (HTML does not disable controls in the first legend) |
 
 React: `import { TextField, TextArea, SelectField, FileField, Checkbox, Radio, Fieldset } from "@slacklineinternational/onsight/react"`.
 
