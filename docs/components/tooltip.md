@@ -33,6 +33,8 @@ React: `import { Tooltip } from "@slacklineinternational/onsight/react"` (a clie
 ## 6. States
 Hidden; shown on hover and on keyboard focus; closed with Escape until the pointer or focus leaves.
 
+Long words: a word or URL without spaces wraps inside the bubble.
+
 ## 7. Accessibility
 - The trigger must be focusable (a button or link), so keyboard and touch users can open the tooltip. On touch screens a tap on the info button shows it.
 - The tooltip text is linked with `aria-describedby`, so screen readers read it after the control's name. The info button needs its own name that says what the hint is about ("About contest size").

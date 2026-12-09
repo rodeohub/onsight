@@ -19,12 +19,13 @@
 .isa-empty > svg { width: var(--isa-space-10); height: var(--isa-space-10); color: var(--isa-color-text-muted); }
 .isa-empty__title {
   margin: 0;
+  overflow-wrap: anywhere; /* long words and URLs wrap inside the frame */
   font-family: var(--isa-font-family-heading);
   font-size: var(--isa-font-size-2xl);
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; color: var(--isa-color-text-muted); }
+.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; overflow-wrap: anywhere; color: var(--isa-color-text-muted); }
 .isa-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--isa-space-3); margin-top: var(--isa-space-2); }
 /* Inside a table area or card: no frame of its own. */
 .isa-empty--plain { border: 0; background: none; }

@@ -39,7 +39,7 @@
   line-height: var(--isa-font-line-height-normal);
 }
 .isa-alert > svg { width: 1.25em; height: 1.25em; flex-shrink: 0; margin-top: 0.125em; }
-.isa-alert__body { flex: 1; min-width: 0; }
+.isa-alert__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .isa-alert__body > :first-child { margin-top: 0; }
 .isa-alert__body > :last-child { margin-bottom: 0; }
 .isa-alert__title { display: block; font-weight: var(--isa-font-weight-bold); }
@@ -87,6 +87,7 @@
   padding: var(--isa-space-2) var(--isa-space-3);
   border-radius: var(--isa-radius-sm);
   color: var(--isa-color-text-default);
+  overflow-wrap: anywhere;
 }
 .isa-autocomplete__option { cursor: pointer; }
 .isa-autocomplete__option[hidden] { display: none; }
@@ -181,7 +182,7 @@
 /* Breadcrumbs. Docs: docs/components/breadcrumbs.md. */
 .isa-breadcrumbs { font-family: var(--isa-font-family-body); font-size: var(--isa-font-size-sm); line-height: var(--isa-font-line-height-snug); }
 .isa-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
-.isa-breadcrumbs li { display: inline-flex; align-items: center; min-height: var(--isa-size-touch-target); color: var(--isa-color-text-default); }
+.isa-breadcrumbs li { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; min-height: var(--isa-size-touch-target); color: var(--isa-color-text-default); }
 /* Separator: a small chevron drawn with borders, hidden from screen readers by being CSS only. */
 .isa-breadcrumbs li + li::before {
   content: "";
@@ -364,6 +365,7 @@
   flex-direction: column;
   gap: var(--isa-space-2);
   min-width: 0;
+  overflow-wrap: anywhere; /* long words and URLs in the title and text wrap inside the card */
   padding: var(--isa-space-4);
   font-size: var(--isa-font-size-md);
   line-height: var(--isa-font-line-height-normal);
@@ -453,8 +455,11 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
   gap: var(--isa-space-3);
   padding: var(--isa-space-4) var(--isa-space-4) 0 var(--isa-space-6);
 }
+.isa-dialog__header > .isa-button { flex-shrink: 0; } /* the close button keeps its 44px, whatever the title does */
 .isa-dialog__title {
   flex: 1;
+  min-width: 0; /* a flex item is as wide as its longest word unless told otherwise */
+  overflow-wrap: anywhere; /* long words and URLs wrap instead of pushing the close button out */
   margin: 0;
   padding-top: var(--isa-space-2);
   color: var(--isa-color-text-default);
@@ -468,6 +473,7 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
   min-height: 0;
   padding: var(--isa-space-4) var(--isa-space-6) var(--isa-space-6);
   overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 .isa-dialog__body > :first-child { margin-top: 0; }
 .isa-dialog__body > :last-child { margin-bottom: 0; }
@@ -518,15 +524,18 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
   padding: var(--isa-space-3) var(--isa-space-3) var(--isa-space-3) var(--isa-space-5);
   border-bottom: var(--isa-border-width-thin) solid var(--isa-color-border-default);
 }
+.isa-drawer__header > .isa-button { flex-shrink: 0; } /* the close button keeps its 44px, whatever the title does */
 .isa-drawer__title {
   flex: 1;
+  min-width: 0; /* a flex item is as wide as its longest word unless told otherwise */
+  overflow-wrap: anywhere; /* long words and URLs wrap instead of pushing the close button out */
   margin: 0;
   font-family: var(--isa-font-family-heading);
   font-size: var(--isa-font-size-xl);
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-drawer__body { flex: 1; min-height: 0; padding: var(--isa-space-4) var(--isa-space-5); overflow-y: auto; }
+.isa-drawer__body { flex: 1; min-height: 0; padding: var(--isa-space-4) var(--isa-space-5); overflow-y: auto; overflow-wrap: anywhere; }
 
 /* Empty state. Docs: docs/components/empty.md. */
 .isa-empty {
@@ -549,12 +558,13 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
 .isa-empty > svg { width: var(--isa-space-10); height: var(--isa-space-10); color: var(--isa-color-text-muted); }
 .isa-empty__title {
   margin: 0;
+  overflow-wrap: anywhere; /* long words and URLs wrap inside the frame */
   font-family: var(--isa-font-family-heading);
   font-size: var(--isa-font-size-2xl);
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; color: var(--isa-color-text-muted); }
+.isa-empty__text { max-width: var(--isa-empty-size-max); margin: 0; overflow-wrap: anywhere; color: var(--isa-color-text-muted); }
 .isa-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--isa-space-3); margin-top: var(--isa-space-2); }
 /* Inside a table area or card: no frame of its own. */
 .isa-empty--plain { border: 0; background: none; }
@@ -940,8 +950,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 @media (min-width: 48rem) { .isa-container, .isa-main { padding-inline: var(--isa-space-8); } }
 /* Page title block: one h1 per page, optional lead text. */
 .isa-page-title { display: flex; flex-direction: column; gap: var(--isa-space-2); }
-.isa-page-title h1 { margin: 0; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-4xl); font-weight: var(--isa-font-weight-bold); line-height: var(--isa-font-line-height-tight); }
-.isa-page-title p { max-width: var(--isa-size-content-narrow); margin: 0; color: var(--isa-color-text-muted); font-size: var(--isa-font-size-lg); line-height: var(--isa-font-line-height-normal); }
+.isa-page-title h1 { margin: 0; overflow-wrap: anywhere; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-4xl); font-weight: var(--isa-font-weight-bold); line-height: var(--isa-font-line-height-tight); }
+.isa-page-title p { max-width: var(--isa-size-content-narrow); margin: 0; overflow-wrap: anywhere; color: var(--isa-color-text-muted); font-size: var(--isa-font-size-lg); line-height: var(--isa-font-line-height-normal); }
 @media (min-width: 48rem) { .isa-page-title h1 { font-size: var(--isa-font-size-5xl); } }
 /* Hero image: wide picture under the title. The caption sits below it, never on top. */
 .isa-hero { margin: 0; }
@@ -1361,7 +1371,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-toast--warning { --_bg: var(--isa-color-status-warning-bg); --_fg: var(--isa-color-status-warning-fg); }
 .isa-toast--danger { --_bg: var(--isa-color-status-danger-bg); --_fg: var(--isa-color-status-danger-fg); }
 .isa-toast > svg { width: 1.25em; height: 1.25em; flex-shrink: 0; margin-top: 0.125em; }
-.isa-toast__body { flex: 1; min-width: 0; padding: 0; }
+.isa-toast__body { flex: 1; min-width: 0; padding: 0; overflow-wrap: anywhere; } /* long words and URLs wrap inside the border */
 .isa-toast__title { display: block; font-weight: var(--isa-font-weight-bold); }
 .isa-toast__close {
   appearance: none;
@@ -1416,6 +1426,7 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   text-align: left;
   text-transform: none;
   white-space: normal;
+  overflow-wrap: anywhere; /* long words and URLs wrap inside the bubble */
   /* --isa-tooltip-shift is set by isa.js / the React Tooltip to keep the tooltip inside the screen. */
   transform: translateX(calc(-50% + var(--isa-tooltip-shift, 0px)));
   /* display, not visibility: a hidden bubble must take no space, or it widens narrow pages.

@@ -43,7 +43,7 @@
 .isa-toast--warning { --_bg: var(--isa-color-status-warning-bg); --_fg: var(--isa-color-status-warning-fg); }
 .isa-toast--danger { --_bg: var(--isa-color-status-danger-bg); --_fg: var(--isa-color-status-danger-fg); }
 .isa-toast > svg { width: 1.25em; height: 1.25em; flex-shrink: 0; margin-top: 0.125em; }
-.isa-toast__body { flex: 1; min-width: 0; padding: 0; }
+.isa-toast__body { flex: 1; min-width: 0; padding: 0; overflow-wrap: anywhere; } /* long words and URLs wrap inside the border */
 .isa-toast__title { display: block; font-weight: var(--isa-font-weight-bold); }
 .isa-toast__close {
   appearance: none;

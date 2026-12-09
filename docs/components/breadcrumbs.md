@@ -31,6 +31,8 @@ React: `import { Breadcrumbs } from "@slacklineinternational/onsight/react"`.
 ## 6. States
 Link: default, hover, focus. Current page: no states.
 
+Long words: a label without spaces wraps inside its item instead of widening the page.
+
 ## 7. Accessibility
 - It is a `<nav>` with a name and an ordered list, so screen readers announce "Breadcrumb, list, 4 items".
 - The current page has `aria-current="page"`.

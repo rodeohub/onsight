@@ -23,8 +23,8 @@
 @media (min-width: 48rem) { .isa-container, .isa-main { padding-inline: var(--isa-space-8); } }
 /* Page title block: one h1 per page, optional lead text. */
 .isa-page-title { display: flex; flex-direction: column; gap: var(--isa-space-2); }
-.isa-page-title h1 { margin: 0; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-4xl); font-weight: var(--isa-font-weight-bold); line-height: var(--isa-font-line-height-tight); }
-.isa-page-title p { max-width: var(--isa-size-content-narrow); margin: 0; color: var(--isa-color-text-muted); font-size: var(--isa-font-size-lg); line-height: var(--isa-font-line-height-normal); }
+.isa-page-title h1 { margin: 0; overflow-wrap: anywhere; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-4xl); font-weight: var(--isa-font-weight-bold); line-height: var(--isa-font-line-height-tight); }
+.isa-page-title p { max-width: var(--isa-size-content-narrow); margin: 0; overflow-wrap: anywhere; color: var(--isa-color-text-muted); font-size: var(--isa-font-size-lg); line-height: var(--isa-font-line-height-normal); }
 @media (min-width: 48rem) { .isa-page-title h1 { font-size: var(--isa-font-size-5xl); } }
 /* Hero image: wide picture under the title. The caption sits below it, never on top. */
 .isa-hero { margin: 0; }
