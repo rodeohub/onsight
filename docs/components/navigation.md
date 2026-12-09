@@ -27,7 +27,7 @@ Header: brand link, navigation list (from 768px), actions, menu button (below 76
 ## 5. API
 HTML: see `components/navigation.examples.html`.
 - `<a class="isa-skip-link" href="#main">Skip to content</a>` and `<main id="main">`.
-- `<header class="isa-header" data-isa-surface="brand">` with `isa-header__brand`, `<nav class="isa-header__nav" aria-label="Main">` holding `<ul class="isa-nav">`, `isa-header__actions`, and `<button class="isa-header__menu-button" aria-label="Menu" data-isa-dialog-open="menu-id">` that opens an `isa-drawer` containing the same links as `<ul class="isa-nav isa-nav--vertical">`.
+- `<header class="isa-header" data-isa-surface="brand">` with `isa-header__brand`, `<nav class="isa-header__nav" aria-label="Main">` holding `<ul class="isa-nav">`, `isa-header__actions`, and `<button class="isa-header__menu-button" aria-label="Menu" data-isa-dialog-open="menu-id">` that opens an `isa-drawer` containing the same links as `<ul class="isa-nav isa-nav--vertical">`. Put the drawer after the `<header>`, not inside it.
 - Links: `<a class="isa-nav__link" href="..." aria-current="page">` on the current page.
 - Icon buttons in the header (theme switch, search): `<button class="isa-header__button" aria-label="...">` inside `isa-header__actions`.
 - `<footer class="isa-footer">` with `<ul class="isa-footer__links">` and `<p class="isa-footer__note">`.
@@ -52,7 +52,7 @@ Links: default, hover, current page, focus. Menu: closed, open (Drawer).
 - The switch between bar and menu is done in CSS, so it also works before scripts load and does not flicker.
 - The menu button has a name ("Menu"). The drawer closes when a link is followed, and returns focus to the menu button when closed.
 - If the brand is an image, give the brand link a name with `brandLabel` ("Sport Hub home").
-- Focus rings are white inside the header (`data-isa-surface="brand"`).
+- Focus rings are white inside the header (`data-isa-surface="brand"`). The menu drawer is outside the header, so it keeps the normal focus ring.
 
 ## 8. Example
 ```jsx

@@ -33,7 +33,8 @@ export function Pagination({ page, pageCount, onPageChange, getHref, linkAs = 'a
   const item = (target, props, children, key) => {
     const disabled = target < 1 || target > total;
     if (getHref && !disabled) return h('li', { key }, h(linkAs, { ...props, className: 'isa-pagination__item', href: getHref(target) }, children));
-    if (getHref) return h('li', { key }, h('span', { ...props, className: 'isa-pagination__item', 'aria-disabled': true }, children));
+    // A span needs a role to carry a name: a disabled link, without a URL and not focusable.
+    if (getHref) return h('li', { key }, h('span', { ...props, role: 'link', className: 'isa-pagination__item', 'aria-disabled': true }, children));
     return h('li', { key }, h('button', { ...props, type: 'button', className: 'isa-pagination__item', disabled: disabled || undefined, onClick: () => onPageChange && onPageChange(target) }, children));
   };
   return h(
