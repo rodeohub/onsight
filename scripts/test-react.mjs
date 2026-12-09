@@ -107,6 +107,7 @@ assert.equal(initials('ßen Öz'), 'SÖ'); assert.equal(initials('ß'), 'S'); as
 assert.equal(initials('𠮷田 太郎'), '𠮷太'); assert.equal(initials('😀 Lena'), '😀L'); assert.equal(initials('  '), '');
 eq(h(Avatar, { name: 'Lena Example' }), '<span class="isa-avatar" role="img" aria-label="Lena Example">LE</span>');
 eq(h(Avatar, { name: 'Lena Example', src: '/l.jpg', size: 'large', square: true }), '<span class="isa-avatar isa-avatar--large isa-avatar--square"><img loading="lazy" src="/l.jpg" alt="Lena Example"/></span>');
+eq(h(Avatar, { name: 'Lena Example', src: '/l.jpg', imgProps: { onError() {}, ref() {}, className: 'p' } }), '<span class="isa-avatar"><img loading="lazy" class="p" src="/l.jpg" alt="Lena Example"/></span>');
 eq(h(Avatar, { name: 'Lena Example', size: 'small', decorative: true }), '<span class="isa-avatar isa-avatar--small" aria-hidden="true">LE</span>');
 
 const items = [{ href: '/', label: 'Home' }, { href: '/rankings', label: 'Rankings', current: true }];

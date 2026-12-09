@@ -1,8 +1,11 @@
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { Avatar } from '../react/index.js';
 
 // A plain gray silhouette drawn inline: no network and no real person. Its colors are picture content, not UI colors.
 const photo = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='silver'/><circle cx='60' cy='46' r='24' fill='dimgray'/><path d='M16 120c0-28 20-44 44-44s44 16 44 44z' fill='dimgray'/></svg>";
+
+// Not a valid image, so the browser fires an error without any network request.
+const brokenPhoto = 'data:image/png;base64,AAAA';
 
 const sizes = [['small', 32], ['medium', 48], ['large', 80], ['xlarge', 120]];
 const longName = 'Maximiliana Alexandra Of The Very Long Example Family';
@@ -59,6 +62,28 @@ export const OneWordName = {
   args: { name: 'Example', size: 'large' },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('img', { name: 'Example' })).toHaveTextContent(/^E$/);
+  },
+};
+
+// A photo that fails to load falls back to the initials, with the same accessible name as the no-src case.
+export const BrokenImage = {
+  args: { src: brokenPhoto, size: 'large' },
+  render: (args) => (
+    <div style={row}>
+      <Avatar {...args} />
+      <Avatar {...args} src={undefined} />
+      <p style={named}><Avatar {...args} size="small" decorative /> Lena Example</p>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(canvasElement.querySelector('img')).toBeNull());
+    await expect(canvas.getAllByRole('img', { name: 'Lena Example' })).toHaveLength(2);
+    for (const avatar of canvas.getAllByRole('img', { name: 'Lena Example' })) {
+      await expect(avatar.tagName).toBe('SPAN');
+      await expect(avatar).toHaveTextContent(/^LE$/);
+    }
+    await expect(canvasElement.querySelector('p .isa-avatar')).toHaveAttribute('aria-hidden', 'true');
   },
 };
 
