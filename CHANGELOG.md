@@ -5,6 +5,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 ## Unreleased
 - Fix: the skip link now moves focus to `<main>`. React `Main` sets `tabIndex={-1}`; in plain HTML add `tabindex="-1"` to `<main id="main">`. The ring on main itself is hidden, since only the skip link focuses it.
 - Fix: the skip link is at least 44px high and shows the Onsight focus ring (`border.focus`), not the browser default.
+- Fix: React `Fieldset` now merges a project's own `aria-describedby` with its help and error ids, as the other form fields do. Before, it replaced the project's value.
 
 ## 0.25.1 (2026-12-09)
 - Fix: a Drawer placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode.
