@@ -38,7 +38,7 @@ If Chromium is missing: `npx playwright install chromium`. A failure here is a f
        console.log(errors);
 
    Find elements by role and name, as a person would. Calling functions inside `isa.js` does not prove the user path.
-4. Check what tests cannot judge: focus ring visible on each stop, text not clipped or overlapping, touch targets at least 44px (including invisible hit areas), long text.
+4. Check what tests cannot judge: focus ring visible on each stop, text not clipped or overlapping, touch targets 44px on one side (width or height) and at least 36px on the other, at least 8px between targets (including invisible hit areas), long text.
 
 ## Evidence
 Report what you did, what you saw, and the screenshot paths. Say what you did not check. Screenshots prove this change once; do not commit them.
