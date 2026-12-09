@@ -3,8 +3,11 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- Fix: in React Pagination with `getHref`, the disabled Previous or Next now has `role="link"`, so its name is valid for screen readers.
+- Fix: the focus ring in the React Header's phone menu is now visible in light mode. The drawer now renders after `<header>`, not inside it, so project CSS or event handlers on the header no longer reach it.
 - Dev only: Storybook stories for Avatar, Dialog, Drawer, EmptyState, Spinner, Theme, Toast and Tooltip.
 - Dev only: Storybook stories for TextArea, SelectField, Checkbox, Radio and Fieldset, with keyboard, pointer and 44px touch target tests.
+- Dev only: Storybook stories for Navigation, Header, Footer, Breadcrumbs, Pagination, Tabs, Page and Filters.
 
 ## 0.24.0 (2026-12-04)
 - New: alpha primitives for overlay and shadow colors. `overlay.backdrop` and `shadow.md`/`shadow.lg` now reference alpha primitives with the same resolved values.

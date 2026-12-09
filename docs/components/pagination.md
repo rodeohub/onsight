@@ -18,7 +18,7 @@ Previous, page numbers (first, last, the current page and its neighbours, gaps s
 `text.default`, `text.muted`, `action.ghost-bg-hover`, `action.disabled-fg`, `selected.fg`, `selected.bg`, `selected.border`, `size.touch-target`, `radius.md`.
 
 ## 5. API
-HTML: `<nav class="isa-pagination" aria-label="Pagination">` with `<ul class="isa-pagination__list">`; each control is `<button class="isa-pagination__item">` (or `<a href>` when pages have URLs); the current page has `aria-current="page"`; gaps are `<span class="isa-pagination__gap" aria-hidden="true">…</span>`.
+HTML: `<nav class="isa-pagination" aria-label="Pagination">` with `<ul class="isa-pagination__list">`; each control is `<button class="isa-pagination__item">` (or `<a href>` when pages have URLs; a Previous or Next that leads nowhere is then `<span class="isa-pagination__item" role="link" aria-disabled="true" aria-label="Previous page">`); the current page has `aria-current="page"`; gaps are `<span class="isa-pagination__gap" aria-hidden="true">…</span>`.
 
 React: `import { Pagination } from "@slacklineinternational/onsight/react"`.
 

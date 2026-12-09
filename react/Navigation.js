@@ -1,7 +1,7 @@
 'use client';
 // Onsight: Header, Nav, Footer, SkipLink (React). Needs @slacklineinternational/onsight/components.css loaded.
 // Docs: docs/components/navigation.md
-import { createElement as h, useState } from 'react';
+import { createElement as h, Fragment, useState } from 'react';
 import { Drawer } from './Drawer.js';
 
 const cx = (...parts) => parts.filter(Boolean).join(' ');
@@ -30,16 +30,21 @@ export function Nav({ items, linkAs = 'a', vertical = false, onItemClick, classN
 export function Header({ brand, brandHref = '/', brandLabel, items = [], linkAs = 'a', actions, navLabel = 'Main', menuLabel = 'Menu', closeLabel = 'Close', className, ...rest }) {
   const [open, setOpen] = useState(false);
   const hasNav = items.length > 0;
+  // The drawer is a sibling of the header, not a child: inside the brand surface it would get the white focus ring.
   return h(
-    'header',
-    { ...rest, className: cx('isa-header', className), 'data-isa-surface': 'brand' },
-    h(linkAs, { className: 'isa-header__brand', href: brandHref, 'aria-label': brandLabel }, brand),
-    hasNav ? h(Nav, { items, linkAs, className: 'isa-header__nav', 'aria-label': navLabel }) : null,
+    Fragment,
+    null,
     h(
-      'div',
-      { className: 'isa-header__actions' },
-      actions,
-      hasNav ? h('button', { type: 'button', className: 'isa-header__menu-button', 'aria-label': menuLabel, 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }, menuIcon) : null,
+      'header',
+      { ...rest, className: cx('isa-header', className), 'data-isa-surface': 'brand' },
+      h(linkAs, { className: 'isa-header__brand', href: brandHref, 'aria-label': brandLabel }, brand),
+      hasNav ? h(Nav, { items, linkAs, className: 'isa-header__nav', 'aria-label': navLabel }) : null,
+      h(
+        'div',
+        { className: 'isa-header__actions' },
+        actions,
+        hasNav ? h('button', { type: 'button', className: 'isa-header__menu-button', 'aria-label': menuLabel, 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }, menuIcon) : null,
+      ),
     ),
     hasNav
       ? h(Drawer, { open, onClose: () => setOpen(false), title: menuLabel, closeLabel }, h(Nav, { items, linkAs, vertical: true, 'aria-label': navLabel, onItemClick: () => setOpen(false) }))
