@@ -275,8 +275,7 @@ export const PhoneWidth = {
       canvas.getByRole('button', { name: 'Menu' }),
       ...within(canvas.getByRole('navigation', { name: 'Footer' })).getAllByRole('link'),
     ];
-    // The text brand link is left out: it is only 24px high (header CSS gives it no minimum height).
-    for (const target of targets.slice(1)) await expect(target.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    for (const target of targets) await expect(target.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
 
     const menu = canvas.getByRole('button', { name: 'Menu' });
     const dialog = canvasElement.querySelector('dialog');
