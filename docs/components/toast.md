@@ -34,7 +34,13 @@ React: wrap the app once in `<ToastProvider>`, then `const toast = useToast(); t
 Both return a function that removes the toast. In plain HTML the message is inserted as text, never as HTML.
 
 ## 6. States
-Shown, paused (pointer over it or focus inside: the timer stops), closed. Close button: hover, focus.
+Shown, paused, closed. Close button: hover (a thin outline in the text color), focus (focus ring).
+
+Paused: the pointer over the toast and focus inside it are tracked separately. The timer stops while either is active and starts again, from the full duration, only when both have ended. A toast never leaves while it is hovered or has focus.
+
+Stack: the region is at most 40% of the screen high and scrolls (`overflow-y: auto`), so many toasts or one very long toast keep every close button reachable at 360px. A new toast scrolls into view. The region can still cover part of the page at the bottom; the rest of the page stays visible and usable.
+
+Focus after close: closing with the close button moves focus to the close button of the next toast, or the previous one if it was the last. With no toast left, focus returns to the page element that had focus before it entered the toasts, if it is still in the page; otherwise focus is left where the browser puts it. A toast that leaves by its timer never had focus, so nothing moves.
 
 ## 7. Accessibility
 - The toasts live in one region with `aria-live="polite"`, so screen readers read each message when it appears without moving focus. Errors use `role="alert"` and are read at once.

@@ -979,15 +979,34 @@ function showToast(message, { variant = 'info', title = '', duration, closeLabel
   toast.querySelector('.isa-toast__close').setAttribute('aria-label', closeLabel);
   const ms = duration === undefined ? (variant === 'danger' ? 0 : 6000) : duration;
   let timer;
-  const remove = () => { clearTimeout(timer); toast.remove(); };
-  const start = () => { if (ms > 0) timer = setTimeout(remove, ms); };
-  const pause = () => clearTimeout(timer);
-  toast.addEventListener('mouseenter', pause);
-  toast.addEventListener('focusin', pause);
-  toast.addEventListener('mouseleave', start);
-  toast.addEventListener('focusout', start);
-  toast.querySelector('.isa-toast__close').addEventListener('click', remove);
+  let hovered = false;
+  let focused = false;
+  const stop = () => clearTimeout(timer);
+  // The timer runs only while the pointer is away and focus is outside; every start clears the old timer.
+  const start = () => { stop(); if (ms > 0 && !hovered && !focused) timer = setTimeout(remove, ms); };
+  function remove() { stop(); toast.remove(); }
+  const close = toast.querySelector('.isa-toast__close');
+  toast.addEventListener('mouseenter', () => { hovered = true; stop(); });
+  toast.addEventListener('mouseleave', () => { hovered = false; start(); });
+  toast.addEventListener('focusin', (e) => {
+    focused = true; stop();
+    if (e.relatedTarget && !region.contains(e.relatedTarget)) region.isaReturnTo = e.relatedTarget; // the page element that had focus before it moved into the toasts
+  });
+  toast.addEventListener('focusout', (e) => {
+    if (toast.contains(e.relatedTarget)) return;
+    focused = false; start();
+  });
+  // Closing with the button keeps focus in the page: next toast, else previous toast, else where focus was before.
+  close.addEventListener('click', () => {
+    const toasts = [...region.querySelectorAll('.isa-toast')];
+    const i = toasts.indexOf(toast);
+    const next = toasts[i + 1] ?? toasts[i - 1];
+    remove();
+    const target = next?.querySelector('.isa-toast__close') ?? (region.isaReturnTo?.isConnected ? region.isaReturnTo : null);
+    target?.focus();
+  });
   region.append(toast);
+  region.scrollTop = region.scrollHeight; // a new toast is visible when the stack scrolls
   start();
   return remove;
 }
