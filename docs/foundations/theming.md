@@ -40,14 +40,20 @@ offers a switch. The choice is remembered in the browser (`localStorage`, key
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7l5 -2M12 12h9M12 17l5 2"/></svg>
 </button>
 ```
-`dist/isa.js` makes it work and keeps `aria-pressed` right. In the header use
-the class `isa-header__button`; elsewhere use a normal button
-(`isa-button isa-button--neutral`) with the words "Dark mode". From a script:
+`dist/isa.js` makes it work and keeps `aria-pressed` right, also when the mode
+changes from outside (another switch, a script that sets `data-theme`, or the
+device changing while `data-theme` is `system`). In the header use
+the class `isa-header__button`, an icon button whose pressed state is a white
+ring. Elsewhere use a normal button (`isa-button isa-button--neutral`) with the
+words "Dark mode" as visible text; pressed shows the selected colors and a
+border. From a script:
 `import { setTheme, isDark } from "@slacklineinternational/onsight/isa.js"`.
 
-React: `<ThemeToggle />` (as a header action:
-`<Header actions={<ThemeToggle className="isa-header__button" />} />`), or
-`const [dark, setDark] = useTheme()`.
+React: `<ThemeToggle showLabel />` outside the header (without `showLabel` it
+is icon only and the label is the accessible name), or as a header action:
+`<Header actions={<ThemeToggle className="isa-header__button" />} />`. For your
+own control: `const [dark, setDark] = useTheme()`. The hook follows every
+outside change, so several switches on a page stay in step.
 
 **No flash on load:** put this as the first script in `<head>`, so a saved
 choice applies before the page is drawn:
