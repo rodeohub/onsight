@@ -30,6 +30,7 @@ This project uses **Onsight**, the design system of the International Slackline 
 
 - Before any UI work, read \`${dir}/AGENTS.md\` and follow its rules. It links to the doc for each area; open only the ones you need. The docs there match the installed version.
 - Use Onsight's components (\`isa-*\` classes or the React components) and semantic tokens. Never hard-code colors, sizes or spacing. If something is missing, say so instead of inventing a value.
+- Touch targets: 44px on one side (width or height) and at least 36px on the other, with at least 8px between targets.
 - Before you say UI work is done, run \`npx onsight-audit ${src}\`: zero errors, and fix the warnings where you can (each finding says what to use instead). Check the UI at 360px wide, in light and dark.
 - After upgrading Onsight, read \`${dir}/CHANGELOG.md\` and run \`npx onsight-init\` again.
 ${end}
