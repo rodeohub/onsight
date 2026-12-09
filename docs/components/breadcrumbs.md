@@ -34,7 +34,7 @@ Link: default, hover, focus. Current page: no states.
 ## 7. Accessibility
 - It is a `<nav>` with a name and an ordered list, so screen readers announce "Breadcrumb, list, 4 items".
 - The current page has `aria-current="page"`.
-- Links are underlined and 44px tall.
+- Links are underlined. The touch target is 44px on one side (the height) and at least 36px on the other (the width), which is the rule for links in a line of text (decided 2026-12-09).
 - On phones the trail wraps. Do not hide the middle levels.
 
 ## 8. Example
