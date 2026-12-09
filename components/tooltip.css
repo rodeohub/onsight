@@ -27,6 +27,7 @@
   text-align: left;
   text-transform: none;
   white-space: normal;
+  overflow-wrap: anywhere; /* long words and URLs wrap inside the bubble */
   /* --isa-tooltip-shift is set by isa.js / the React Tooltip to keep the tooltip inside the screen. */
   transform: translateX(calc(-50% + var(--isa-tooltip-shift, 0px)));
   /* display, not visibility: a hidden bubble must take no space, or it widens narrow pages.

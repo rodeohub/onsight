@@ -118,3 +118,15 @@ export const DarkMode = {
   globals: { mode: 'dark' },
   args: { icon: searchIcon, actions: twoActions },
 };
+
+// ISA-108: a word or URL without spaces wraps inside the frame.
+export const LongWord = {
+  args: { icon: searchIcon, title: 'SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345', children: 'https://example.com/results/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+  decorators: [(Story) => <div style={{ maxWidth: 312 }}><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const empty = canvasElement.querySelector('.isa-empty');
+    await expect(empty.scrollWidth).toBeLessThanOrEqual(empty.clientWidth);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+export const LongWordDarkMode = { ...LongWord, globals: { mode: 'dark' } };

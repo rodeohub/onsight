@@ -316,6 +316,24 @@ export const LongText = {
   },
 };
 
+// ISA-108: a long word in the page title wraps instead of widening the page.
+export const LongWordTitle = {
+  globals: phone,
+  args: {
+    children: (
+      <PageTitle title="SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345">
+        https://example.com/results/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      </PageTitle>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    await isPhoneLayout(canvasElement);
+    await noSidewaysScroll();
+    const title = canvasElement.querySelector('.isa-page-title h1');
+    await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
+  },
+};
+
 const darkPlay = async ({ canvasElement }) => {
   await expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   const page = canvasElement.querySelector('.isa-page');
@@ -335,3 +353,5 @@ export const DarkModePhone = {
     await darkPlay(context);
   },
 };
+
+export const LongWordTitleDarkMode = { ...LongWordTitle, globals: { mode: 'dark', ...phone } };

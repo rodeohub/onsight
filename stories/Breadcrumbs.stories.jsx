@@ -96,3 +96,26 @@ export const DarkMode = {
     await expect(document.documentElement.dataset.theme).toBe('dark');
   },
 };
+
+// ISA-108: a word without spaces wraps inside its item instead of widening the page.
+const longWordTrail = [
+  { href: '#home', label: 'Home' },
+  { href: '#event', label: 'SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345' },
+  { href: '#results', label: 'ErgebnisseSlacklineweltmeisterschaftsrangliste12345ErgebnisseSlacklineweltmeisterschaftsrangliste' },
+];
+const longWordPlay = async ({ canvas }) => {
+  await expectTrail(canvas, longWordTrail);
+  const nav = canvas.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(nav.scrollWidth).toBeLessThanOrEqual(nav.clientWidth);
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+};
+export const LongWordOnPhone = {
+  args: { items: longWordTrail },
+  globals: { viewport: { value: 'phone' } },
+  play: longWordPlay,
+};
+export const LongWordOnPhoneDarkMode = {
+  args: { items: longWordTrail },
+  globals: { viewport: { value: 'phone' }, mode: 'dark' },
+  play: longWordPlay,
+};

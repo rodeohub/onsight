@@ -32,12 +32,15 @@ html:has(.isa-drawer[open]) { overflow: hidden; }
   padding: var(--isa-space-3) var(--isa-space-3) var(--isa-space-3) var(--isa-space-5);
   border-bottom: var(--isa-border-width-thin) solid var(--isa-color-border-default);
 }
+.isa-drawer__header > .isa-button { flex-shrink: 0; } /* the close button keeps its 44px, whatever the title does */
 .isa-drawer__title {
   flex: 1;
+  min-width: 0; /* a flex item is as wide as its longest word unless told otherwise */
+  overflow-wrap: anywhere; /* long words and URLs wrap instead of pushing the close button out */
   margin: 0;
   font-family: var(--isa-font-family-heading);
   font-size: var(--isa-font-size-xl);
   font-weight: var(--isa-font-weight-semibold);
   line-height: var(--isa-font-line-height-snug);
 }
-.isa-drawer__body { flex: 1; min-height: 0; padding: var(--isa-space-4) var(--isa-space-5); overflow-y: auto; }
+.isa-drawer__body { flex: 1; min-height: 0; padding: var(--isa-space-4) var(--isa-space-5); overflow-y: auto; overflow-wrap: anywhere; }

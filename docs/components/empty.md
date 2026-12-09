@@ -34,6 +34,8 @@ React: `import { EmptyState } from "@slacklineinternational/onsight/react"`.
 ## 6. States
 None of its own. The buttons inside have theirs.
 
+Long words: a word or URL without spaces in the title or text wraps inside the frame.
+
 ## 7. Accessibility
 - The title is a real heading. Choose its level so the page outline stays in order.
 - The icon is decoration: `aria-hidden="true"`.

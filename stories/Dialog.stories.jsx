@@ -215,3 +215,29 @@ export const InsideBrandSurface = {
     dialog.removeAttribute('data-isa-surface');
   },
 };
+
+// ISA-108: a word or URL without spaces wraps. The title does not push the close button out of the panel.
+const longWord = 'SlacklineweltmeisterschaftsranglistenverwaltungssystemSlacklineweltmeisterschaftsrangliste12345';
+const longWordPlay = async ({ canvasElement }) => {
+  const { dialog, inside } = await openDialog(canvasElement);
+  const panel = dialog.getBoundingClientRect();
+  const close = inside.getByRole('button', { name: 'Close' });
+  const box = close.getBoundingClientRect();
+  await expect(box.right).toBeLessThanOrEqual(panel.right);
+  await expect(box.left).toBeGreaterThanOrEqual(panel.left);
+  await expect(box.width).toBeGreaterThanOrEqual(44);
+  await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth);
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  await userEvent.click(close);
+  await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
+};
+export const LongWord = {
+  args: { title: longWord, children: <p>{longWord}</p> },
+  globals: { viewport: { value: 'phone' } },
+  play: longWordPlay,
+};
+export const LongWordDarkMode = {
+  args: { title: longWord, children: <p>{longWord}</p> },
+  globals: { viewport: { value: 'phone' }, mode: 'dark' },
+  play: longWordPlay,
+};

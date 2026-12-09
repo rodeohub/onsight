@@ -49,6 +49,8 @@ React: `import { Page, Main, Container, PageTitle, Hero } from "@slacklineintern
 ## 6. States
 None.
 
+Long words: a word without spaces in the page title wraps instead of widening the page.
+
 ## 7. Accessibility
 - One `<main id="main">` and one `<h1>` per page; the skip link is the first thing in `<body>`.
 - Text is never placed on top of a photo: contrast cannot be guaranteed there. Title above, caption below.

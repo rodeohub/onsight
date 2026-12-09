@@ -17,7 +17,7 @@
   line-height: var(--isa-font-line-height-normal);
 }
 .isa-alert > svg { width: 1.25em; height: 1.25em; flex-shrink: 0; margin-top: 0.125em; }
-.isa-alert__body { flex: 1; min-width: 0; }
+.isa-alert__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .isa-alert__body > :first-child { margin-top: 0; }
 .isa-alert__body > :last-child { margin-bottom: 0; }
 .isa-alert__title { display: block; font-weight: var(--isa-font-weight-bold); }
