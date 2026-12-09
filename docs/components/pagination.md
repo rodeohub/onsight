@@ -12,7 +12,7 @@ Moves between pages of a long list or table. Place it below the list, with a lin
 Not for: lists under about 25 items (show them all), or steps of a process.
 
 ## 3. Anatomy
-Previous, page numbers (first, last, the current page and its neighbours, gaps shown as "…"), Next. On phones the words "Previous" and "Next" are hidden and the arrows remain.
+Previous, page numbers (first, last, the current page and its neighbours, gaps shown as "…"), Next. On phones the words "Previous" and "Next" are hidden and the arrows remain. At 360px wide the row wraps on purpose: when the pages do not fit on one line, the later pages and Next move to a second row, so every control keeps its 44px size.
 
 ## 4. Tokens used
 `text.default`, `text.muted`, `action.ghost-bg-hover`, `action.disabled-fg`, `selected.fg`, `selected.bg`, `selected.border`, `size.touch-target`, `radius.md`.
@@ -43,7 +43,7 @@ Default, hover, current page (outlined, bold), disabled (Previous on the first p
 - It is a `<nav>` with a name. Each page control has a full name ("Page 5", "Previous page"), not just a number or an arrow.
 - The current page is marked with `aria-current="page"` and by an outline, not color alone.
 - Controls are 44px. Use links when the page is part of the URL, so pages can be shared and opened in a new tab.
-- After a page change, move focus to the top of the list or announce the new range, so screen reader users know the content changed.
+- Focus after a page change is the project's job, not the component's. After a page change, move focus to the top of the list or announce the new range, so screen reader users know the content changed. In button mode, pressing Next on the way to the last page disables the focused button (Previous does the same on page 1), and focus falls back to `body`: move it to the list, or to the enabled neighbour, in `onPageChange`.
 
 ## 8. Example
 ```jsx
