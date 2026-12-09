@@ -39,6 +39,59 @@ describe('tabs', () => {
     await page.keyboard.press('Tab');
     assert.equal(await focused(page), 'ex-p1');
   });
+
+  // Own rows (ISA-116): eight tabs that scroll sideways, loaded after the page script.
+  const row = (selected, disabled = []) => `<div class="isa-tabs" role="tablist" aria-label="Many" id="many">${
+    ['Rankings', 'Events', 'Athletes', 'Judges', 'Records', 'Contests', 'Clubs', 'Results'].map((label, i) =>
+      `<button type="button" class="isa-tab" role="tab" id="m${i}" aria-selected="${i === selected}"${disabled.includes(i) ? ' disabled' : ''}>${label}</button>`).join('')}</div>`;
+  const mount = (page, markup) => page.evaluate(async (m) => {
+    const { initTabs } = await import('/dist/isa.js');
+    document.querySelector('main').innerHTML = m;
+    initTabs();
+  }, markup);
+  const inside = (page, id) => page.evaluate((i) => {
+    const t = document.getElementById(i).getBoundingClientRect(), r = document.getElementById('many').getBoundingClientRect();
+    return t.left >= r.left - 0.5 && t.right <= r.right + 0.5;
+  }, id);
+
+  on('a tab selected by keyboard is scrolled fully into view', 'tabs', {}, async (page) => {
+    await mount(page, row(0));
+    await page.focus('#m0');
+    for (let i = 1; i < 8; i++) {
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await focused(page), `m${i}`);
+      assert.ok(await inside(page, `m${i}`), `m${i} is fully visible`);
+    }
+  });
+  on('a selected tab that is off screen at load is scrolled into view', 'tabs', {}, async (page) => {
+    await mount(page, row(7));
+    assert.ok(await inside(page, 'm7'));
+  });
+  on('a selected tab that is disabled falls back to the first enabled tab', 'tabs', {}, async (page) => {
+    await mount(page, row(0, [0]));
+    assert.equal(await attr(page.locator('#m1'), 'aria-selected'), 'true');
+    assert.equal(await attr(page.locator('#m1'), 'tabindex'), '0');
+  });
+  on('keys with Alt, Ctrl or Meta are left to the browser', 'tabs', {}, async (page) => {
+    await mount(page, row(0));
+    await page.evaluate(() => { window.__prevented = []; document.addEventListener('keydown', (e) => window.__prevented.push(e.defaultPrevented)); });
+    await page.focus('#m0');
+    for (const mod of ['Alt', 'Control', 'Meta']) {
+      await page.keyboard.down(mod);
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.up(mod);
+    }
+    assert.equal(await focused(page), 'm0');
+    assert.ok((await page.evaluate(() => window.__prevented)).every((p) => p === false));
+  });
+  on('a key handler of the project that calls preventDefault stops the tabs', 'tabs', {}, async (page) => {
+    await mount(page, row(0));
+    await page.evaluate(() => document.getElementById('m0').addEventListener('keydown', (e) => e.preventDefault()));
+    await page.focus('#m0');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await focused(page), 'm0');
+    assert.equal(await attr(page.locator('#m0'), 'aria-selected'), 'true');
+  });
 });
 
 for (const [name, opener, id] of [

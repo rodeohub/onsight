@@ -221,8 +221,7 @@ export const Controlled = {
   },
 };
 
-// The row scrolls sideways. A tab that is fully out of view scrolls into view when the keyboard selects it
-// (a partly hidden one stays clipped in Chromium, so this story does not claim otherwise).
+// The row scrolls sideways. A tab that is fully or partly out of view scrolls into view when the keyboard selects it.
 export const ManyTabsOnPhone = {
   args: { tabs: many },
   decorators: phone,
@@ -240,6 +239,87 @@ export const ManyTabsOnPhone = {
     await insideList(canvas, 'Results');
     await pressAndExpect(canvas, userEvent, [['ArrowRight', 'Rankings']]);
     await insideList(canvas, 'Rankings');
+    // One step at a time: each tab, also a partly visible one, ends up fully inside the row.
+    for (const { label } of many.slice(1)) {
+      await pressAndExpect(canvas, userEvent, [['ArrowRight', label]]);
+      await insideList(canvas, label);
+    }
+  },
+};
+
+// A selected tab that is off screen at load is scrolled into view without moving focus.
+export const SelectedTabOffScreen = {
+  args: { tabs: many, defaultValue: 'results' },
+  decorators: phone,
+  play: async ({ canvas }) => {
+    await expectSelected(canvas, 'Results');
+    await insideList(canvas, 'Results');
+    await expect(canvas.getByRole('tab', { name: 'Results' })).not.toHaveFocus();
+  },
+};
+
+// A defaultValue that points at a disabled tab falls back to the first enabled one, reachable by keyboard.
+export const DefaultValueDisabled = {
+  args: { tabs: withDisabled, defaultValue: 'records' },
+  play: async ({ args, canvas, userEvent }) => {
+    await expectSelected(canvas, 'Rankings');
+    await userEvent.tab();
+    await expect(canvas.getByRole('tab', { name: 'Rankings' })).toHaveFocus();
+    await pressAndExpect(canvas, userEvent, [['ArrowRight', 'Events']]);
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+  },
+};
+
+// Keys with Alt, Ctrl or Meta belong to the browser (Alt+Left is Back): the tabs leave them alone.
+export const ModifierKeysIgnored = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab();
+    for (const key of ['Alt', 'Control', 'Meta']) {
+      await userEvent.keyboard(`{${key}>}{ArrowRight}{/${key}}`);
+      await userEvent.keyboard(`{${key}>}{End}{/${key}}`);
+    }
+    await expectSelected(canvas, 'Rankings');
+    await expect(canvas.getByRole('tab', { name: 'Rankings' })).toHaveFocus();
+    await expect(args.onChange).not.toHaveBeenCalled();
+    await pressAndExpect(canvas, userEvent, [['ArrowRight', 'Events']]);
+  },
+};
+
+// A key handler of the project runs first and still sees every key.
+export const ProjectKeyDown = {
+  args: { onKeyDown: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab();
+    await pressAndExpect(canvas, userEvent, [['ArrowRight', 'Events']]);
+    await expect(args.onKeyDown).toHaveBeenCalledTimes(1);
+  },
+};
+
+// If the project's handler calls preventDefault, the tabs do not act on that key.
+export const ProjectKeyDownPrevented = {
+  args: { onKeyDown: fn((event) => event.preventDefault()) },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(args.onKeyDown).toHaveBeenCalledTimes(1);
+    await expectSelected(canvas, 'Rankings');
+    await expect(canvas.getByRole('tab', { name: 'Rankings' })).toHaveFocus();
+    await expect(args.onChange).not.toHaveBeenCalled();
+  },
+};
+
+// The parent ignores onChange and never updates value: arrows still walk along the tabs from the focused one.
+export const ControlledNotUpdated = {
+  args: { value: 'rankings' },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Events' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Athletes' })).toHaveFocus();
+    await expect(args.onChange).toHaveBeenNthCalledWith(1, 'events');
+    await expect(args.onChange).toHaveBeenNthCalledWith(2, 'athletes');
+    await expectSelected(canvas, 'Rankings');
   },
 };
 

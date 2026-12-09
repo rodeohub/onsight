@@ -65,6 +65,12 @@ for (const part of ['role="tablist"', 'class="isa-tabs"', 'aria-label="Sections"
 assert.equal((tabs.match(/aria-selected="true"/g) || []).length, 1);
 has(h(Tabs, { 'aria-label': 'Cat', variant: 'pill', size: 'large', value: 'm', tabs: [{ id: 'w', label: 'Women' }, { id: 'm', label: 'Men' }] }), 'class="isa-tabs isa-tabs--pill isa-tabs--large"');
 lacks(h(Tabs, { 'aria-label': 'Cat', tabs: [{ id: 'w', label: 'Women' }] }), 'tabpanel');
+// defaultValue on a disabled or unknown tab falls back to the first enabled tab, which stays reachable by keyboard (ISA-116).
+for (const defaultValue of ['a', 'zzz']) {
+  const out = render(h(Tabs, { 'aria-label': 'Cat', defaultValue, tabs: [{ id: 'a', label: 'A', disabled: true }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }] }));
+  assert.equal((out.match(/tabindex="0"/g) || []).length, 1, `Tabs: one tab in the Tab order for defaultValue ${defaultValue}`);
+  assert.ok(/aria-selected="true"[^>]*tabindex="0"[^>]*>B</.test(out) || /tabindex="0"[^>]*aria-selected="true"[^>]*>B</.test(out), `Tabs: B selected for defaultValue ${defaultValue}: ${out}`);
+}
 
 eq(h(Dialog, { open: false, onClose() {}, title: 'Edit' }, 'Body'), render(h('dialog', { className: 'isa-dialog', 'aria-labelledby': render(h(Dialog, { open: false, onClose() {}, title: 'Edit' })).match(/aria-labelledby="([^"]+)"/)[1] })));
 has(h(Dialog, { open: true, onClose() {}, title: 'Edit profile', actions: h(Button, null, 'Save') }, 'Body'),

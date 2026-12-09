@@ -890,7 +890,10 @@ function selectTab(list, tab, focus) {
     const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
     if (panel) panel.hidden = !on;
   }
-  if (focus) tab.focus();
+  if (focus) {
+    tab.focus();
+    tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
   list.dispatchEvent(new CustomEvent('isa:tabchange', { bubbles: true, detail: { tab } }));
 }
 
@@ -899,13 +902,22 @@ function initTabs(root = document) {
     if (list.dataset.isaReady) continue;
     list.dataset.isaReady = 'true';
     const enabled = () => [...list.querySelectorAll('[role="tab"]')].filter((t) => !t.disabled && t.getAttribute('aria-disabled') !== 'true');
-    const current = list.querySelector('[role="tab"][aria-selected="true"]') ?? enabled()[0];
-    if (current) selectTab(list, current, false);
+    // A selected tab that is disabled is replaced by the first enabled one.
+    const marked = list.querySelector('[role="tab"][aria-selected="true"]');
+    const current = marked && enabled().includes(marked) ? marked : enabled()[0];
+    if (current) {
+      selectTab(list, current, false);
+      // Bring the selected tab into view by moving the row only (the page does not jump).
+      const t = current.getBoundingClientRect(), r = list.getBoundingClientRect();
+      if (t.left < r.left) list.scrollLeft += t.left - r.left;
+      else if (t.right > r.right) list.scrollLeft += t.right - r.right;
+    }
     list.addEventListener('click', (e) => {
       const tab = e.target.closest('[role="tab"]');
       if (tab && enabled().includes(tab)) selectTab(list, tab, false);
     });
     list.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const tabs = enabled();
       const i = tabs.indexOf(document.activeElement);
       if (i < 0) return;
