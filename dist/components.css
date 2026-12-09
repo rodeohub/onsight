@@ -193,7 +193,7 @@
   border-right: 1.5px solid var(--isa-color-text-muted);
   transform: rotate(45deg);
 }
-.isa-breadcrumbs a { display: inline-flex; align-items: center; min-height: var(--isa-size-touch-target); color: var(--isa-color-text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.isa-breadcrumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--isa-size-touch-target); min-width: calc(var(--isa-size-touch-target) - var(--isa-space-2)); color: var(--isa-color-text-link); text-decoration: underline; text-underline-offset: 0.2em; }
 .isa-breadcrumbs a:hover { color: var(--isa-color-text-link-hover); }
 .isa-breadcrumbs a:focus-visible {
   outline: var(--isa-size-focus-ring-width) solid var(--isa-focus-color, var(--isa-color-border-focus));
