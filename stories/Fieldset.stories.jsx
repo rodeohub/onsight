@@ -98,3 +98,29 @@ export const DarkMode = {
   args: { help: 'Choose every discipline you want to compete in.', error: 'Choose at least one discipline.', children: checkboxes('disciplines-dark') },
   globals: { mode: 'dark' },
 };
+export const WithOwnDescribedBy = {
+  args: {
+    id: 'own-described',
+    help: 'Choose every discipline you want to compete in.',
+    error: 'Choose at least one discipline.',
+    'aria-describedby': 'project-note',
+    children: checkboxes('disciplines-own'),
+  },
+  decorators: [(Story) => (<><p id="project-note">Rankings use your first choice.</p><Story /></>)],
+  play: async ({ canvasElement }) => {
+    const fieldset = group(canvasElement, 'Disciplines');
+    await expect(fieldset).toHaveAttribute('aria-describedby', 'project-note own-described-help own-described-error');
+    await expect(fieldset).toHaveAccessibleDescription(
+      'Rankings use your first choice. Choose every discipline you want to compete in. Choose at least one discipline.',
+    );
+  },
+};
+export const OwnDescribedByAlone = {
+  args: { id: 'own-alone', 'aria-describedby': 'project-note-alone', children: checkboxes('disciplines-alone') },
+  decorators: [(Story) => (<><p id="project-note-alone">Rankings use your first choice.</p><Story /></>)],
+  play: async ({ canvasElement }) => {
+    const fieldset = group(canvasElement, 'Disciplines');
+    await expect(fieldset).toHaveAttribute('aria-describedby', 'project-note-alone');
+    await expect(fieldset).toHaveAccessibleDescription('Rankings use your first choice.');
+  },
+};
