@@ -164,3 +164,32 @@ export const DarkMode = {
     probe.remove();
   },
 };
+
+// The computed value of a color, to compare focus ring colors.
+const colorIn = (element, value) => {
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  element.append(probe);
+  const { color } = getComputedStyle(probe);
+  probe.remove();
+  return color;
+};
+
+// A drawer placed inside a brand surface keeps the normal focus ring on its own light panel.
+// Only the attribute is set, without the brand background, which is enough to change the ring.
+export const InsideBrandSurface = {
+  decorators: [(Story) => <div data-isa-surface="brand"><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const { dialog } = await openDrawer(canvasElement);
+    const body = dialog.querySelector('.isa-drawer__body');
+    const ring = () => colorIn(body, 'var(--isa-focus-color, var(--isa-color-border-focus))');
+    const normal = colorIn(body, 'var(--isa-color-border-focus)');
+    const inverse = colorIn(body, 'var(--isa-color-border-focus-inverse)');
+    await expect(normal).not.toBe(inverse);
+    await expect(ring()).toBe(normal);
+    // A drawer that sets its own surface still gets the inverse ring.
+    dialog.setAttribute('data-isa-surface', 'inverse');
+    await expect(ring()).toBe(inverse);
+    dialog.removeAttribute('data-isa-surface');
+  },
+};

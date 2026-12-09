@@ -2,7 +2,8 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
-## Unreleased
+## 0.25.1 (2026-12-09)
+- Fix: a Drawer placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode.
 - Fix: in React Pagination with `getHref`, the disabled Previous or Next now has `role="link"`, so its name is valid for screen readers.
 - Fix: the focus ring in the React Header's phone menu is now visible in light mode. The drawer now renders after `<header>`, not inside it, so project CSS or event handlers on the header no longer reach it.
 - Dev only: Storybook stories for Avatar, Dialog, Drawer, EmptyState, Spinner, Theme, Toast and Tooltip.
