@@ -149,7 +149,7 @@ assert.throws(() => render(h(Probe)), /ToastProvider/);
     assert.ok(out.includes(part), `Filters: missing ${part}\n${out}`);
 }
 eq(h(Page, null, h(Main, { narrow: true }, h(PageTitle, { title: 'Results' }, 'Lead'), h(Hero, { src: '/a.jpg', alt: '', caption: 'Photo: X' }))),
-  '<link rel="preload" as="image" href="/a.jpg"/><div class="isa-page"><main id="main" class="isa-main isa-main--narrow"><div class="isa-page-title"><h1>Results</h1><p>Lead</p></div><figure class="isa-hero"><img src="/a.jpg" alt=""/><figcaption>Photo: X</figcaption></figure></main></div>');
+  '<link rel="preload" as="image" href="/a.jpg"/><div class="isa-page"><main tabindex="-1" id="main" class="isa-main isa-main--narrow"><div class="isa-page-title"><h1>Results</h1><p>Lead</p></div><figure class="isa-hero"><img src="/a.jpg" alt=""/><figcaption>Photo: X</figcaption></figure></main></div>');
 
 {
   const out = render(h(ThemeToggle, { className: 'isa-header__button' }));
