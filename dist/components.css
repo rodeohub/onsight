@@ -761,6 +761,10 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   top: var(--isa-space-2);
   left: var(--isa-space-2);
   z-index: var(--isa-z-tooltip);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--isa-size-touch-target);
   padding: var(--isa-space-2) var(--isa-space-4);
   border-radius: var(--isa-radius-md);
   background-color: var(--isa-color-surface-default);
@@ -771,6 +775,10 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   transform: translateY(-200%);
 }
 .isa-skip-link:focus { transform: none; }
+.isa-skip-link:focus-visible {
+  outline: var(--isa-size-focus-ring-width) solid var(--isa-color-border-focus);
+  outline-offset: var(--isa-size-focus-ring-offset);
+}
 
 /* Navigation list: horizontal by default. */
 .isa-nav { display: flex; flex-wrap: wrap; gap: var(--isa-space-1); margin: 0; padding: 0; list-style: none; font-family: var(--isa-font-family-body); }
@@ -917,6 +925,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-main { display: flex; flex: 1; flex-direction: column; gap: var(--isa-space-8); padding-block: var(--isa-space-6) var(--isa-space-12); }
 .isa-container--narrow,
 .isa-main--narrow { max-width: var(--isa-size-content-narrow); }
+/* <main tabindex="-1"> is only focused by the skip link, not by Tab, so it needs no ring. */
+.isa-main:focus-visible { outline: none; }
 @media (min-width: 48rem) { .isa-container, .isa-main { padding-inline: var(--isa-space-8); } }
 /* Page title block: one h1 per page, optional lead text. */
 .isa-page-title { display: flex; flex-direction: column; gap: var(--isa-space-2); }

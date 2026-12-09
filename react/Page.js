@@ -9,9 +9,9 @@ export function Page({ className, children, ...rest }) {
   return h('div', { ...rest, className: cx('isa-page', className) }, children);
 }
 
-// The one <main> of the page, target of the skip link.
+// The one <main> of the page, target of the skip link. tabIndex -1 lets the skip link move focus into it.
 export const Main = forwardRef(function Main({ narrow = false, id = 'main', className, children, ...rest }, ref) {
-  return h('main', { ...rest, ref, id, className: cx('isa-main', narrow && 'isa-main--narrow', className) }, children);
+  return h('main', { tabIndex: -1, ...rest, ref, id, className: cx('isa-main', narrow && 'isa-main--narrow', className) }, children);
 });
 
 export function Container({ narrow = false, as = 'div', className, children, ...rest }) {

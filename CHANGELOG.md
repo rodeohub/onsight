@@ -4,6 +4,8 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Fix: the focus ring of the info button in a field label is no longer partly hidden by a SelectField or MultiSelectField below it.
+- Fix: the skip link now moves focus to `<main>`. React `Main` sets `tabIndex={-1}`; in plain HTML add `tabindex="-1"` to `<main id="main">`. The ring on main itself is hidden, since only the skip link focuses it.
+- Fix: the skip link is at least 44px high and shows the Onsight focus ring (`border.focus`), not the browser default.
 - Fix: in React Filters, Reset now also clears text typed into an Autocomplete without picking an option. The fields remount after `onReset`, so uncontrolled field state is reset too.
 - Dev only: Filters story `ResetClearsUnpickedText`.
 - Fix: a Dialog placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode (ISA-122).

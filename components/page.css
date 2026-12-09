@@ -18,6 +18,8 @@
 .isa-main { display: flex; flex: 1; flex-direction: column; gap: var(--isa-space-8); padding-block: var(--isa-space-6) var(--isa-space-12); }
 .isa-container--narrow,
 .isa-main--narrow { max-width: var(--isa-size-content-narrow); }
+/* <main tabindex="-1"> is only focused by the skip link, not by Tab, so it needs no ring. */
+.isa-main:focus-visible { outline: none; }
 @media (min-width: 48rem) { .isa-container, .isa-main { padding-inline: var(--isa-space-8); } }
 /* Page title block: one h1 per page, optional lead text. */
 .isa-page-title { display: flex; flex-direction: column; gap: var(--isa-space-2); }
