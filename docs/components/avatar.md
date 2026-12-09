@@ -37,12 +37,12 @@ React: `import { Avatar } from "@slacklineinternational/onsight/react"`.
 | `size` | `small`, `medium`, `large`, `xlarge` | `medium` |
 | `square` | boolean | false |
 | `decorative` | true when the name is shown right next to it | false |
-| `imgProps` | extra props for the `<img>` | |
+| `imgProps` | extra props for the `<img>` (your `onError` still runs) | |
 
 Initials are the first characters of the first and last word of the name, at most two whole characters. "Juan de la Cruz" gives JC. A letter that uppercases to two ("ß") gives one, and characters outside the Basic Multilingual Plane (emoji, "𠮷") are not split.
 
 ## 6. States
-None.
+If the photo fails to load (broken or expired URL), the avatar shows the initials instead, with the same accessible name. A new `src` is tried again.
 
 ## 7. Accessibility
 - The avatar has the person's name as its text alternative.
