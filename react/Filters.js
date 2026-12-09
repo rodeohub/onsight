@@ -1,7 +1,7 @@
 'use client';
 // Onsight: Filters (React). Needs @slacklineinternational/onsight/components.css loaded.
 // Docs: docs/components/filters.md
-import { createElement as h, useId, useState } from 'react';
+import { createElement as h, Fragment, useId, useState } from 'react';
 
 const icon = h('svg', { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }, h('path', { d: 'M4 6h16M7 12h10M10 18h4' }));
 
@@ -9,6 +9,8 @@ const icon = h('svg', { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none',
 export function Filters({ children, label, onReset, activeCount = 0, toggleLabel = 'Filters', resetLabel = 'Reset', defaultOpen = false, className, ...rest }) {
   const id = useId();
   const [open, setOpen] = useState(defaultOpen);
+  // Reset remounts the fields, so text typed into an Autocomplete without picking an option is cleared too (its value was already empty).
+  const [resets, setResets] = useState(0);
   return h(
     'div',
     { ...rest, className: ['isa-filters', className].filter(Boolean).join(' ') },
@@ -16,8 +18,8 @@ export function Filters({ children, label, onReset, activeCount = 0, toggleLabel
     h(
       'div',
       { className: 'isa-filters__fields', id, role: 'group', 'aria-label': label },
-      children,
-      onReset ? h('button', { type: 'button', className: 'isa-button isa-button--ghost', onClick: onReset }, resetLabel) : null,
+      h(Fragment, { key: resets }, children),
+      onReset ? h('button', { type: 'button', className: 'isa-button isa-button--ghost', onClick: () => { onReset(); setResets((n) => n + 1); } }, resetLabel) : null,
     ),
   );
 }
