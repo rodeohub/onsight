@@ -335,6 +335,15 @@ export function setTheme(theme, { remember = true } = {}) {
   syncThemeToggles();
   document.dispatchEvent(new CustomEvent('isa:themechange', { detail: { theme, dark: isDark() } }));
 }
+let themeWatched = false;
+// Keeps every switch right when the mode changes from outside setTheme: a script that sets data-theme,
+// or the device changing while data-theme is "system".
+function watchTheme() {
+  if (themeWatched) return;
+  themeWatched = true;
+  new MutationObserver(syncThemeToggles).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeToggles);
+}
 export function initTheme(root = document) {
   try { const saved = localStorage.getItem(THEME_KEY); if (saved) document.documentElement.dataset.theme = saved; } catch { /* no storage */ }
   for (const b of root.querySelectorAll('[data-isa-theme-toggle]')) {
@@ -343,6 +352,7 @@ export function initTheme(root = document) {
     b.addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
   }
   syncThemeToggles();
+  watchTheme();
 }
 
 export function init(root = document) { initTabs(root); initDialogs(root); initTooltips(root); initToasts(root); initAutocompletes(root); initFilters(root); initPickers(root); initTableSelection(root); initTheme(root); }

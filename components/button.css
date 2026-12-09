@@ -53,6 +53,14 @@
   --_fg: var(--isa-color-action-neutral-fg);
   --_border: var(--isa-color-action-neutral-border);
 }
+/* Pressed toggle (aria-pressed="true"), for example the theme switch with a visible label. */
+.isa-button--neutral[aria-pressed="true"] {
+  --_bg: var(--isa-color-selected-bg);
+  --_bg-hover: var(--isa-color-selected-bg);
+  --_fg: var(--isa-color-selected-fg);
+  --_border: var(--isa-color-selected-border);
+}
+.isa-button--neutral[aria-pressed="true"]:not(:disabled) { box-shadow: inset 0 0 0 var(--isa-border-width-thin) var(--isa-color-selected-border); }
 .isa-button--ghost {
   --_bg: transparent;
   --_bg-hover: var(--isa-color-action-ghost-bg-hover);
