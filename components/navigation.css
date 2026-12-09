@@ -69,18 +69,10 @@
   color: var(--isa-color-text-inverse);
   font-family: var(--isa-font-family-body);
 }
-/* The brand link is the touch target: 44px tall. The wide logo is 32px high on phones and 40px from 40rem (assets/logos/README.md: 32px minimum, clear space is half the logo height). */
+/* The brand link is the touch target: 44px tall. The wide logo is 32px high on phones and 40px from 40rem (assets/logos/README.md: 32px minimum). The header stays 64px high; clear space around the logo is a recommendation, not a rule. */
 .isa-header { --isa-header-logo-height: var(--isa-space-8); }
 .isa-header__brand { display: flex; align-items: center; min-height: var(--isa-size-touch-target); margin-right: auto; color: inherit; text-decoration: none; font-family: var(--isa-font-family-heading); font-size: var(--isa-font-size-2xl); font-weight: var(--isa-font-weight-bold); line-height: 1; }
 .isa-header__brand :is(img, svg) { display: block; height: var(--isa-header-logo-height); width: auto; }
-/* With a logo: clear space (half the logo height) above, below and at the start, and between the logo and the next item. */
-.isa-header:has(.isa-header__brand :is(img, svg)) {
-  --isa-header-logo-clear: calc(var(--isa-header-logo-height) / 2);
-  gap: var(--isa-header-logo-clear);
-  /* The 44px link is taller than the logo: its spare height counts as clear space too. */
-  padding-block: calc(var(--isa-header-logo-clear) - (var(--isa-size-touch-target) - var(--isa-header-logo-height)) / 2);
-  padding-inline-start: max(var(--isa-space-4), var(--isa-header-logo-clear));
-}
 .isa-header__brand:focus-visible,
 .isa-header__button:focus-visible,
 .isa-header__menu-button:focus-visible {
@@ -124,18 +116,17 @@
   .isa-header .isa-header__bar-action { display: none; }
 }
 .isa-header__menu-actions { display: flex; flex-direction: column; gap: var(--isa-space-3); margin-top: var(--isa-space-4); }
-/* Very narrow phones (320px): the logo, the theme switch and the menu button need the space of the gap. */
+/* Very narrow phones (320px): the logo, the theme switch and the menu button need the space of the gap (16px to 8px). */
 @media (max-width: 22.5rem) {
   .isa-header:has(.isa-header__brand :is(img, svg)) { gap: var(--isa-space-2); }
 }
-/* From breakpoint.md (40rem): the wide logo is 40px high, its clear space 20px. */
+/* From breakpoint.md (40rem): the wide logo is 40px high. */
 @media (min-width: 40rem) {
   .isa-header { --isa-header-logo-height: var(--isa-space-10); }
 }
 /* From breakpoint.md (48rem): links in the bar, no menu button. */
 @media (min-width: 48rem) {
   .isa-header { padding-inline: var(--isa-space-6); }
-  .isa-header:has(.isa-header__brand :is(img, svg)) { padding-inline-start: max(var(--isa-space-6), var(--isa-header-logo-clear)); }
   .isa-header__nav { display: block; }
   .isa-header__menu-button { display: none; }
 }

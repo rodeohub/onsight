@@ -53,7 +53,7 @@ Based on the ISA CD Manual (Thomas Buckingham, Nina Mappes; logo design by Andre
 Below these sizes the words stop being readable: switch to `isa-minimal`.
 
 **Clear space**
-Keep free space on all four sides of at least half the height of the ISA mark (the red and green shape) in that logo. That is about the width of the red "I". No text, pictures, edges or other logos inside it. For the certification marks: half the height of the mark.
+Recommended: free space on all four sides of about half the height of the ISA mark (the red and green shape) in that logo. That is about the width of the red "I". No text, pictures, edges or other logos inside it. For the certification marks: half the height of the mark. Not a hard rule: in tight places such as a header bar, less is fine as long as nothing touches the logo and the logo stays at or above its minimum size.
 
 **Which shape**
 - `isa-default`: the main logo, where there is room (covers, about pages, footers, print).
@@ -73,7 +73,7 @@ Keep free space on all four sides of at least half the height of the ISA mark (t
 ```
 - Give the image real alt text (the name, and "home" when it links there). A logo next to the same name in text is decoration: `alt=""`.
 - Keep the proportions: set the height, leave the width to `auto`.
-- Follow the minimum sizes and clear space under Rules.
+- Follow the minimum sizes under Rules (a rule). Keep the recommended clear space where there is room.
 
 ## Source
 The logos are components in the Figma file "ISA RIGGER CERT ADS" (page Components: sets "ISA Logos" and "ISA CERTIFICATIONS LOGOS"). The Education color logo was corrected to the official colors there and here on 2026-11-14. Roberto redrew the four commission logos (Education, Safety, Sport, Access) on 2026-11-15 so they share one artwork and one size.

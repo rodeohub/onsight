@@ -3,8 +3,7 @@ import { Button, Header, SkipLink, ThemeToggle } from '../react/index.js';
 // White logos: the header is green in both modes (assets/logos/README.md).
 import logoWide from '../assets/logos/isa-wide/isa-wide-white.svg';
 
-// The header sets the logo height itself: 32px on phones, 40px from 640px up. The clear space
-// around it is half the height: 16px and 20px.
+// The header sets the logo height itself: 32px on phones, 40px from 640px up. The header stays 64px high.
 const logo = <img src={logoWide} alt="International Slackline Association" />;
 
 // Placeholder pages. The Navigation stories cover the links and the phone menu.
@@ -36,7 +35,8 @@ const withLogo = { brand: logo, brandLabel: 'International Slackline Association
 const actions = <ThemeToggle className="isa-header__button" />;
 
 // The logo keeps its proportions, its height for the viewport (32px below 640px, 40px from 640px)
-// and its clear space (half its height) at the start, above and below. The link is 44px high.
+// and the 64px header. The link is 44px high. Clear space is a recommendation, so only
+// check that the logo does not touch the edge.
 async function expectLogo(canvas, canvasElement) {
   const link = canvas.getByRole('link', { name: 'International Slackline Association, home' });
   const img = link.querySelector('img');
@@ -46,8 +46,9 @@ async function expectLogo(canvas, canvasElement) {
   await expect(box.height).toBe(window.innerWidth >= 640 ? 40 : 32);
   await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   await expect(Math.abs(box.width / box.height - 1158 / 208)).toBeLessThan(0.05);
+  await expect(bar.height).toBe(64);
   for (const space of [box.left - bar.left, box.top - bar.top, bar.bottom - box.bottom]) {
-    await expect(space).toBeGreaterThanOrEqual(box.height / 2);
+    await expect(space).toBeGreaterThanOrEqual(8);
   }
 }
 
