@@ -52,3 +52,12 @@ This table links each project need to the Onsight file or resource that covers i
 5. Releases: bump `version` in package.json (semantic versioning, see `CHANGELOG.md`) and move the "Unreleased" notes under the new version, in a pull request. After it is merged, tag that commit on `main` as `vX.Y.Z`, push the tag, then publish a GitHub release for the tag. Publishing the release is what publishes to npm. Check that the new version appears on npm.
 6. Writing style for docs: plain, concise, no em dashes.
 7. React components: add or update the story in `stories/<Component>.stories.jsx` (one story per state, including disabled, long text and dark mode) and run `npm run test:stories`; accessibility violations fail it. Stories exist for Button, Badge, Alert, TextField, FileField, Card, Autocomplete, Table, MultiSelectField, MenuSelectField, Avatar, Dialog, Drawer, EmptyState, Spinner, ThemeToggle, Toast, Tooltip, TextArea, SelectField, Checkbox, Radio, Fieldset, Navigation, Header, Footer, Breadcrumbs, Pagination, Tabs, Page and Filters; ask Roberto before writing stories for anything else.
+
+## Working on several issues at once
+Several agents or branches in parallel conflict on the same shared files unless you plan for it.
+1. **Do not edit `CHANGELOG.md` in a fix PR that runs in parallel.** Put the entry in the PR description under "Changelog entry:". The person running the batch, or the release PR, adds all entries in one commit.
+2. **Built files conflict too.** CI fails if `dist/` is stale, so every PR commits it. If two branches change the same source area (for example `components/field.css`), never hand-merge `dist/`: merge `main`, resolve the source, run `npm run build`, and commit the result.
+3. **Run `npm run test:react` before you push**, as CI does. It compares exact HTML, so a markup change needs the expected string in `scripts/test-react.mjs` updated.
+4. **Plan the batch before starting.** List which files each issue touches. Issues that touch the same file are stacked (each branch starts from the previous one) or run one after another. Tell Roberto the merge order and that PRs must be merged one at a time.
+5. **After each merge, re-sync the remaining branches at once** (merge `main` into them, never rebase), rebuild `dist/`, and push before Roberto merges the next one. Say when it is done.
+6. After a merge, delete the remote branch (GitHub may already have done it), the local branch and the agent worktree.

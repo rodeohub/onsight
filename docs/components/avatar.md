@@ -39,7 +39,7 @@ React: `import { Avatar } from "@slacklineinternational/onsight/react"`.
 | `decorative` | true when the name is shown right next to it | false |
 | `imgProps` | extra props for the `<img>` | |
 
-Initials are the first letters of the first and last word of the name.
+Initials are the first characters of the first and last word of the name, at most two whole characters. "Juan de la Cruz" gives JC. A letter that uppercases to two ("ß") gives one, and characters outside the Basic Multilingual Plane (emoji, "𠮷") are not split.
 
 ## 6. States
 None.

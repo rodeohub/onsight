@@ -116,6 +116,59 @@ describe('toast', () => {
     await page.clock.runFor(20000);
     assert.equal(await toasts(page).count(), 1);
   });
+  on('stays while focused, after the pointer came and went', 'toast', { clock: true }, async (page) => {
+    await show(page, 'Show info');
+    await page.focus('.isa-toast__close');
+    await toasts(page).hover();
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(20000);
+    assert.equal(await toasts(page).count(), 1);
+    await page.evaluate(() => document.activeElement.blur());
+    await page.clock.runFor(6500);
+    assert.equal(await toasts(page).count(), 0);
+  });
+  on('stays while hovered, after focus came and went', 'toast', { clock: true }, async (page) => {
+    await show(page, 'Show info');
+    await toasts(page).hover();
+    await page.focus('.isa-toast__close');
+    await page.evaluate(() => document.activeElement.blur());
+    await page.clock.runFor(20000);
+    assert.equal(await toasts(page).count(), 1);
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(6500);
+    assert.equal(await toasts(page).count(), 0);
+  });
+  on('stacked errors and a very long toast keep every close button reachable at 360px', 'toast', {}, async (page) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.evaluate(async () => {
+      const { showToast } = await import('/dist/isa.js');
+      for (let i = 1; i <= 10; i++) showToast(`Could not save result ${i}`, { variant: 'danger', title: 'Error' });
+    });
+    const region = page.locator('.isa-toast-region');
+    const box = await region.boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= 740, `region from ${box.y} to ${box.y + box.height}`);
+    assert.ok(await region.evaluate((el) => el.scrollHeight > el.clientHeight), 'region scrolls');
+    for (let i = 0; i < 10; i++) {
+      const close = page.locator('.isa-toast__close').nth(i);
+      await close.focus();
+      const r = await close.evaluate((el) => { const a = el.getBoundingClientRect(); const b = el.closest('.isa-toast-region').getBoundingClientRect(); return a.top >= b.top - 1 && a.bottom <= b.bottom + 1; });
+      assert.ok(r, `close button ${i + 1} is inside the visible region`);
+    }
+    await page.evaluate(async () => (await import('/dist/isa.js')).showToast('word '.repeat(600), { variant: 'danger' }));
+    const after = await region.boundingBox();
+    assert.ok(after.y >= 0 && after.y + after.height <= 740);
+  });
+  on('closing moves focus to the next toast, then back to the page', 'toast', {}, async (page) => {
+    await page.evaluate(async () => { const { showToast } = await import('/dist/isa.js'); showToast('One', { duration: 0 }); showToast('Two', { duration: 0 }); });
+    await page.focus('button[data-isa-toast-variant="success"]');
+    await page.focus('.isa-toast__close');
+    await page.keyboard.press('Enter');
+    assert.equal(await toasts(page).count(), 1);
+    assert.equal(await page.evaluate(() => document.activeElement.classList.contains('isa-toast__close')), true);
+    await page.keyboard.press('Enter');
+    assert.equal(await toasts(page).count(), 0);
+    assert.notEqual(await page.evaluate(() => document.activeElement.tagName), 'BODY');
+  });
   on('error is an alert, stays, and closes with its button', 'toast', { clock: true }, async (page) => {
     await show(page, 'Show error (stays until closed)');
     await page.clock.runFor(60000);
