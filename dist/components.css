@@ -679,9 +679,12 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 
 /* Label with an info tooltip. A <label> may hold only its own control, so the button sits beside it:
    wrap both in .isa-label-row. In a fieldset the legend itself is the row (see docs). The negative margin
-   keeps the 36px button from making the label line taller; its tap area stays 44px. */
+   keeps the 36px button from making the label line taller; its tap area stays 44px. The button then overlaps the
+   control below, and a positioned control (select, picker) would paint over its focus ring, so the tooltip
+   moves up while it has focus. */
 .isa-label-row { display: flex; align-items: center; gap: var(--isa-space-1); }
 .isa-label-row > .isa-tooltip { margin-block: calc(var(--isa-space-2) * -1); }
+.isa-label-row > .isa-tooltip:focus-within { z-index: 1; }
 
 /* Checkbox and radio: native controls in the brand color, whole row tappable. */
 .isa-check {

@@ -1,4 +1,5 @@
 import { SelectField } from '../react/index.js';
+import { expect, userEvent } from 'storybook/test';
 
 const countries = (
   <>
@@ -50,6 +51,18 @@ export const WithTooltip = {
         <option value="large">Large</option>
       </>
     ),
+  },
+};
+export const TooltipFocusRingVisible = {
+  args: { ...WithTooltip.args },
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    const button = canvasElement.ownerDocument.activeElement;
+    const box = button.getBoundingClientRect();
+    const ring = parseFloat(getComputedStyle(button).outlineOffset) + parseFloat(getComputedStyle(button).outlineWidth);
+    // The select sits below the button and must not paint over the bottom of its focus ring.
+    const hit = canvasElement.ownerDocument.elementFromPoint(box.left + box.width / 2, box.bottom + ring - 0.5);
+    await expect(button.contains(hit)).toBe(true);
   },
 };
 export const LongLabel = {
