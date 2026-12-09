@@ -4,6 +4,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Dev only: Storybook stories for Avatar, Dialog, Drawer, EmptyState, Spinner, Theme, Toast and Tooltip.
+- Dev only: Storybook stories for TextArea, SelectField, Checkbox, Radio and Fieldset, with keyboard, pointer and 44px touch target tests.
 
 ## 0.24.0 (2026-12-04)
 - New: alpha primitives for overlay and shadow colors. `overlay.backdrop` and `shadow.md`/`shadow.lg` now reference alpha primitives with the same resolved values.
