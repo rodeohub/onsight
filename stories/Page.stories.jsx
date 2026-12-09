@@ -147,20 +147,23 @@ export const Default = {
 };
 
 // The skip link is off screen until the keyboard reaches it. Enter follows it to #main.
-// That the next Tab then lands inside main needs real keyboard input, which a play function cannot send.
 export const SkipLinkFocused = {
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const skip = canvas.getByRole('link', { name: 'Skip to content' });
     await expect(skip.getBoundingClientRect().bottom).toBeLessThanOrEqual(0);
     await userEvent.tab();
     await expect(skip).toHaveFocus();
     await waitFor(() => expect(skip.getBoundingClientRect().top).toBeGreaterThanOrEqual(0));
+    await expect(skip.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    await expect(getComputedStyle(skip).outlineColor).toBe(tokenColor(canvasElement, '--isa-color-border-focus'));
+    await expect(getComputedStyle(skip).outlineStyle).toBe('solid');
 
     const before = window.location.href;
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(window.location.hash).toBe('#main'));
-    // The link gives up focus, so it hides again.
-    await waitFor(() => expect(skip).not.toHaveFocus());
+    // Focus moves into main, so the link hides again.
+    await waitFor(() => expect(canvas.getByRole('main')).toHaveFocus());
+    await expect(skip).not.toHaveFocus();
     // Leave the address as it was, and focus the link again so the story shows it.
     window.history.replaceState(window.history.state, '', before);
     skip.focus();

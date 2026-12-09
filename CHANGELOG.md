@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
+## Unreleased
+- Fix: the skip link now moves focus to `<main>`. React `Main` sets `tabIndex={-1}`; in plain HTML add `tabindex="-1"` to `<main id="main">`. The ring on main itself is hidden, since only the skip link focuses it.
+- Fix: the skip link is at least 44px high and shows the Onsight focus ring (`border.focus`), not the browser default.
+
 ## 0.25.1 (2026-12-09)
 - Fix: a Drawer placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode.
 - Fix: in React Pagination with `getHref`, the disabled Previous or Next now has `role="link"`, so its name is valid for screen readers.

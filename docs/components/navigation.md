@@ -26,7 +26,7 @@ Header: brand link, navigation list (from 768px), actions, menu button (below 76
 
 ## 5. API
 HTML: see `components/navigation.examples.html`.
-- `<a class="isa-skip-link" href="#main">Skip to content</a>` and `<main id="main">`.
+- `<a class="isa-skip-link" href="#main">Skip to content</a>` and `<main id="main" tabindex="-1">`. The `tabindex="-1"` lets the skip link move focus into main (React `Main` sets it).
 - `<header class="isa-header" data-isa-surface="brand">` with `isa-header__brand`, `<nav class="isa-header__nav" aria-label="Main">` holding `<ul class="isa-nav">`, `isa-header__actions`, and `<button class="isa-header__menu-button" aria-label="Menu" data-isa-dialog-open="menu-id">` that opens an `isa-drawer` containing the same links as `<ul class="isa-nav isa-nav--vertical">`. Put the drawer after the `<header>`, not inside it.
 - Links: `<a class="isa-nav__link" href="..." aria-current="page">` on the current page.
 - Icon buttons in the header (theme switch, search): `<button class="isa-header__button" aria-label="...">` inside `isa-header__actions`.
@@ -60,7 +60,7 @@ Links: default, hover, current page, focus. Menu: closed, open (Drawer).
 <Header brand={<Logo />} brandLabel="Sport Hub home" linkAs={Link}
         items={[{ href: "/", label: "Home" }, { href: "/rankings", label: "Rankings", current: path === "/rankings" }]}
         actions={<UserMenu />} />
-<main id="main">...</main>
+<main id="main" tabindex="-1">...</main>
 <Footer linkAs={Link} links={[{ href: "/faq", label: "Frequently asked questions" }]} note="International Slackline Association" />
 ```
 

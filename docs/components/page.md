@@ -26,7 +26,7 @@ HTML:
   <a class="isa-skip-link" href="#main">Skip to content</a>
   <div class="isa-page">
     <header class="isa-header">...</header>
-    <main id="main" class="isa-main">
+    <main id="main" class="isa-main" tabindex="-1">
       <div class="isa-page-title"><h1>Title</h1><p>Lead text.</p></div>
       <figure class="isa-hero"><img src="..." alt="..."><figcaption>Caption</figcaption></figure>
       <section>...</section>
