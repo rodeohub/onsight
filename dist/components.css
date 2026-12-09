@@ -493,6 +493,9 @@ html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not sc
   line-height: var(--isa-font-line-height-normal);
   overflow: hidden;
 }
+/* The panel is not part of the surface around it, so its focus ring does not follow an ancestor's
+   data-isa-surface. :where() has no specificity: the attribute on the drawer itself still wins. */
+:where(.isa-drawer) { --isa-focus-color: var(--isa-color-border-focus); }
 .isa-drawer--start { margin: 0 auto 0 0; }
 .isa-drawer[open] { display: flex; flex-direction: column; }
 .isa-drawer::backdrop { background-color: var(--isa-color-overlay-backdrop); }

@@ -15,7 +15,7 @@ Not for: confirmations or short forms that need an answer (use a Dialog), or con
 Dimmed backdrop; panel with a header (title and close button) and a scrolling body. 320px wide, never wider than the screen minus 48px so the page stays visible behind it.
 
 ## 4. Tokens used
-`surface.default`, `text.default`, `border.default`, `overlay.backdrop`, `shadow.lg`, `space.*`. Component local: `--isa-drawer-size-max`.
+`surface.default`, `text.default`, `border.default`, `border.focus`, `overlay.backdrop`, `shadow.lg`, `space.*`. Component local: `--isa-drawer-size-max`.
 
 ## 5. API
 HTML: a native `<dialog class="isa-drawer" id="..." aria-labelledby="title-id">` with `isa-drawer__header` (an `<h2 class="isa-drawer__title">` and a close button) and `isa-drawer__body`. `isa-drawer--start` opens on the left. Open and close exactly like a Dialog: `data-isa-dialog-open="id"`, `data-isa-dialog-close`, or `showModal()` and `close()`.
@@ -35,6 +35,8 @@ Closed, open.
 
 ## 7. Accessibility
 Same as Dialog: focus stays inside, Escape closes, the page behind is inert and does not scroll, focus returns to the opener. The title names the drawer. Close the drawer when a navigation link inside it is followed.
+
+The drawer uses the normal focus ring (`border.focus`), also when it sits inside a `data-isa-surface="brand"` or `"inverse"` area. Only a `data-isa-surface` attribute on the drawer itself changes it: add one if your project gives the panel a brand or inverse background.
 
 ## 8. Example
 ```jsx
