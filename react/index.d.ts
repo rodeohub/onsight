@@ -314,6 +314,8 @@ export interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   linkAs?: React.ElementType;
   /** Extra controls on the right (user menu, sign in). */
   actions?: React.ReactNode;
+  /** Controls that go in the phone menu (below 768px), under the links. Give a text action in `actions` the class `isa-header__bar-action` (hidden below 768px) and repeat it here. */
+  menuActions?: React.ReactNode;
   navLabel?: string;
   menuLabel?: string;
   closeLabel?: string;
