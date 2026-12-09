@@ -190,6 +190,19 @@ export const ResetOnPhone = {
   },
 };
 
+// Text typed into the Autocomplete without picking an option is not a value, but Reset clears it too.
+export const ResetClearsUnpickedText = {
+  args: { defaultOpen: true },
+  play: async ({ canvas, userEvent }) => {
+    const country = canvas.getByRole('combobox', { name: 'Country' });
+    await userEvent.type(country, 'Bra');
+    await expect(country).toHaveValue('Bra');
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(canvas.getByRole('combobox', { name: 'Country' })).toHaveValue('');
+    await expect(canvas.getByRole('status')).toHaveTextContent('Showing 4 of 4 athletes');
+  },
+};
+
 // Without onReset there is no Reset button.
 export const WithoutReset = {
   args: { onReset: undefined, defaultOpen: true },

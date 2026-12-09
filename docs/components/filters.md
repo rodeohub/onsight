@@ -26,7 +26,7 @@ React: `import { Filters } from "@slacklineinternational/onsight/react"`.
 | --- | --- | --- |
 | `label` | name of the group for screen readers | required |
 | `children` | the fields: `TextField`, `SelectField`, `Autocomplete` | |
-| `onReset` | shows the Reset button and is called by it | |
+| `onReset` | shows the Reset button and is called by it; afterwards the fields remount, so typed text that was never picked in an Autocomplete is cleared too | |
 | `activeCount` | number of filters in use, shown on the phone button: "Filters (2)" | 0 |
 | `toggleLabel`, `resetLabel` | texts for translation | `Filters`, `Reset` |
 | `defaultOpen` | open on phones from the start | `false` |
