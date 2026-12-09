@@ -3,8 +3,8 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button, Header, ThemeToggle, useTheme } from '../react/index.js';
 
 // The switch remembers the choice in localStorage and sets data-theme on <html>.
-// The Mode toolbar sets data-theme too. Changing it after a story has loaded does not
-// update the switch; reload the story after changing the mode.
+// The Mode toolbar sets data-theme too. The switch follows every change of data-theme and of the device
+// setting (in system mode), so it also stays right when the toolbar or another switch changes the mode.
 const KEY = 'isa-theme';
 const clearChoice = () => localStorage.removeItem(KEY);
 const theme = () => document.documentElement.dataset.theme;
@@ -93,7 +93,7 @@ export const SavedChoice = {
   },
 };
 
-// Outside the header: a normal button with the words "Dark mode".
+// Outside the header: a normal button with the words "Dark mode" (showLabel). Pressed shows the selected colors and a border.
 export const VisibleLabel = {
   args: { showLabel: true },
   play: async ({ canvasElement }) => {
@@ -167,4 +167,59 @@ export const Disabled = {
 // A long translated name wraps inside the button on a phone.
 export const LongLabel = {
   args: { showLabel: true, label: 'Use dark mode on this device for all rankings, results and athlete pages' },
+};
+
+// Two switches on one page stay in step: clicking one updates the other.
+export const TwoSwitches = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--isa-space-3)' }}>
+      <ThemeToggle showLabel label="Dark mode (first)" />
+      <ThemeToggle showLabel label="Dark mode (second)" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const first = canvas.getByRole('button', { name: /first/ });
+    const second = canvas.getByRole('button', { name: /second/ });
+    const dark = await startMode(first);
+    await waitFor(() => expect(second).toHaveAttribute('aria-pressed', String(dark)));
+    await userEvent.click(first);
+    await waitFor(() => expect(second).toHaveAttribute('aria-pressed', String(!dark)));
+    await expectChoice(first, !dark);
+    await userEvent.click(second);
+    await waitFor(() => expect(first).toHaveAttribute('aria-pressed', String(dark)));
+    await expectChoice(second, dark);
+  },
+};
+
+// A script that sets data-theme (here the play function) updates the switch.
+export const OutsideChange = {
+  args: { showLabel: true },
+  play: async ({ canvasElement }) => {
+    const button = toggleIn(canvasElement);
+    await startMode(button);
+    document.documentElement.dataset.theme = 'dark';
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+    document.documentElement.dataset.theme = 'light';
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'));
+  },
+};
+
+// Pressed with a visible label, in the mode the toolbar sets.
+export const PressedWithLabel = {
+  args: { showLabel: true },
+  beforeEach: () => localStorage.setItem(KEY, 'dark'),
+  play: async ({ canvasElement }) => {
+    await expectChoice(toggleIn(canvasElement), true);
+  },
+};
+
+// A disabled switch in the header has its own style (no hover, no pressed ring).
+export const InHeaderDisabled = {
+  render: () => (
+    <Header brand="Sport Hub" brandHref="#home" actions={<ThemeToggle className="isa-header__button" disabled />} />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(toggleIn(canvasElement)).toBeDisabled();
+  },
 };
