@@ -19,4 +19,6 @@
   .isa-filters__fields,
   .isa-filters__toggle[aria-expanded="false"] + .isa-filters__fields { display: flex; flex-flow: row wrap; align-items: flex-end; }
   .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-filter-size-min); width: auto; max-width: var(--isa-filter-size-max); }
+  /* A long Reset label wraps inside the button instead of squeezing the fields. */
+  .isa-filters__fields > .isa-button { max-width: var(--isa-filter-size-max); }
 }

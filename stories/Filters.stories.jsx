@@ -266,6 +266,36 @@ export const LongLabelsWide = {
   },
 };
 
+// A very long Reset label wraps inside the button (at most the width of a field). The fields keep their size and the selected option is not cut off.
+export const VeryLongResetLabel = {
+  args: {
+    defaultOpen: true,
+    resetLabel: 'Reset all filters and show every athlete again',
+    initialValues: { discipline: 'Freestyle Highline' },
+  },
+  globals: desktop,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const { group } = parts(canvasElement);
+    await noSidewaysScroll();
+    // Without the cap on the button, this label leaves the fields at about 10rem (160px) and cuts off "Freestyle Highline".
+    const minWidth = 14 * 16;
+    const fields = [...group.querySelectorAll(':scope > .isa-field')];
+    await expect(fields).toHaveLength(3);
+    for (const field of fields) {
+      await expect(Math.round(field.getBoundingClientRect().width)).toBeGreaterThanOrEqual(minWidth);
+    }
+    const reset = canvas.getByRole('button', { name: /^Reset all filters/ });
+    const box = reset.getBoundingClientRect();
+    await expect(box.width).toBeLessThanOrEqual(16 * 16);
+    await expect(box.height).toBeGreaterThanOrEqual(44);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(reset).toHaveFocus();
+  },
+};
+
 export const DarkMode = {
   args: { defaultOpen: true, initialValues: { discipline: 'Speed Highline' } },
   globals: { mode: 'dark' },

@@ -13,7 +13,7 @@
   },
   "size": {
     "$type": "dimension",
-    "touch-target": { "$value": "2.75rem", "$description": "44px minimum for anything tappable (WCAG 2.5.5 / Apple HIG)." },
+    "touch-target": { "$value": "2.75rem", "$description": "44px on one side (width or height) of anything tappable; at least 36px on the other (WCAG 2.5.5 / Apple HIG)." },
     "control-sm": { "$value": "2.25rem", "$description": "Visual height of small controls (36px). The tappable area is still extended to touch-target." },
     "focus-ring-width": { "$value": "2px" },
     "focus-ring-offset": { "$value": "2px" },

@@ -28,7 +28,7 @@ React: `import { Filters } from "@slacklineinternational/onsight/react"`.
 | `children` | the fields: `TextField`, `SelectField`, `Autocomplete` | |
 | `onReset` | shows the Reset button and is called by it; afterwards the fields remount, so typed text that was never picked in an Autocomplete is cleared too | |
 | `activeCount` | number of filters in use, shown on the phone button: "Filters (2)" | 0 |
-| `toggleLabel`, `resetLabel` | texts for translation | `Filters`, `Reset` |
+| `toggleLabel`, `resetLabel` | texts for translation; a long Reset label wraps inside the button, which is never wider than a field, so the fields keep their size | `Filters`, `Reset` |
 | `defaultOpen` | open on phones from the start | `false` |
 
 ## 6. States
