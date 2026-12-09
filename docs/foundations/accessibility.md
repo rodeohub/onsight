@@ -8,7 +8,7 @@ Minimum: WCAG 2.2 AA (Roberto, 2026-11-14). `npm run check` proves the color rol
 - Links in running text are underlined (color alone is not enough).
 - Keyboard: everything works with Tab, Enter, Space and Escape. Modals trap focus and return it on close.
 - Forms: every input has a visible `<label>`; help and error text linked with `aria-describedby`; errors say how to fix.
-- Touch targets: AA requires 24px; our house rule is 44px. Text resizable to 200% and layouts usable at 320px wide without horizontal scrolling.
+- Touch targets: AA requires 24px; our house rule is 44px on one side (width or height) and at least 36px on the other, with at least 8px between targets. Text resizable to 200% and layouts usable at 320px wide without horizontal scrolling.
 - Images: meaningful `alt`; decorative images `alt=""`. Icon-only buttons need `aria-label`.
 - Motion: honour `prefers-reduced-motion`.
 - Language: set `lang` on `<html>` (and on passages in another language).
