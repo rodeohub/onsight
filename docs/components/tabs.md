@@ -37,7 +37,8 @@ React: `import { Tabs } from "@slacklineinternational/onsight/react"` (a client 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `tabs` | `{ id, label, disabled?, content? }[]` | required |
-| `value` / `defaultValue` | selected tab id (controlled / uncontrolled) | first enabled tab |
+| `value` / `defaultValue` | selected tab id (controlled / uncontrolled); a `defaultValue` that is disabled or unknown falls back to the first enabled tab | first enabled tab |
+| `onKeyDown` | key handler for the tab list; it runs first, and if it calls `preventDefault` the tabs ignore that key | |
 | `onChange` | `(id) => void` | |
 | `variant` | `underline`, `pill` | `underline` |
 | `size` | `medium`, `large` | `medium` |
@@ -49,7 +50,7 @@ If no tab has `content`, only the tab row is rendered and you show the content y
 Default, hover, selected, focus (ring drawn inside the tab), disabled.
 
 ## 7. Accessibility
-- Keyboard: Tab moves into the list (to the selected tab) and out to the panel; Left and Right arrows move between tabs and select them; Home and End jump to the first and last.
+- Keyboard: Tab moves into the list (to the selected tab) and out to the panel; Left and Right arrows move between tabs and select them; Home and End jump to the first and last. Keys pressed with Alt, Ctrl or Meta are left to the browser (Alt+Left is Back). Arrows move from the tab that has focus. The tab that gets selected by keyboard, and the selected tab at load, scroll into view in the row.
 - The tab list needs a name (`aria-label`).
 - Selection is shown by an underline or outline plus color, never color alone.
 - If tabs change the URL or load a new page, use the links form with `aria-current="page"`, not `role="tab"`.
