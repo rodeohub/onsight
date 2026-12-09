@@ -432,6 +432,9 @@
   line-height: var(--isa-font-line-height-normal);
   overflow: hidden;
 }
+/* The panel is not part of the surface around it, so its focus ring does not follow an ancestor's
+   data-isa-surface. :where() has no specificity: the attribute on the dialog itself still wins. */
+:where(.isa-dialog) { --isa-focus-color: var(--isa-color-border-focus); }
 .isa-dialog[open] { display: flex; flex-direction: column; }
 .isa-dialog::backdrop { background-color: var(--isa-color-overlay-backdrop); }
 html:has(.isa-dialog[open]) { overflow: hidden; } /* the page behind does not scroll */

@@ -15,7 +15,7 @@ Use it sparingly. Not for: long forms or anything with several steps (use a page
 Dimmed backdrop, panel with a header (title and close button), body (scrolls if long), and an optional footer with the actions.
 
 ## 4. Tokens used
-`surface.default`, `text.default`, `overlay.backdrop`, `shadow.lg`, `radius.lg`, `space.*`, plus the Button tokens. Component local: `--isa-dialog-size-max`.
+`surface.default`, `text.default`, `border.focus`, `overlay.backdrop`, `shadow.lg`, `radius.lg`, `space.*`, plus the Button tokens. Component local: `--isa-dialog-size-max`.
 
 ## 5. API
 HTML: a native `<dialog class="isa-dialog" id="..." aria-labelledby="title-id">` containing `isa-dialog__header` (with `<h2 class="isa-dialog__title">` and a close button), `isa-dialog__body`, and optionally `isa-dialog__footer`.
@@ -43,6 +43,7 @@ Closed, open. On phones (below 640px) the footer buttons are full width, main ac
 - Focus starts on the first focusable element. In a form dialog put `autofocus` on the first field. In a confirmation, the safe choice should come first in the footer.
 - Button order in the markup: secondary first, main action last. Label buttons with what they do ("Withdraw", "Keep my place"), not "Yes" and "No".
 - Destructive confirmations use the `danger` button and say what will happen and whether it can be undone.
+- The dialog uses the normal focus ring (`border.focus`), also when it sits inside a `data-isa-surface="brand"` or `"inverse"` area. Only a `data-isa-surface` attribute on the dialog itself changes it: add one if your project gives the panel a brand or inverse background.
 - Do not open a dialog from a dialog.
 
 ## 8. Example

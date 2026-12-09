@@ -4,6 +4,7 @@ Versions follow semantic versioning: MAJOR for changes that can break projects (
 
 ## Unreleased
 - Fix: the focus ring of the info button in a field label is no longer partly hidden by a SelectField or MultiSelectField below it.
+- Fix: a Dialog placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode (ISA-122).
 - Fix: React `Fieldset` now merges a project's own `aria-describedby` with its help and error ids, as the other form fields do. Before, it replaced the project's value.
 
 ## 0.25.1 (2026-12-09)
