@@ -88,7 +88,7 @@ This table records decisions by date, including the rationale and who made each 
 
 ## Pending actions
 - **Verification trial (started 2026-12-03):** after the next few component changes, decide whether `test:behavior` and `verify-onsight` stay. To remove: `scripts/behavior-harness.mjs`, `scripts/test-behavior.mjs`, the script in `package.json`, the CI step, and `verify-onsight` in `.claude/skills/` and `.agents/skills/`.
-- **Storybook stories (go-ahead needed per batch):** done: Button, Badge, Alert, TextField, Card (approved by Roberto 2026-11-23) Autocomplete (approved 2026-12-01), Table and FileField (approved 2026-12-03), MultiSelectField and MenuSelectField (new components, 2026-12-03); 96 tests, accessibility violations fail the run. The other React components have none yet (Avatar, Breadcrumbs, Dialog, Drawer, EmptyState, Fieldset, Filters, Navigation and Header/Footer, Page, Pagination, Spinner, Tabs, Theme, Toast, Tooltip, TextArea, SelectField, Checkbox, Radio). Planned in batches: forms, navigation, overlays. Do not write more until Roberto says so.
+- **Storybook stories (go-ahead needed per batch):** done: Button, Badge, Alert, TextField, Card (approved by Roberto 2026-11-23) Autocomplete (approved 2026-12-01), Table and FileField (approved 2026-12-03), MultiSelectField and MenuSelectField (new components, 2026-12-03), Avatar, Dialog, Drawer, EmptyState, Spinner, Theme, Toast and Tooltip (ISA-56, approved 2026-11-24, written 2026-12-09); 174 tests, accessibility violations fail the run. One exception: the axe rule `scrollable-region-focusable` is off on the Dialog LongContent story until the component is fixed (Roberto, 2026-12-09). The other React components have none yet (Breadcrumbs, Fieldset, Filters, Navigation and Header/Footer, Page, Pagination, Tabs, TextArea, SelectField, Checkbox, Radio). Planned in batches: forms, navigation (the overlays batch is done). Do not write more until Roberto says so.
 - **Missing logos:** more may follow (for example ISA Nature). Roberto provides the SVGs; they go into `assets/logos/` (list in `assets/logos/README.md`, Still missing).
 
 ## Open questions
@@ -102,4 +102,4 @@ This table records decisions by date, including the rationale and who made each 
 1. Dark mode follow-ups: a Dark mode in the Figma `Color` collection (needs a paid Figma plan: Starter allows one mode), hover and focus states checked by hand in dark.
 2. If the Sport Hub migrates later (separate project): a class map from default Tailwind colors to roles.
 3. Possible component: number field with steppers. (The multi-select dropdown was built as Multiselect, 2026-12-03.)
-4. Storybook is installed and hosted (2026-11-23), with 10 components. Next, when Roberto says so: stories for the rest, then visual regression (open question 5).
+4. Storybook is installed and hosted (2026-11-23), with 18 components. Next, when Roberto says so: stories for the rest, then visual regression (open question 5).

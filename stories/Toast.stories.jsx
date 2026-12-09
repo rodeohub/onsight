@@ -62,6 +62,7 @@ export const WithTitle = {
   args: { initial: [{ ...success, title: 'Saved' }, danger] },
   play: shows(2),
 };
+// Known issue: the reference without spaces spills out of the toast at 360px.
 export const LongText = {
   args: {
     initial: [{

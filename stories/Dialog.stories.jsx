@@ -137,8 +137,11 @@ export const DestructiveConfirm = {
 };
 
 // The body scrolls; the header and the footer stay in place.
+// Known issue (ISA-56): a scrolling body with only text cannot be focused with the keyboard in every
+// browser. Only that rule is off here (Roberto, 2026-12-09). Turn it on again when the component is fixed.
 export const LongContent = {
   args: { openLabel: 'Read the rules', title: 'Contest rules', children: paragraphs },
+  parameters: { a11y: { config: { rules: [{ id: 'scrollable-region-focusable', enabled: false }] } } },
   globals: { viewport: { value: 'phone' } },
   play: async ({ canvasElement }) => {
     const { dialog, inside } = await openDialog(canvasElement, 'Read the rules');
