@@ -87,7 +87,31 @@ export const Stacked = {
 // More toasts than fit on a phone screen.
 export const ManyOnPhone = {
   args: { initial: Array.from({ length: 10 }, (_, i) => ({ ...danger, title: `Could not save result ${i + 1}` })) },
-  play: shows(10),
+  play: async ({ canvasElement }) => {
+    const { region, toasts } = parts(canvasElement);
+    await waitFor(() => expect(toasts()).toHaveLength(10));
+    // The region scrolls instead of growing off screen, and the first and last close buttons are reachable.
+    await expect(region.scrollHeight).toBeGreaterThan(region.clientHeight);
+    await expect(region.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+    const closes = within(region).getAllByRole('button', { name: 'Close' });
+    closes[9].focus();
+    await expect(closes[9]).toHaveFocus();
+    await expect(closes[9].getBoundingClientRect().bottom).toBeLessThanOrEqual(region.getBoundingClientRect().bottom + 1);
+  },
+};
+
+// One toast taller than the region: it scrolls, and its close button is at the top.
+export const VeryLongToast = {
+  args: { initial: [{ ...danger, message: 'Complete your athlete profile, upload your insurance document and confirm your disciplines before the deadline. '.repeat(12) }] },
+  play: async ({ canvasElement }) => {
+    const { region, toasts } = parts(canvasElement);
+    await waitFor(() => expect(toasts()).toHaveLength(1));
+    await expect(region.scrollHeight).toBeGreaterThan(region.clientHeight);
+    await expect(region.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+    const close = within(region).getByRole('button', { name: 'Close' });
+    region.scrollTop = 0;
+    await expect(close.getBoundingClientRect().top).toBeGreaterThanOrEqual(region.getBoundingClientRect().top);
+  },
 };
 
 export const CloseButton = {
@@ -138,6 +162,58 @@ export const PauseOnFocus = {
     await expect(toasts()).toHaveLength(1);
     close.blur();
     await gone(toasts);
+  },
+};
+
+// Issue ISA-104, case 1: focus the close button, then hover and leave. Focus is still inside, so the toast stays.
+export const FocusThenHover = {
+  args: { duration: 800 },
+  play: async ({ canvasElement }) => {
+    const { trigger, toasts } = parts(canvasElement);
+    await userEvent.click(trigger);
+    const close = within(toasts()[0]).getByRole('button', { name: 'Close' });
+    close.focus();
+    await userEvent.hover(toasts()[0]);
+    await userEvent.unhover(toasts()[0]);
+    await wait(1600);
+    await expect(toasts()).toHaveLength(1);
+    close.blur();
+    await gone(toasts);
+  },
+};
+
+// Issue ISA-104, case 2: hover, focus the close button, then move focus away. The pointer is still over it, so it stays.
+export const HoverThenFocus = {
+  args: { duration: 800 },
+  play: async ({ canvasElement }) => {
+    const { trigger, toasts } = parts(canvasElement);
+    await userEvent.click(trigger);
+    await userEvent.hover(toasts()[0]);
+    const close = within(toasts()[0]).getByRole('button', { name: 'Close' });
+    close.focus();
+    close.blur();
+    await wait(1600);
+    await expect(toasts()).toHaveLength(1);
+    await userEvent.unhover(toasts()[0]);
+    await gone(toasts);
+  },
+};
+
+// After closing, focus goes to the next toast's close button, then the previous one, then back to the page.
+export const FocusAfterClose = {
+  args: { initial: [success, info] },
+  play: async ({ canvasElement }) => {
+    const { trigger, toasts } = parts(canvasElement);
+    await waitFor(() => expect(toasts()).toHaveLength(2));
+    trigger.focus();
+    const [first, second] = toasts().map((t) => within(t).getByRole('button', { name: 'Close' }));
+    first.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(toasts()).toHaveLength(1);
+    await expect(second).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(toasts()).toHaveLength(0);
+    await expect(trigger).toHaveFocus();
   },
 };
 
