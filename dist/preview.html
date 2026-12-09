@@ -48,7 +48,7 @@ td.ondark{background:#151515}
 <ul class="plain">
 <li><strong>One source.</strong> Colors, fonts and sizes are defined once, as tokens, in this repository. Projects use the named roles, never their own values.</li>
 <li><strong>Readable for everyone.</strong> WCAG 2.2 AA at least: text contrast 4.5:1, a visible focus ring, links underlined, meaning never by color alone.</li>
-<li><strong>Phones first.</strong> Every screen works at 360px wide. Anything tappable is at least 44px.</li>
+<li><strong>Phones first.</strong> Every screen works at 360px wide. Touch targets are 44px on one side (width or height) and at least 36px on the other, with at least 8px between targets.</li>
 <li><strong>Two fonts.</strong> Barlow Condensed for headings, Barlow for everything else. The same two for print and slides.</li>
 <li><strong>Light and dark.</strong> Every role has a light and a dark value. A project opts in to dark mode and offers a switch.</li>
 <li><strong>Reuse before you create.</strong> Use the components on this page. A new pattern is a decision for people, not for an agent alone.</li>
@@ -444,6 +444,17 @@ td.ondark{background:#151515}
     <label class="isa-check"><input type="checkbox" checked> <span>Freestyle Highline</span></label>
     <label class="isa-check"><input type="checkbox"> <span>Speed Highline</span></label>
     <label class="isa-check"><input type="checkbox" disabled> <span>Rigging (not offered at this event)</span></label>
+  </fieldset>
+  <!-- Disabled fieldset: the legend dims like the options; the info button in the first legend stays enabled. -->
+  <fieldset class="isa-fieldset" disabled aria-labelledby="ex-dis-legend">
+    <legend class="isa-label isa-label-row"><span id="ex-dis-legend">Disciplines</span>
+      <span class="isa-tooltip">
+        <button type="button" class="isa-button isa-button--ghost isa-button--icon isa-button--small" aria-label="About disciplines" aria-describedby="ex-dis-tip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+        <span class="isa-tooltip__content" role="tooltip" id="ex-dis-tip">Each discipline has its own ranking.</span>
+      </span>
+    </legend>
+    <label class="isa-check"><input type="checkbox" checked> <span>Speed Highline</span></label>
+    <label class="isa-check"><input type="checkbox"> <span>Trickline</span></label>
   </fieldset>
   <!-- Fieldset with a tooltip: the legend is the row, and aria-labelledby names the group by the legend text only. -->
   <fieldset class="isa-fieldset" aria-labelledby="ex-format-legend">

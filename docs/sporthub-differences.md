@@ -176,7 +176,7 @@ Other changes:
 ## 18. Accessibility rules that affect all screens
 - WCAG 2.2 AA is the minimum. Body text `neutral-700` (6.48:1) and headings `neutral-600` (4.95:1) pass today; the items listed above do not.
 - Every interactive element needs a visible focus ring. The Sport Hub has 3 `outline: none` rules and no `:focus-visible` styles.
-- Touch targets at least 44px (house rule, stricter than AA's 24px).
+- Touch targets: 44px on one side (width or height) and at least 36px on the other, with at least 8px between targets (house rule, stricter than AA's 24px).
 - Links inside text are underlined.
 - Screens must work at 320 to 360px wide.
 

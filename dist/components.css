@@ -693,6 +693,10 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
 .isa-label-row { display: flex; align-items: center; gap: var(--isa-space-1); }
 .isa-label-row > .isa-tooltip { margin-block: calc(var(--isa-space-2) * -1); }
 .isa-label-row > .isa-tooltip:focus-within { z-index: 1; }
+/* A legend with a tooltip is not a flex row: the text flows and the button follows the last word, also when
+   the legend wraps. The space before the button keeps its focus ring off the text. */
+legend.isa-label-row { display: block; }
+legend.isa-label-row > .isa-tooltip { display: inline-flex; vertical-align: middle; margin-inline-start: var(--isa-space-2); }
 
 /* Checkbox and radio: native controls in the brand color, whole row tappable. */
 .isa-check {
@@ -731,6 +735,9 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   border: 0;
 }
 .isa-fieldset > .isa-label { margin-bottom: var(--isa-space-1); }
+/* Disabled: the legend dims like the options. The info button in the first legend stays enabled (HTML). */
+.isa-fieldset:disabled > legend.isa-label,
+.isa-fieldset:disabled > legend.isa-label .isa-label__optional { color: var(--isa-color-field-fg-disabled); }
 .isa-fieldset > .isa-label-row { margin-bottom: var(--isa-space-2); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -758,6 +765,8 @@ textarea.isa-input { min-height: calc(var(--isa-size-touch-target) * 2); resize:
   .isa-filters__fields,
   .isa-filters__toggle[aria-expanded="false"] + .isa-filters__fields { display: flex; flex-flow: row wrap; align-items: flex-end; }
   .isa-filters__fields > .isa-field { flex: 1 1 var(--isa-filter-size-min); width: auto; max-width: var(--isa-filter-size-max); }
+  /* A long Reset label wraps inside the button instead of squeezing the fields. */
+  .isa-filters__fields > .isa-button { max-width: var(--isa-filter-size-max); }
 }
 
 /* Header, navigation, footer and skip link. Docs: docs/components/navigation.md.

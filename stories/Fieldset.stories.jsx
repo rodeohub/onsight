@@ -70,6 +70,15 @@ export const Disabled = {
     }
   },
 };
+export const DisabledWithTooltip = {
+  args: { disabled: true, optional: true, tooltip: 'Each discipline has its own ranking.', children: checkboxes('disciplines-disabled-tooltip', ['speed']) },
+  play: async ({ canvasElement }) => {
+    const fieldset = group(canvasElement, /^Disciplines/);
+    // The first legend is outside the disabled fieldset's reach, so the info button keeps working.
+    await expect(within(fieldset).getByRole('button', { name: 'About Disciplines' })).toBeEnabled();
+    for (const box of within(fieldset).getAllByRole('checkbox')) await expect(box).toBeDisabled();
+  },
+};
 export const LongLegend = {
   args: {
     legend: 'Which disciplines would you like to compete in at the European Slackline Championships next season?',
