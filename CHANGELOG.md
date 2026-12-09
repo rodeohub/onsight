@@ -3,6 +3,7 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- Fix: a Dialog placed inside a brand or inverse surface no longer inherits the white focus ring, which was invisible on its panel in light mode (ISA-122).
 - Fix: React `Fieldset` now merges a project's own `aria-describedby` with its help and error ids, as the other form fields do. Before, it replaced the project's value.
 
 ## 0.25.1 (2026-12-09)
