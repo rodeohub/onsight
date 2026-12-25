@@ -13,7 +13,7 @@ export default {
   args: { title: 'Swiss Highline Open', meta: 'Bern, Switzerland · 14 to 16 August', children: <p>Open competition for all levels, with a youth category.</p> },
   argTypes: { layout: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, mediaFit: { control: 'inline-radio', options: ['cover', 'contain', 'natural'] }, titleAs: { control: 'select', options: ['h2', 'h3', 'h4', 'h5', 'h6'] } },
   decorators: [(Story) => <div style={{ maxWidth: 720 }}><Story /></div>],
-  parameters: { viewport: { options: { small: { name: 'Small 600', styles: { width: '600px', height: '800px' } }, desktop: { name: 'Desktop 1024', styles: { width: '1024px', height: '768px' } } } } },
+  parameters: { viewport: { options: { phone: { name: 'Phone 360', styles: { width: '360px', height: '740px' } }, small: { name: 'Small 600', styles: { width: '600px', height: '800px' } }, desktop: { name: 'Desktop 1024', styles: { width: '1024px', height: '768px' } } } } },
 };
 
 export const Default = {};
@@ -134,10 +134,81 @@ export const ContainerNarrow = {
     await expectStacked(canvas.getByRole('article'));
   },
 };
-// A container gets no width from its content, so it needs the fallback width here.
+// A container gets no width from its content, so it must fill its parent: no collapse, no overflow.
+const noOverflow = async (canvas) => {
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  for (const card of canvas.getAllByRole('article')) {
+    await expect(box(card).width).toBeGreaterThan(100);
+    await expect(box(card).left).toBeGreaterThanOrEqual(0);
+  }
+};
 export const ContainerInFlexRow = {
   render: (args) => <div style={{ display: 'flex' }}>{inContainer(args)}</div>,
   args: { image, layout: 'horizontal' },
   globals: { viewport: { value: 'desktop' } },
-  play: async ({ canvas }) => { await expect(box(canvas.getByRole('article')).width).toBe(448); },
+  play: async ({ canvas }) => { await expect(box(canvas.getByRole('article')).width).toBe(720); },
+};
+export const ContainerInWrappersPhone = {
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+      <section>{inContainer(args)}</section>
+      <section>{inContainer(args)}</section>
+      <div style={{ gridColumn: '1 / -1', display: 'grid', placeItems: 'center' }}>{inContainer(args)}</div>
+    </div>
+  ),
+  args: { image, layout: 'horizontal', children: null },
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ canvas }) => noOverflow(canvas),
+};
+export const RestyledGridPhone = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <CardGrid style={{ justifyItems: 'center' }}><Card {...args} /></CardGrid>
+      <CardGrid style={{ display: 'flex' }}><Card {...args} /><Card {...args} /></CardGrid>
+    </div>
+  ),
+  args: { image, layout: 'horizontal', children: null },
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ canvas }) => noOverflow(canvas),
+};
+
+// An image instead of an avatar: no background, never wider than its share of the card.
+export const SmallMediaLargeImage = {
+  render: inContainer,
+  args: { ...athlete, media: undefined, image: { ...image, width: 600, height: 338 }, layout: 'horizontal' },
+  decorators: within(320),
+  play: async ({ canvas }) => {
+    const card = canvas.getByRole('article');
+    const { media, body } = parts(card);
+    await expect(getComputedStyle(media).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(box(media).width).toBeLessThanOrEqual(box(card).width * 0.6);
+    await expect(box(canvas.getByRole('img')).right).toBeLessThanOrEqual(box(body).left);
+    await expect(box(canvas.getByRole('img')).bottom).toBeLessThanOrEqual(box(card).bottom);
+  },
+};
+export const SmallMediaVeryNarrow = {
+  render: inContainer,
+  args: { ...athlete, layout: 'horizontal' },
+  globals: { viewport: { value: 'desktop' } },
+  decorators: within(240),
+  play: async ({ canvas }) => {
+    const card = canvas.getByRole('article');
+    await expectStacked(card);
+    await expect(box(parts(card).media).width).toBe(card.clientWidth); // the 60% cap is only for side by side
+  },
+};
+
+// Plain HTML only: React always puts the media first. The title link still covers the image.
+export const MediaAfterBody = {
+  render: () => (
+    <article className="isa-card">
+      <div className="isa-card__body"><h3 className="isa-card__title"><a className="isa-card__link" href="#">Swiss Highline Open</a></h3></div>
+      <div className="isa-card__media"><img {...image} /></div>
+    </article>
+  ),
+  decorators: within(320),
+  play: async ({ canvas }) => {
+    const img = box(canvas.getByRole('img'));
+    await expect(document.elementFromPoint(img.left + img.width / 2, img.top + img.height / 2)).toBe(canvas.getByRole('link'));
+  },
 };

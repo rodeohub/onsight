@@ -21,7 +21,7 @@
 }
 .isa-card__media:where(:not(.isa-card__media--natural)) > img,
 .isa-card__media:where(:not(.isa-card__media--natural)) > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Media after the body stays under the stretched title link. */
+/* Media after the body stays under the stretched title link. Fill images need the media first. */
 .isa-card__body ~ .isa-card__media { position: static; }
 /* Whole image, not cropped: the media background fills the space around it. */
 .isa-card__media--contain > img,
@@ -88,13 +88,19 @@
 .isa-card-container,
 .isa-card-grid > li:has(> .isa-card--horizontal) {
   container: isa-card / inline-size;
-  contain-intrinsic-inline-size: 28rem; /* a container has no width from its content: without this it collapses in a flex row or auto column */
+}
+/* A container gets no width from its content. It fills its parent instead; the intrinsic size keeps it from
+   collapsing where the parent asks the content (auto columns, table cells). :where() lets a project's own width win. */
+:where(.isa-card-container, .isa-card-grid > li:has(> .isa-card--horizontal)) {
+  box-sizing: border-box;
+  width: 100%;
+  contain-intrinsic-inline-size: min(17.5rem, 40vw); /* 40vw: two columns still fit on a phone */
 }
 @container isa-card (min-width: 28rem) {
   .isa-card--horizontal { flex-direction: row; }
   .isa-card--horizontal > .isa-card__media { width: 40%; aspect-ratio: auto; min-height: 100%; }
 }
-@container isa-card (max-width: 27.99rem) {
+@container isa-card (width < 28rem) {
   .isa-card--horizontal { flex-direction: column; }
   .isa-card--horizontal > .isa-card__media { width: auto; aspect-ratio: 16 / 9; min-height: 0; }
 }
@@ -103,7 +109,7 @@
   .isa-card--horizontal > .isa-card__media--natural { align-items: center; width: auto; max-width: 60%; aspect-ratio: auto; min-height: 100%; padding: var(--isa-space-4) 0 var(--isa-space-4) var(--isa-space-4); }
   .isa-card--horizontal > .isa-card__media--natural + .isa-card__body { justify-content: center; }
 }
-@container isa-card (max-width: 16.99rem) {
+@container isa-card (width < 17rem) {
   .isa-card--horizontal > .isa-card__media--natural { align-items: flex-start; max-width: none; aspect-ratio: auto; padding: var(--isa-space-4) var(--isa-space-4) 0; }
   .isa-card--horizontal > .isa-card__media--natural + .isa-card__body { justify-content: flex-start; }
 }
