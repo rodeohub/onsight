@@ -13,7 +13,7 @@ export default {
   args: { title: 'Swiss Highline Open', meta: 'Bern, Switzerland · 14 to 16 August', children: <p>Open competition for all levels, with a youth category.</p> },
   argTypes: { layout: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, mediaFit: { control: 'inline-radio', options: ['cover', 'contain', 'natural'] }, titleAs: { control: 'select', options: ['h2', 'h3', 'h4', 'h5', 'h6'] } },
   decorators: [(Story) => <div style={{ maxWidth: 720 }}><Story /></div>],
-  parameters: { viewport: { options: { desktop: { name: 'Desktop 1024', styles: { width: '1024px', height: '768px' } } } } },
+  parameters: { viewport: { options: { small: { name: 'Small 600', styles: { width: '600px', height: '800px' } }, desktop: { name: 'Desktop 1024', styles: { width: '1024px', height: '768px' } } } } },
 };
 
 export const Default = {};
@@ -75,6 +75,7 @@ export const SmallMedia = {
 export const SmallMediaHorizontal = {
   render: (args) => <div className="isa-card-container"><Card {...args} /></div>,
   args: { ...athlete, layout: 'horizontal' },
+  globals: { viewport: { value: 'small' } },
   decorators: within(320),
   play: async ({ canvas }) => {
     const card = canvas.getByRole('article');
@@ -86,7 +87,7 @@ export const SmallMediaHorizontal = {
     await expect(box(card).bottom - photo.bottom).toBe(17);
   },
 };
-export const SmallMediaDark = { ...SmallMediaHorizontal, globals: { mode: 'dark' } };
+export const SmallMediaDark = { ...SmallMediaHorizontal, globals: { ...SmallMediaHorizontal.globals, mode: 'dark' } };
 
 // What next/image renders with fill: an absolutely positioned image.
 export const FillImage = {
@@ -110,10 +111,33 @@ export const HorizontalInNarrowColumns = {
   decorators: within(900),
   play: async ({ canvas }) => { for (const card of canvas.getAllByRole('article')) await expectStacked(card); },
 };
+// Below 640px the screen rule alone would stack these two; above it, it would put the next two side by side.
 export const HorizontalInWideColumn = {
   render: horizontalGrid(1),
   args: { image, layout: 'horizontal' },
+  globals: { viewport: { value: 'small' } },
   decorators: within(480),
+  play: async ({ canvas }) => {
+    await expect(window.innerWidth).toBe(600);
+    await expectSideBySide(canvas.getByRole('article'));
+  },
+};
+const inContainer = (args) => <div className="isa-card-container"><Card {...args} /></div>;
+export const ContainerWide = { ...HorizontalInWideColumn, render: inContainer };
+export const ContainerNarrow = {
+  render: inContainer,
+  args: { image, layout: 'horizontal' },
   globals: { viewport: { value: 'desktop' } },
-  play: async ({ canvas }) => expectSideBySide(canvas.getByRole('article')),
+  decorators: within(320),
+  play: async ({ canvas }) => {
+    await expect(window.innerWidth).toBe(1024);
+    await expectStacked(canvas.getByRole('article'));
+  },
+};
+// A container gets no width from its content, so it needs the fallback width here.
+export const ContainerInFlexRow = {
+  render: (args) => <div style={{ display: 'flex' }}>{inContainer(args)}</div>,
+  args: { image, layout: 'horizontal' },
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvas }) => { await expect(box(canvas.getByRole('article')).width).toBe(448); },
 };

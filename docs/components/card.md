@@ -21,18 +21,19 @@ Optional media (image, 16:9; or a small avatar or icon at its own size), body wi
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
 - Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
-- Media modifiers: `isa-card__media--contain` shows the whole image instead of cropping it; `isa-card__media--natural` shows an avatar or icon at its own size, with padding and no background. Without one, the image is cropped to fill the area.
+- Media modifiers: `isa-card__media--contain` shows the whole image instead of cropping it; `isa-card__media--natural` shows an avatar or icon at its own size, with padding and no background. Without one, the image is cropped to fill the area. Use `--natural` for media with a size of its own, not for a Next.js `fill` image.
+- Put the media before the body.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
 
 When a horizontal card puts the media on the left:
 
 | Where the card is | Media on the left |
 | --- | --- |
-| In a card grid | from 28rem (448px) card width, or 17rem (272px) with `--natural` media |
+| In a card grid, directly in the `<li>` | from 28rem (448px) card width, or 17rem (272px) with `--natural` media |
 | Inside `<div class="isa-card-container">` | the same, for a card outside a grid |
 | On its own | from a 640px screen, whatever the card width |
 
-`isa-card-container` takes its width from its parent, not from the card. In a flex row, give it a width or `flex: 1`; the same goes for the `<li>` of a card grid restyled as a flex row.
+Put one card in each `isa-card-container`. The container takes its width from its parent, not from the card. Where the parent sets no width (a flex row, an `auto` grid column, `justify-items: start`), it is 28rem wide or less; give it a width there. The same goes for the `<li>` of a card grid you restyled that way.
 
 React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 
