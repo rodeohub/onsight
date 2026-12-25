@@ -33,7 +33,7 @@ When a horizontal card puts the media on the left:
 | Inside `<div class="isa-card-container">` | the same, for a card outside a grid |
 | On its own | from a 640px screen, whatever the card width |
 
-Put one card in each `isa-card-container`. The container takes its width from its parent, not from the card. It fills the parent, also in a flex row or with `justify-items: start`. (Browsers without `width: stretch` give it about 17.5rem in those two cases.) Where the parent takes its width from its content (an `auto` grid column next to a `1fr` one, a table cell), set a width. The same goes for the `<li>` of a card grid you restyled that way.
+Put one card in each `isa-card-container`. The container takes its width from its parent, not from the card. It fills the parent, also in a flex row or with `justify-items: start`. Where the parent takes its width from its content (an `auto` grid column next to a `1fr` one, a table cell), set a width. The same goes for the `<li>` of a card grid you restyled that way, and for a whole card grid in a centred flex column (`width: 100%` on the grid). In columns that hold a wrapper around the container, use `minmax(0, 1fr)` instead of `1fr`, or `min-width: 0`, so three or more columns fit on a phone.
 
 React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 
