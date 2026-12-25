@@ -21,13 +21,14 @@ Optional media (image, 16:9; or a small avatar or icon at its own size), body wi
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
 - Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
-- Media modifier: `isa-card__media--natural`, only for avatars and icons. It shows them at their own size, with padding and no background. Not for a Next.js `fill` image, which has no size of its own.
+- Media modifier: `isa-card__media--natural`, only for avatars and icons. It shows them at their own size, with padding and no background. The avatar or icon needs a size: use the Avatar component, or set `width` and `height` on the icon (an SVG with only a `viewBox` can disappear). Not for a Next.js `fill` image, which has no size of its own.
 - Put the media before the body: after it, a Next.js `fill` image covers the whole card.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
 
 **Every picture fills the picture area; only avatars and icons do not.**
-- Pictures are cropped to fit, so there are never empty bars. There is no option to show the whole image.
-- People who upload pictures provide a wide 16:9 image, with the subject in the middle and no text near the edges. Horizontal cards crop more from the sides. Say this next to the upload field.
+- Vertical and stacked cards crop the picture to 16:9, so there are never empty bars. There is no option to show the whole image.
+- Side by side, the card grows with a tall picture instead of cropping it, so a portrait picture makes a very tall card. A wide picture beside a long text is cropped at the sides.
+- People who upload pictures provide a wide 16:9 image, with the subject in the middle and no text near the edges. Say this next to the upload field.
 - The Card does not detect avatars or icons. The developer sets `mediaFit="natural"` for that type of card (all athlete cards, for example), not the person who uploads, and not image by image.
 
 When a horizontal card puts the media on the left:
