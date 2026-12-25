@@ -90,10 +90,10 @@
   container: isa-card / inline-size;
 }
 /* A container gets no width from its content. It fills its parent instead; the intrinsic size keeps it from
-   collapsing where the parent asks the content (auto columns, table cells). :where() lets a project's own width win. */
+   collapsing where the parent asks the content (auto columns, table cells). :where() lets a project's own width win (unlayered, or in a later layer than this file). */
 :where(.isa-card-container, .isa-card-grid > li:has(> .isa-card--horizontal)) {
   box-sizing: border-box;
-  width: 100%;
+  width: stretch; /* like 100%, but leaves room for margins. Browsers without it use the intrinsic size in flex rows and aligned grids */
   contain-intrinsic-inline-size: min(17.5rem, 40vw); /* 40vw: two columns still fit on a phone */
 }
 @container isa-card (min-width: 28rem) {

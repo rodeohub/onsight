@@ -160,6 +160,18 @@ export const ContainerInWrappersPhone = {
   globals: { viewport: { value: 'phone' } },
   play: async ({ canvas }) => noOverflow(canvas),
 };
+export const ContainerWithMargin = {
+  render: (args) => <div className="isa-card-container" style={{ marginInline: 24 }}><Card {...args} /></div>,
+  args: { image, layout: 'horizontal' },
+  decorators: within(320),
+  play: async ({ canvas }) => { await expect(box(canvas.getByRole('article')).width).toBe(272); },
+};
+export const AutoColumn = {
+  render: (args) => <CardGrid style={{ gridTemplateColumns: 'auto 1fr' }}><Card {...args} /><Card {...args} /></CardGrid>,
+  args: { image, layout: 'horizontal', children: null },
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvas }) => { await expect(box(canvas.getAllByRole('article')[0]).width).toBe(280); },
+};
 export const RestyledGridPhone = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16 }}>
