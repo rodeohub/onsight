@@ -127,7 +127,8 @@ Other changes:
 - The link moves from the whole card to the title (`href` prop), stretched over the card. Before, the card was one big link whose name was all of its text.
 - `layout="content-only"` is gone: leave out the image. `shadow` (`none`, `subtle`, `elevated`) becomes a border by default, or `elevated`.
 - No lift on hover (was `translateY(-4px)`); hover shows a stronger border and shadow.
-- `next/image` is not built in: pass it through the `media` prop.
+- `next/image` is not built in: pass it through the `media` prop. `fill` images stay inside the picture area.
+- `mediaFit` covers uncropped competition images (`contain`) and athlete avatars (`natural`), so no override of `.isa-card__media` is needed.
 - `CardGrid` has no `columns` and `gap` props; it fits as many 280px-plus columns as there is room for.
 - New: `title`, `titleAs`, `meta`, `footer` props. EventDetailsCard, FeaturedAthleteCard, FeaturedEventCard and StackedMediaCard stay in the Sport Hub and can use this Card.
 

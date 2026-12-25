@@ -3,6 +3,10 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+- New: Card shows the whole image or small media. `mediaFit="contain"` does not crop the image; `mediaFit="natural"` shows an avatar or icon at its own size, with padding and no background. In HTML: `isa-card__media--contain` and `isa-card__media--natural`. The default stays cropped (`cover`).
+- New: `isa-card-container`, a wrapper that makes a horizontal Card outside a grid follow its own width instead of the screen width.
+- Changed: horizontal cards in a card grid now follow their own width: media on the left from 28rem (448px), stacked below that. Before, they were side by side on every screen from 640px, also in narrow columns. Horizontal cards outside a grid do not change.
+- Fix: an absolutely positioned image in the Card's picture area, such as a Next.js `fill` image, no longer covers the whole card. Anything else you positioned absolutely inside `isa-card__media` is now placed relative to the picture area, not the card.
 - Fix: the focus ring of the info button in a field label is no longer partly hidden by a SelectField or MultiSelectField below it.
 - Fix: the skip link now moves focus to `<main>`. React `Main` sets `tabIndex={-1}`; in plain HTML add `tabindex="-1"` to `<main id="main">`. The ring on main itself is hidden, since only the skip link focuses it.
 - Fix: the skip link is at least 44px high and shows the Onsight focus ring (`border.focus`), not the browser default.

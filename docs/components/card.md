@@ -12,7 +12,7 @@ A card groups what belongs to one thing (an event, an athlete, a course) and usu
 Not for: page layout sections (use plain sections), rows of comparable data (use a Table), or a single call to action (use a Button).
 
 ## 3. Anatomy
-Optional media (image, 16:9), body with title, optional meta line, free content, and an optional footer for badges or one small button.
+Optional media (image, 16:9; or a small avatar or icon at its own size), body with title, optional meta line, free content, and an optional footer for badges or one small button.
 
 ## 4. Tokens used
 `surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`. Component local: `--isa-card-size-min`.
@@ -20,8 +20,19 @@ Optional media (image, 16:9), body with title, optional meta line, free content,
 ## 5. API
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
-- Modifiers: `isa-card--horizontal` (media left from 640px, stacked on phones), `isa-card--elevated` (shadow instead of border).
+- Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
+- Media modifiers: `isa-card__media--contain` shows the whole image instead of cropping it; `isa-card__media--natural` shows an avatar or icon at its own size, with padding and no background. Without one, the image is cropped to fill the area.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
+
+When a horizontal card puts the media on the left:
+
+| Where the card is | Media on the left |
+| --- | --- |
+| In a card grid | from 28rem (448px) card width, or 17rem (272px) with `--natural` media |
+| Inside `<div class="isa-card-container">` | the same, for a card outside a grid |
+| On its own | from a 640px screen, whatever the card width |
+
+`isa-card-container` takes its width from its parent, not from the card. In a flex row, give it a width or `flex: 1`; the same goes for the `<li>` of a card grid restyled as a flex row.
 
 React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 
@@ -33,6 +44,7 @@ React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 | `linkAs` | link component (router Link) | `a` |
 | `image` | `{ src, alt, ... }` | |
 | `media` | your own media element instead of `image` | |
+| `mediaFit` | `cover` (cropped), `contain` (whole image), `natural` (small media at its own size) | `cover` |
 | `meta` | small muted line | |
 | `footer` | badges or a button | |
 | `layout` | `vertical`, `horizontal` | `vertical` |
@@ -70,6 +82,16 @@ Default; hover and focus for clickable cards (stronger border and shadow, title 
           footer={<Badge color="info">Upcoming</Badge>} />
   ))}
 </CardGrid>
+```
+
+```jsx
+{/* next/image: fill stays inside the picture area */}
+<Card title="Swiss Highline Open" mediaFit="contain" media={<Image src={photo} alt="Event poster" fill sizes="20rem" />} />
+
+{/* Avatar beside the name, by the width of the card */}
+<div className="isa-card-container">
+  <Card title="Athlete 1" meta="Switzerland" layout="horizontal" mediaFit="natural" media={<Avatar name="Athlete 1" size="large" decorative />} />
+</div>
 ```
 
 ## 9. Related

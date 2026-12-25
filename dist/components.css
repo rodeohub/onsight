@@ -352,13 +352,27 @@
   overflow: hidden;
 }
 .isa-card__media {
+  position: relative; /* keeps absolutely positioned images (Next.js fill) inside the picture area */
   flex-shrink: 0;
   aspect-ratio: 16 / 9;
   background-color: var(--isa-color-surface-muted);
   overflow: hidden;
 }
-.isa-card__media > img,
-.isa-card__media > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.isa-card__media:where(:not(.isa-card__media--natural)) > img,
+.isa-card__media:where(:not(.isa-card__media--natural)) > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Whole image, not cropped: the media background fills the space around it. */
+.isa-card__media--contain > img,
+.isa-card__media--contain > picture > img { object-fit: contain; }
+/* Small media (avatar, icon) at its own size, with padding and no background. */
+.isa-card__media--natural {
+  display: flex;
+  box-sizing: border-box; /* the padding counts in min-height: 100% */
+  aspect-ratio: auto;
+  padding: var(--isa-space-4) var(--isa-space-4) 0;
+  background-color: transparent;
+}
+.isa-card__media--natural > img,
+.isa-card__media--natural > picture > img { display: block; max-width: 100%; height: auto; }
 .isa-card__body {
   display: flex;
   flex: 1;
@@ -399,10 +413,31 @@
 .isa-card--elevated { border-color: transparent; background-color: var(--isa-color-surface-raised); box-shadow: var(--isa-shadow-md); }
 .isa-card--elevated:has(.isa-card__link:hover) { border-color: transparent; box-shadow: var(--isa-shadow-lg); }
 
-/* Horizontal from breakpoint.sm (40rem); stacked on phones. */
+/* Horizontal. A card on its own follows the screen: side by side from breakpoint.sm (40rem), stacked on phones. */
 @media (min-width: 40rem) {
   .isa-card--horizontal { flex-direction: row; }
   .isa-card--horizontal > .isa-card__media { width: 40%; aspect-ratio: auto; min-height: 100%; }
+  .isa-card--horizontal > .isa-card__media--natural { align-items: center; width: auto; padding: var(--isa-space-4) 0 var(--isa-space-4) var(--isa-space-4); }
+  .isa-card--horizontal > .isa-card__media--natural + .isa-card__body { justify-content: center; }
+}
+/* In a card grid or an isa-card-container, the width of the card decides instead: from 28rem, or 17rem with small media. */
+.isa-card-container,
+.isa-card-grid > li:has(> .isa-card--horizontal) { container: isa-card / inline-size; }
+@container isa-card (min-width: 28rem) {
+  .isa-card--horizontal { flex-direction: row; }
+  .isa-card--horizontal > .isa-card__media { width: 40%; aspect-ratio: auto; min-height: 100%; }
+}
+@container isa-card (max-width: 27.99rem) {
+  .isa-card--horizontal { flex-direction: column; }
+  .isa-card--horizontal > .isa-card__media { width: auto; aspect-ratio: 16 / 9; min-height: 0; }
+}
+@container isa-card (min-width: 17rem) {
+  .isa-card--horizontal:has(> .isa-card__media--natural) { flex-direction: row; }
+  .isa-card--horizontal > .isa-card__media--natural { align-items: center; width: auto; aspect-ratio: auto; min-height: 100%; padding: var(--isa-space-4) 0 var(--isa-space-4) var(--isa-space-4); }
+  .isa-card--horizontal > .isa-card__media--natural + .isa-card__body { justify-content: center; }
+}
+@container isa-card (max-width: 16.99rem) {
+  .isa-card--horizontal > .isa-card__media--natural { align-items: flex-start; aspect-ratio: auto; padding: var(--isa-space-4) var(--isa-space-4) 0; }
 }
 
 /* Card grid: as many columns as fit, one column on phones. */
