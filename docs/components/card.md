@@ -12,7 +12,7 @@ A card groups what belongs to one thing (an event, an athlete, a course) and usu
 Not for: page layout sections (use plain sections), rows of comparable data (use a Table), or a single call to action (use a Button).
 
 ## 3. Anatomy
-Optional media (image, 16:9), body with title, optional meta line, free content, and an optional footer for badges or one small button.
+Optional media (image, 16:9; or a small avatar or icon at its own size), body with title, optional meta line, free content, and an optional footer for badges or one small button.
 
 ## 4. Tokens used
 `surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`. Component local: `--isa-card-size-min`.
@@ -20,8 +20,26 @@ Optional media (image, 16:9), body with title, optional meta line, free content,
 ## 5. API
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
-- Modifiers: `isa-card--horizontal` (media left from 640px, stacked on phones), `isa-card--elevated` (shadow instead of border).
+- Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
+- Media modifier: `isa-card__media--natural`, only for avatars and icons. It shows them at their own size, with padding and no background. The avatar or icon needs a size: use the Avatar component, or set `width` and `height` on the icon (an SVG with only a `viewBox` can disappear). Not for a Next.js `fill` image, which has no size of its own.
+- Put the media before the body: after it, a Next.js `fill` image covers the whole card.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
+
+**Every picture fills the picture area; only avatars and icons do not.**
+- Vertical and stacked cards crop the picture to 16:9, so there are never empty bars. There is no option to show the whole image.
+- Side by side, the card grows with a tall picture instead of cropping it, so a portrait picture makes a very tall card. A wide picture beside a long text is cropped at the sides.
+- People who upload pictures provide a wide 16:9 image, with the subject in the middle and no text near the edges. Say this next to the upload field.
+- The Card does not detect avatars or icons. The developer sets `mediaFit="natural"` for that type of card (all athlete cards, for example), not the person who uploads, and not image by image.
+
+When a horizontal card puts the media on the left:
+
+| Where the card is | Media on the left |
+| --- | --- |
+| In a card grid, directly in the `<li>` | from 28rem (448px) card width, or 17rem (272px) with `--natural` media |
+| Inside `<div class="isa-card-container">` | the same, for a card outside a grid |
+| On its own | from a 640px screen, whatever the card width |
+
+Put one card in each `isa-card-container`. The container takes its width from its parent, not from the card. It fills the parent, also in a flex row or with `justify-items: start`. Where the parent takes its width from its content (an `auto` grid column next to a `1fr` one, a table cell), set a width. The same goes for the `<li>` of a card grid you restyled that way, and for a whole card grid in a centred flex column (`width: 100%` on the grid). In columns that hold a wrapper around the container, use `minmax(0, 1fr)` instead of `1fr`, or `min-width: 0`, so three or more columns fit on a phone.
 
 React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 
@@ -33,6 +51,7 @@ React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 | `linkAs` | link component (router Link) | `a` |
 | `image` | `{ src, alt, ... }` | |
 | `media` | your own media element instead of `image` | |
+| `mediaFit` | `cover` (pictures: fills the area), `natural` (avatars and icons: own size) | `cover` |
 | `meta` | small muted line | |
 | `footer` | badges or a button | |
 | `layout` | `vertical`, `horizontal` | `vertical` |
@@ -70,6 +89,16 @@ Default; hover and focus for clickable cards (stronger border and shadow, title 
           footer={<Badge color="info">Upcoming</Badge>} />
   ))}
 </CardGrid>
+```
+
+```jsx
+{/* next/image: fill stays inside the picture area */}
+<Card title="Swiss Highline Open" media={<Image src={photo} alt="Highliner above the Aare valley" fill sizes="20rem" />} />
+
+{/* Avatar beside the name, by the width of the card */}
+<div className="isa-card-container">
+  <Card title="Athlete 1" meta="Switzerland" layout="horizontal" mediaFit="natural" media={<Avatar name="Athlete 1" size="large" decorative />} />
+</div>
 ```
 
 ## 9. Related
