@@ -81,7 +81,6 @@ has(h(Card, { title: 'Open', href: '/e/1', meta: 'Bern', image: { src: '/a.jpg',
 has(h(Card, { title: 'Plain', layout: 'horizontal', elevated: true, titleAs: 'h2' }), 'class="isa-card isa-card--horizontal isa-card--elevated"', '<h2 class="isa-card__title">Plain</h2>');
 lacks(h(Card, { title: 'Plain' }), 'isa-card__media');
 has(h(Card, { title: 'A', media: 'M', mediaFit: 'cover' }), '<div class="isa-card__media">M</div>');
-has(h(Card, { title: 'A', media: 'M', mediaFit: 'contain' }), '<div class="isa-card__media isa-card__media--contain">M</div>');
 has(h(Card, { title: 'A', media: 'M', mediaFit: 'natural' }), '<div class="isa-card__media isa-card__media--natural">M</div>');
 eq(h(CardGrid, null, h(Card, { title: 'A' }), h(Card, { title: 'B' })), '<ul class="isa-card-grid"><li><article class="isa-card"><div class="isa-card__body"><h3 class="isa-card__title">A</h3></div></article></li><li><article class="isa-card"><div class="isa-card__body"><h3 class="isa-card__title">B</h3></div></article></li></ul>');
 

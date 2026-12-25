@@ -21,9 +21,14 @@ Optional media (image, 16:9; or a small avatar or icon at its own size), body wi
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
 - Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
-- Media modifiers: `isa-card__media--contain` shows the whole image instead of cropping it; `isa-card__media--natural` shows an avatar or icon at its own size, with padding and no background. Without one, the image is cropped to fill the area. Use `--natural` for media with a size of its own, not for a Next.js `fill` image.
+- Media modifier: `isa-card__media--natural`, only for avatars and icons. It shows them at their own size, with padding and no background. Not for a Next.js `fill` image, which has no size of its own.
 - Put the media before the body: after it, a Next.js `fill` image covers the whole card.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
+
+**Every picture fills the picture area; only avatars and icons do not.**
+- Pictures are cropped to fit, so there are never empty bars. There is no option to show the whole image.
+- People who upload pictures provide a wide 16:9 image, with the subject in the middle and no text near the edges. Horizontal cards crop more from the sides. Say this next to the upload field.
+- The Card does not detect avatars or icons. The developer sets `mediaFit="natural"` for that type of card (all athlete cards, for example), not the person who uploads, and not image by image.
 
 When a horizontal card puts the media on the left:
 
@@ -45,7 +50,7 @@ React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 | `linkAs` | link component (router Link) | `a` |
 | `image` | `{ src, alt, ... }` | |
 | `media` | your own media element instead of `image` | |
-| `mediaFit` | `cover` (cropped), `contain` (whole image), `natural` (small media at its own size) | `cover` |
+| `mediaFit` | `cover` (pictures: fills the area), `natural` (avatars and icons: own size) | `cover` |
 | `meta` | small muted line | |
 | `footer` | badges or a button | |
 | `layout` | `vertical`, `horizontal` | `vertical` |
@@ -87,7 +92,7 @@ Default; hover and focus for clickable cards (stronger border and shadow, title 
 
 ```jsx
 {/* next/image: fill stays inside the picture area */}
-<Card title="Swiss Highline Open" mediaFit="contain" media={<Image src={photo} alt="Event poster" fill sizes="20rem" />} />
+<Card title="Swiss Highline Open" media={<Image src={photo} alt="Highliner above the Aare valley" fill sizes="20rem" />} />
 
 {/* Avatar beside the name, by the width of the card */}
 <div className="isa-card-container">

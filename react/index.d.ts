@@ -184,8 +184,8 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   image?: React.ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string };
   /** Your own media element instead of image (e.g. a framework image component). */
   media?: React.ReactNode;
-  /** cover crops to fill the picture area, contain shows the whole image, natural shows small media (avatar, icon) at its own size. Default: cover. */
-  mediaFit?: 'cover' | 'contain' | 'natural';
+  /** cover: pictures fill the area, cropped where needed. natural: only for avatars and icons, shown at their own size. Default: cover. */
+  mediaFit?: 'cover' | 'natural';
   /** Small muted line under the title (place, date). */
   meta?: React.ReactNode;
   /** Badges or a button at the bottom. */

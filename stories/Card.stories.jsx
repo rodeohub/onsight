@@ -11,7 +11,7 @@ export default {
   title: 'Components/Card',
   component: Card,
   args: { title: 'Swiss Highline Open', meta: 'Bern, Switzerland · 14 to 16 August', children: <p>Open competition for all levels, with a youth category.</p> },
-  argTypes: { layout: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, mediaFit: { control: 'inline-radio', options: ['cover', 'contain', 'natural'] }, titleAs: { control: 'select', options: ['h2', 'h3', 'h4', 'h5', 'h6'] } },
+  argTypes: { layout: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, mediaFit: { control: 'inline-radio', options: ['cover', 'natural'] }, titleAs: { control: 'select', options: ['h2', 'h3', 'h4', 'h5', 'h6'] } },
   decorators: [(Story) => <div style={{ maxWidth: 720 }}><Story /></div>],
   parameters: { viewport: { options: { phone: { name: 'Phone 360', styles: { width: '360px', height: '740px' } }, small: { name: 'Small 600', styles: { width: '600px', height: '800px' } }, desktop: { name: 'Desktop 1024', styles: { width: '1024px', height: '768px' } } } } },
 };
@@ -51,14 +51,21 @@ const expectStacked = async (card) => {
 };
 const within = (width) => [(Story) => <div style={{ width, maxWidth: '100%' }}><Story /></div>];
 
-const poster = {
+// Pictures always fill the area, also when their shape does not match it.
+const tall = {
   src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='300'><rect width='200' height='300' fill='%23527a63'/><circle cx='100' cy='150' r='90' fill='%23d9e6dd'/></svg>",
-  alt: 'Tall event poster',
+  alt: 'Pale circle on a green background',
 };
-export const WholeImage = {
-  args: { image: poster, mediaFit: 'contain' },
+export const TallImageFills = {
+  args: { image: tall },
   decorators: within(320),
-  play: async ({ canvas }) => { await expect(getComputedStyle(canvas.getByRole('img')).objectFit).toBe('contain'); },
+  play: async ({ canvas }) => {
+    const img = canvas.getByRole('img');
+    const { media } = parts(canvas.getByRole('article'));
+    await expect(getComputedStyle(img).objectFit).toBe('cover');
+    await expect(box(img).width).toBe(box(media).width);
+    await expect(box(img).height).toBe(box(media).height);
+  },
 };
 
 const avatar = <Avatar name="Athlete One" size="large" decorative />;

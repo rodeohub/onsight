@@ -16,7 +16,7 @@ export const Card = forwardRef(function Card(
   return h(
     as,
     { ...rest, ref, className: cx('isa-card', layout === 'horizontal' && 'isa-card--horizontal', elevated && 'isa-card--elevated', className) },
-    mediaContent ? h('div', { className: cx('isa-card__media', (mediaFit === 'contain' || mediaFit === 'natural') && `isa-card__media--${mediaFit}`) }, mediaContent) : null,
+    mediaContent ? h('div', { className: cx('isa-card__media', mediaFit === 'natural' && 'isa-card__media--natural') }, mediaContent) : null,
     h(
       'div',
       { className: 'isa-card__body' },

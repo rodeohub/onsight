@@ -362,9 +362,6 @@
 .isa-card__media:where(:not(.isa-card__media--natural)) > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Media after the body stays under the stretched title link. Fill images need the media first. */
 .isa-card__body ~ .isa-card__media { position: static; }
-/* Whole image, not cropped: the media background fills the space around it. */
-.isa-card__media--contain > img,
-.isa-card__media--contain > picture > img { object-fit: contain; }
 /* Small media (avatar, icon) at its own size, with padding and no background. */
 .isa-card__media--natural {
   display: flex;
