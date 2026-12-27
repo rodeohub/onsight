@@ -82,6 +82,9 @@ has(h(Card, { title: 'Plain', layout: 'horizontal', elevated: true, titleAs: 'h2
 lacks(h(Card, { title: 'Plain' }), 'isa-card__media');
 has(h(Card, { title: 'A', media: 'M', mediaFit: 'cover' }), '<div class="isa-card__media">M</div>');
 has(h(Card, { title: 'A', media: 'M', mediaFit: 'natural' }), '<div class="isa-card__media isa-card__media--natural">M</div>');
+has(h(Card, { title: 'A', href: '/a', size: 'small', selected: true }), 'class="isa-card isa-card--small"', 'aria-current="true"');
+lacks(h(Card, { title: 'A', href: '/a' }), 'aria-current');
+has(h(CardGrid, { size: 'small' }, h(Card, { title: 'A' })), '<ul class="isa-card-grid isa-card-grid--small">');
 eq(h(CardGrid, null, h(Card, { title: 'A' }), h(Card, { title: 'B' })), '<ul class="isa-card-grid"><li><article class="isa-card"><div class="isa-card__body"><h3 class="isa-card__title">A</h3></div></article></li><li><article class="isa-card"><div class="isa-card__body"><h3 class="isa-card__title">B</h3></div></article></li></ul>');
 
 const table = render(h(Table, { caption: 'Ranking', sort: { key: 'rank', direction: 'ascending' }, columns: [{ key: 'rank', header: 'Rank', align: 'right', sortable: true }, { key: 'name', header: 'Athlete', rowHeader: true }, { key: 'pts', header: 'Points', align: 'right', sortable: true, render: (r) => r.pts * 2 }], rows: [{ rank: 1, name: 'A', pts: 5 }] }));

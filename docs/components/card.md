@@ -15,12 +15,14 @@ Not for: page layout sections (use plain sections), rows of comparable data (use
 Optional media (image, 16:9; or a small avatar or icon at its own size), body with title, optional meta line, free content, and an optional footer for badges or one small button.
 
 ## 4. Tokens used
-`surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`. Component local: `--isa-card-size-min`.
+`surface.default`, `surface.muted` (media placeholder), `border.default`, `border.strong` (hover), `selected.fg`, `selected.bg`, `selected.border`, `text.default`, `text.muted`, `text.link`, `shadow.md`, `shadow.lg`, `radius.lg`, `space.2`, `space.4`. Component local: `--isa-card-size-min`.
 
 ## 5. API
 HTML: `<article class="isa-card">` with `isa-card__media`, `isa-card__body`, `isa-card__title`, `isa-card__meta`, `isa-card__footer`.
 - Clickable card: put `<a class="isa-card__link" href="...">` inside the title. The link covers the whole card; its text is the title only.
 - Modifiers: `isa-card--horizontal` (media left, stacked where there is no room; see below), `isa-card--elevated` (shadow instead of border).
+- Selected card: `aria-current="true"` on the link of the card that is open now. This gives the green border and background; there is no class for it.
+- Small card: `isa-card--small`, in a grid with `isa-card-grid isa-card-grid--small`. For short items, such as the contests of an event. The small grid fits cards from 176px and keeps two per row on phones.
 - Media modifier: `isa-card__media--natural`, only for avatars and icons. It shows them at their own size, with padding and no background. The avatar or icon needs a size: use the Avatar component, or set `width` and `height` on the icon (an SVG with only a `viewBox` can disappear). Not for a Next.js `fill` image, which has no size of its own.
 - Put the media before the body: after it, a Next.js `fill` image covers the whole card.
 - Grid: `<ul class="isa-card-grid">` with one `<li>` per card. It fits as many columns as there is room for (cards at least 280px wide) and one column on phones.
@@ -55,16 +57,20 @@ React: `import { Card, CardGrid } from "@slacklineinternational/onsight/react"`.
 | `meta` | small muted line | |
 | `footer` | badges or a button | |
 | `layout` | `vertical`, `horizontal` | `vertical` |
+| `size` | `medium`, `small` (less padding, smaller title) | `medium` |
+| `selected` | marks the card whose link is open now; needs `href` | false |
 | `elevated` | boolean | false |
 
-`CardGrid` wraps each child in a list item.
+`CardGrid` wraps each child in a list item. `size="small"` fits small cards.
 
 ## 6. States
-Default; hover and focus for clickable cards (stronger border and shadow, title underlined, focus ring around the whole card).
+Default; hover and focus for clickable cards (stronger border and shadow, title underlined, focus ring around the whole card); selected (green border, light green background, green title).
 
 ## 7. Accessibility
 - The title is a real heading. Choose the level that fits the page (`titleAs`).
 - A clickable card has one link (the title), not a link wrapped around everything, so screen readers announce a short, clear link name.
+- Cards with the same title need a link name that tells them apart. Add the difference as visually hidden text in the title ("Freestyle, Women").
+- `selected` sets `aria-current="true"`, so screen readers announce the open card. Use it for one card in a grid. It is for links, not for choosing an answer in a form: use Radio there.
 - Other links or buttons inside a clickable card still work. Keep it to one extra action at most.
 - Images need alt text that says what is shown; use `alt=""` only for decoration.
 - No movement on hover (the old card lifted up 4px).
@@ -99,6 +105,16 @@ Default; hover and focus for clickable cards (stronger border and shadow, title 
 <div className="isa-card-container">
   <Card title="Athlete 1" meta="Switzerland" layout="horizontal" mediaFit="natural" media={<Avatar name="Athlete 1" size="large" decorative />} />
 </div>
+```
+
+```jsx
+{/* The contests of an event: the open one is selected */}
+<CardGrid size="small">
+  {contests.map((c) => (
+    <Card key={c.id} size="small" title={c.discipline} href={`?contest=${c.id}`} selected={c.id === openId}
+          media={<DisciplineIcon width={32} height={32} />} mediaFit="natural" meta={c.category} />
+  ))}
+</CardGrid>
 ```
 
 ## 9. Related
