@@ -199,6 +199,7 @@ const px = (rem) => (String(rem).endsWith('rem') ? `${parseFloat(rem) * 16}px` :
 const keys = (prefix) => Object.keys(base).filter((k) => k.startsWith(prefix));
 const logo = (path, alt, h = 64) => `<img src="data:image/svg+xml;base64,${readFileSync(`assets/logos/${path}`).toString('base64')}" alt="${alt}" style="height:${h}px;width:auto">`;
 const fig = (inner, caption) => `<figure class="fig">${inner}<figcaption><code>${caption}</code></figcaption></figure>`;
+const seriesLogos = [['masters', 'Masters Series'], ['world-cup', 'World Cup Series'], ['world-championship', 'World Championships'], ['youth', 'Youth Championship']];
 
 const foundations = [
   ['Principles', `<p>The decisions every ISA website and web app follows. Details and reasons: <code>AGENTS.md</code> and <code>DECISIONS.md</code>.</p>
@@ -226,12 +227,15 @@ ${['red', 'green', 'gray'].map((h) => `<div class="scale">${keys(`color.${h}.`).
 <div class="logos onbrand">${fig(logo('education/isa-education-white.svg', 'ISA Education logo (Education Commission), white', 80), 'education-white')}${fig(logo('safety/isa-safety-white.svg', 'ISA Safety logo (Safety Commission), white', 80), 'safety-white')}${fig(logo('sport/isa-sport-white.svg', 'ISA Sport logo (Sport Commission), white', 80), 'sport-white')}${fig(logo('access/isa-access-white.svg', 'ISA Access logo (Nature and Access Commission), white', 80), 'access-white')}</div>
 <h3>Certification marks</h3>
 <div class="logos">${['instructor', 'judge', 'rigger'].map((c) => fig(logo(`certifications/${c}-filled-color.svg`, `${c} mark, filled`, 32), `${c}-filled`) + fig(logo(`certifications/${c}-outline-color.svg`, `${c} mark, outline`, 32), `${c}-outline`)).join('')}</div>
+<h3>Series logos</h3><p>One per competition series, used by the Sport Hub. Color on light surfaces, white on green and dark ones.</p>
+<div class="logos">${seriesLogos.map(([f, name]) => fig(logo(`series/${f}-color.svg`, `${name} logo`, 48), f)).join('')}</div>
+<div class="logos onbrand">${seriesLogos.map(([f, name]) => fig(logo(`series/${f}-white.svg`, `${name} logo, white`, 48), `${f}-white`)).join('')}</div>
 <p>Every logo also exists in black and grey (one-color use).</p>
 <h3>Rules</h3>
 <ul class="plain">
 <li><strong>Color first.</strong> Use the color version on white and light backgrounds. White on green, dark and photo backgrounds. Black or grey only for one-color printing.</li>
 <li><strong>Clear space.</strong> Keep at least half the height of the ISA mark free on all sides (about the width of the red "I").</li>
-<li><strong>Minimum height on screens.</strong> Default 64px, wide 32px, minimal 24px, Education and Safety 48px, certification marks 24px. In print 16mm for all.</li>
+<li><strong>Minimum height on screens.</strong> Default 64px, wide 32px, minimal 24px, Education and Safety 48px, certification marks 24px, series logos 32px. In print 16mm for all.</li>
 <li><strong>Which shape.</strong> Default where there is room, wide in headers, minimal for small sizes and icons.</li>
 <li><strong>Never</strong> recolor, redraw, stretch, rotate, crop or add effects, and never place the color version on a colored or busy background.</li>
 </ul>
