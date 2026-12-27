@@ -260,3 +260,36 @@ export const MediaAfterBody = {
     await expect(document.elementFromPoint(img.left + img.width / 2, img.top + img.height / 2)).toBe(canvas.getByRole('link'));
   },
 };
+
+// The contests of an event: small cards as links, the open one selected.
+const icon = <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22 Q16 26 30 22 M16 6 V22 M8 12 H24" fill="none" stroke="currentColor" strokeWidth="2" /></svg>;
+const contests = [['Freestyle', 'Women'], ['Trickline', 'Women'], ['Speed Highline', 'Men'], ['Trickline Transfer', 'Mixed']];
+export const SmallSelected = {
+  render: () => (
+    <CardGrid size="small">
+      {contests.map(([title, meta], i) => (
+        <Card key={title} size="small" title={title} meta={meta} href="#" selected={i === 0} media={icon} mediaFit="natural" />
+      ))}
+    </CardGrid>
+  ),
+  play: async ({ canvas }) => {
+    const [first, second] = canvas.getAllByRole('link');
+    await expect(first).toHaveAttribute('aria-current', 'true');
+    await expect(second).not.toHaveAttribute('aria-current');
+    const [a, b] = canvas.getAllByRole('article').map((el) => getComputedStyle(el));
+    await expect(a.backgroundColor).not.toBe(b.backgroundColor);
+    await expect(a.borderTopColor).not.toBe(b.borderTopColor);
+  },
+};
+export const SmallSelectedDark = { ...SmallSelected, globals: { mode: 'dark' } };
+export const SmallGridPhone = {
+  render: SmallSelected.render,
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ canvas }) => {
+    const cards = canvas.getAllByRole('article').map(box);
+    await expect(cards[1].top).toBe(cards[0].top); // two per row
+    await expect(cards[2].top).toBeGreaterThan(cards[0].top);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  },
+};
+export const SelectedLarge = { args: { image, href: '/events/42', selected: true } };

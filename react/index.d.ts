@@ -192,13 +192,21 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   footer?: React.ReactNode;
   /** horizontal puts the media on the left: from a 640px screen, or by the width of the card in a CardGrid or isa-card-container. Default: vertical. */
   layout?: 'vertical' | 'horizontal';
+  /** small has less padding and a smaller title, for short items such as the contests of an event. Default: medium. */
+  size?: 'medium' | 'small';
+  /** Marks the card whose link is open now (aria-current). Needs href. */
+  selected?: boolean;
   /** Shadow instead of a border. */
   elevated?: boolean;
   /** Wrapper element. Default: article. */
   as?: React.ElementType;
 }
 export declare const Card: React.ForwardRefExoticComponent<CardProps & React.RefAttributes<HTMLElement>>;
-export declare function CardGrid(props: React.HTMLAttributes<HTMLUListElement>): React.ReactElement;
+export interface CardGridProps extends React.HTMLAttributes<HTMLUListElement> {
+  /** small fits narrower cards, and always at least two per row. Use it with small cards. Default: medium. */
+  size?: 'medium' | 'small';
+}
+export declare function CardGrid(props: CardGridProps): React.ReactElement;
 
 export interface TableColumn<Row = any> {
   key: string;

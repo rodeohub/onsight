@@ -410,6 +410,19 @@
 /* Other links and buttons inside a clickable card stay clickable. */
 .isa-card:has(.isa-card__link) :is(a, button):not(.isa-card__link) { position: relative; z-index: 1; }
 
+/* The card that is open now: aria-current on its link. */
+.isa-card:has(.isa-card__link[aria-current]:not([aria-current="false"])) {
+  border-color: var(--isa-color-selected-border);
+  background-color: var(--isa-color-selected-bg);
+}
+.isa-card__link[aria-current]:not([aria-current="false"]) { color: var(--isa-color-selected-fg); }
+
+/* Small: less padding and a smaller title, for short items in a small grid. */
+.isa-card--small { border-radius: var(--isa-radius-md); }
+.isa-card--small > .isa-card__body { gap: var(--isa-space-1); padding: var(--isa-space-3); }
+.isa-card--small > .isa-card__body > .isa-card__title { font-family: var(--isa-font-family-body); font-size: var(--isa-font-size-md); }
+.isa-card--small > .isa-card__media--natural { padding: var(--isa-space-3) var(--isa-space-3) 0; }
+
 .isa-card--elevated { border-color: transparent; background-color: var(--isa-color-surface-raised); box-shadow: var(--isa-shadow-md); }
 .isa-card--elevated:has(.isa-card__link:hover) { border-color: transparent; box-shadow: var(--isa-shadow-lg); }
 
@@ -463,9 +476,19 @@
   padding: 0;
   list-style: none;
 }
+/* Small: as many columns as fit, at least two, also on phones. */
+.isa-card-grid--small {
+  --isa-card-size-min: 11rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(calc((100% - var(--isa-space-2)) / 2), var(--isa-card-size-min)), 1fr));
+  gap: var(--isa-space-2);
+}
 .isa-card-grid > li { display: flex; min-width: 0; }
 .isa-card-grid > li > .isa-card { flex: 1; }
 
+/* Forced colors drop the background, so a thicker border marks the selected card. */
+@media (forced-colors: active) {
+  .isa-card:has(.isa-card__link[aria-current]:not([aria-current="false"])) { border: 3px solid Highlight; }
+}
 @media (prefers-reduced-motion: reduce) { .isa-card:has(.isa-card__link) { transition: none; } }
 
 /* Dialog (modal). Docs: docs/components/dialog.md. Extracted from the Slackline Sport Hub and adapted.

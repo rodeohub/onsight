@@ -138,6 +138,7 @@
     ["color.text.inverse", "color.surface.brand-strong", 4.5],
     ["color.border.focus-inverse", "color.surface.brand-strong", 3],
     ["color.text.default", "color.selected.bg", 4.5],
+    ["color.text.muted", "color.selected.bg", 4.5],
     ["color.text.link", "color.selected.bg", 4.5],
     ["color.field.accent", "color.selected.bg", 3],
     ["color.text.link", "color.surface.muted", 4.5]
