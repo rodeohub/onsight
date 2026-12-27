@@ -229,8 +229,9 @@ export const SmallMediaAvatarImage = {
   args: { ...athlete, media: <img className="isa-avatar isa-avatar--large" {...tall} width="200" height="300" /> },
   decorators: within(320),
   play: async ({ canvas }) => {
-    const img = box(canvas.getByRole('img'));
-    await expect([img.width, img.height]).toEqual([80, 80]);
+    const img = canvas.getByRole('img');
+    await expect([box(img).width, box(img).height]).toEqual([80, 80]);
+    await expect(getComputedStyle(img).objectFit).toBe('cover'); // cropped, not squashed
   },
 };
 export const SmallMediaVeryNarrow = {

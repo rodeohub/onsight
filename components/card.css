@@ -33,6 +33,7 @@
 }
 .isa-card__media--natural > img:where(:not(.isa-avatar)),
 .isa-card__media--natural > picture > img:where(:not(.isa-avatar)) { display: block; max-width: 100%; height: auto; }
+.isa-card__media--natural > img.isa-avatar { object-fit: cover; }
 .isa-card__body {
   display: flex;
   flex: 1;
