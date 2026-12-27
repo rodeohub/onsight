@@ -235,7 +235,7 @@ ${['red', 'green', 'gray'].map((h) => `<div class="scale">${keys(`color.${h}.`).
 <ul class="plain">
 <li><strong>Color first.</strong> Use the color version on white and light backgrounds. White on green, dark and photo backgrounds. Black or grey only for one-color printing.</li>
 <li><strong>Clear space.</strong> Keep at least half the height of the ISA mark free on all sides (about the width of the red "I").</li>
-<li><strong>Minimum height on screens.</strong> Default 64px, wide 32px, minimal 24px, Education and Safety 48px, certification marks 24px. In print 16mm for all.</li>
+<li><strong>Minimum height on screens.</strong> Default 64px, wide 32px, minimal 24px, Education and Safety 48px, certification marks 24px, series logos 32px. In print 16mm for all.</li>
 <li><strong>Which shape.</strong> Default where there is room, wide in headers, minimal for small sizes and icons.</li>
 <li><strong>Never</strong> recolor, redraw, stretch, rotate, crop or add effects, and never place the color version on a colored or busy background.</li>
 </ul>
