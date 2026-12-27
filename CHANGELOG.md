@@ -3,8 +3,11 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+
+## 0.27.0 (2026-12-27)
 - New: projects can import the logos from the package, e.g. `@slacklineinternational/onsight/logos/sport/isa-sport-white.svg`. Before, the files were in the package but could not be imported.
 - New: the four competition series logos from the Sport Hub (Masters, World Cup, World Championships, Youth) in `assets/logos/series/`, each in color, black, grey and white.
+- New: Card has a small size (`size="small"`) and a selected look (`selected`, or `aria-current` on the link in HTML), and CardGrid has `size="small"`, with at least two cards per row on phones.
 
 ## 0.26.0 (2026-12-27)
 - New: Card shows an avatar or icon at its own size, with padding and no background: `mediaFit="natural"`, or `isa-card__media--natural` in HTML. Pictures keep filling the picture area (`cover`, the default).
