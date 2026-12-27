@@ -5,7 +5,7 @@ import { createElement as h, forwardRef } from 'react';
 const cx = (...parts) => parts.filter(Boolean).join(' ');
 
 export const Card = forwardRef(function Card(
-  { title, titleAs = 'h3', href, linkAs, image, media, meta, footer, layout = 'vertical', elevated = false, as = 'article', className, children, ...rest },
+  { title, titleAs = 'h3', href, linkAs, image, media, mediaFit = 'cover', meta, footer, layout = 'vertical', elevated = false, as = 'article', className, children, ...rest },
   ref,
 ) {
   if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production' && image && image.alt === undefined) {
@@ -16,7 +16,7 @@ export const Card = forwardRef(function Card(
   return h(
     as,
     { ...rest, ref, className: cx('isa-card', layout === 'horizontal' && 'isa-card--horizontal', elevated && 'isa-card--elevated', className) },
-    mediaContent ? h('div', { className: 'isa-card__media' }, mediaContent) : null,
+    mediaContent ? h('div', { className: cx('isa-card__media', mediaFit === 'natural' && 'isa-card__media--natural') }, mediaContent) : null,
     h(
       'div',
       { className: 'isa-card__body' },

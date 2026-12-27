@@ -184,11 +184,13 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   image?: React.ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string };
   /** Your own media element instead of image (e.g. a framework image component). */
   media?: React.ReactNode;
+  /** cover: pictures fill the area, cropped where needed. natural: only for avatars and icons, shown at their own size. Default: cover. */
+  mediaFit?: 'cover' | 'natural';
   /** Small muted line under the title (place, date). */
   meta?: React.ReactNode;
   /** Badges or a button at the bottom. */
   footer?: React.ReactNode;
-  /** horizontal puts the media on the left from 640px up. Default: vertical. */
+  /** horizontal puts the media on the left: from a 640px screen, or by the width of the card in a CardGrid or isa-card-container. Default: vertical. */
   layout?: 'vertical' | 'horizontal';
   /** Shadow instead of a border. */
   elevated?: boolean;
