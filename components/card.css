@@ -31,8 +31,8 @@
   padding: var(--isa-space-4) var(--isa-space-4) 0;
   background-color: transparent;
 }
-.isa-card__media--natural > img,
-.isa-card__media--natural > picture > img { display: block; max-width: 100%; height: auto; }
+.isa-card__media--natural > img:where(:not(.isa-avatar)),
+.isa-card__media--natural > picture > img:where(:not(.isa-avatar)) { display: block; max-width: 100%; height: auto; }
 .isa-card__body {
   display: flex;
   flex: 1;

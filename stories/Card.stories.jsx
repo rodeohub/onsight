@@ -68,6 +68,17 @@ export const TallImageFills = {
   },
 };
 
+export const PictureElementFills = {
+  args: { media: <picture><img {...tall} /></picture> },
+  decorators: within(320),
+  play: async ({ canvas }) => {
+    const img = canvas.getByRole('img');
+    const { media } = parts(canvas.getByRole('article'));
+    await expect(getComputedStyle(img).objectFit).toBe('cover');
+    await expect([box(img).width, box(img).height]).toEqual([box(media).width, box(media).height]);
+  },
+};
+
 const avatar = <Avatar name="Athlete One" size="large" decorative />;
 const athlete = { title: 'Athlete One', meta: 'Switzerland', children: null, href: '#', media: avatar, mediaFit: 'natural' };
 export const SmallMedia = {
@@ -203,6 +214,23 @@ export const SmallMediaLargeImage = {
     await expect(box(media).width).toBeLessThanOrEqual(box(card).width * 0.6);
     await expect(box(canvas.getByRole('img')).right).toBeLessThanOrEqual(box(body).left);
     await expect(box(canvas.getByRole('img')).bottom).toBeLessThanOrEqual(box(card).bottom);
+  },
+};
+export const SmallMediaImageNarrow = {
+  args: { ...athlete, media: undefined, image: { ...image, width: 600, height: 338 } },
+  decorators: within(240),
+  play: async ({ canvas }) => {
+    const { media } = parts(canvas.getByRole('article'));
+    await expect(box(canvas.getByRole('img')).width).toBe(box(media).width - 32); // 16px padding on both sides
+  },
+};
+// Plain HTML: the avatar class directly on an image that is not square.
+export const SmallMediaAvatarImage = {
+  args: { ...athlete, media: <img className="isa-avatar isa-avatar--large" {...tall} width="200" height="300" /> },
+  decorators: within(320),
+  play: async ({ canvas }) => {
+    const img = box(canvas.getByRole('img'));
+    await expect([img.width, img.height]).toEqual([80, 80]);
   },
 };
 export const SmallMediaVeryNarrow = {

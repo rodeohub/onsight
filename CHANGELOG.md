@@ -3,6 +3,8 @@
 Versions follow semantic versioning: MAJOR for changes that can break projects (a role renamed or removed), MINOR for new roles, tokens or docs, PATCH for fixes. Projects install a tagged version, e.g. `npm install @slacklineinternational/onsight@0.16.0` (or from GitHub: `npm install github:rodeohub/onsight#v0.16.0`), and upgrade on purpose.
 
 ## Unreleased
+
+## 0.26.0 (2026-12-27)
 - New: Card shows an avatar or icon at its own size, with padding and no background: `mediaFit="natural"`, or `isa-card__media--natural` in HTML. Pictures keep filling the picture area (`cover`, the default).
 - Docs: the rule for Card images. Every picture fills the picture area; only avatars and icons do not.
 - New: `isa-card-container`, a wrapper that makes a horizontal Card outside a grid follow its own width instead of the screen width.
