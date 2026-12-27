@@ -42,6 +42,7 @@ This table links each project need to the Onsight file or resource that covers i
 ## Using it in a project
 - Tailwind v4: `@import "@slacklineinternational/onsight/fonts.css"; @import "@slacklineinternational/onsight/tailwind.css"; @import "@slacklineinternational/onsight/components.css" layer(components);` Put your own element styles (`p`, `input`) in `@layer base`: CSS outside any layer overrides the components.
 - Plain HTML: load `dist/fonts.css`, `dist/tokens.css`, `dist/components.css` and, for tabs, dialogs, drawers, tooltips, toasts, autocomplete, multiselect and menu select, table row selection, filters and the mode switch, `dist/isa.js` as a module script; then use `var(--isa-color-text-default)` etc.
+- Logos: import them from the package, e.g. `@slacklineinternational/onsight/logos/sport/isa-sport-white.svg` (folders and names: `assets/logos/README.md`). Do not copy them into the project.
 - Install: `npm install @slacklineinternational/onsight`, then `npx onsight-init` in the project root. It adds a short Onsight section to the project's `AGENTS.md` (and links it from `CLAUDE.md`) so every agent session starts with these rules; run it again after upgrading. (or a tagged version straight from GitHub: `npm install github:rodeohub/onsight#v0.20.0`; the repo will move to the `slacklineinternational` GitHub account). Check `CHANGELOG.md` before upgrading.
 
 ## Changing the system (in this repo)

@@ -45,7 +45,8 @@
       "types": "./react/index.d.ts",
       "default": "./react/index.js"
     },
-    "./isa.js": "./dist/isa.js"
+    "./isa.js": "./dist/isa.js",
+    "./logos/*": "./assets/logos/*"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
