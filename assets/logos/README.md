@@ -74,7 +74,7 @@ Recommended: free space on all four sides of about half the height of the ISA ma
 - use a logo as a button label or inside a sentence
 
 ## In a project
-The files are part of the npm package. Import them by folder and file name (from the first version after 0.26.0):
+The files are part of the npm package. Import them by folder and file name (from version 0.27.0):
 ```js
 import sportLogo from "@slacklineinternational/onsight/logos/sport/isa-sport-white.svg";
 import worldCupLogo from "@slacklineinternational/onsight/logos/series/world-cup-black.svg";
